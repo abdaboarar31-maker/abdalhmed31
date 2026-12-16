@@ -1,22 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://abdcode.pages.dev/</loc></url>
-  <url><loc>https://abdcode.pages.dev/store.html</loc></url>
-  <url><loc>https://abdcode.pages.dev/videos.html</loc></url>
-  <url><loc>https://abdcode.pages.dev/css-designs.html</loc></url>
-  <url><loc>https://abdcode.pages.dev/codes.html</loc></url>
-  <url><loc>https://abdcode.pages.dev/lesson-images.html</loc></url>
-  <url><loc>https://abdcode.pages.dev/privacy.html</loc></url>
-
   <url>
-    <loc>https://abdcode.pages.dev/academy.html</loc>
+    <loc>https://abdcd.com/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
-    <loc>https://abdcode.pages.dev/studio.html</loc>
+    <loc>https://abdcd.com/store.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
-  
-    <url>
-    <loc>https://abdcode.pages.dev/about.html</loc>
+  <url>
+    <loc>https://abdcd.com/videos.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
-
+  <url>
+    <loc>https://abdcd.com/css-designs.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://abdcd.com/codes.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://abdcd.com/lesson-images.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://abdcd.com/academy.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://abdcd.com/studio.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://abdcd.com/about.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://abdcd.com/privacy.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
 </urlset>
