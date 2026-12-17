@@ -3,22 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كيف تضيف صورة في HTML؟ شرح للمبتدئين | عبد أبو عرار</title>
-<meta name="description" content="تعلّم إضافة صورة لصفحتك بوسم img: الكود، شرح src وalt وwidth، وتجربة مباشرة بدون تثبيت أي برنامج.">
+<title>كيف تضيف صورة في HTML؟ شرح للمبتدئين | Abd Code</title>
+<meta name="description" content="تعلّم إضافة صورة إلى صفحتك بوسم img: الكود، وشرح src وalt وwidth، وتجربة مباشرة دون تثبيت أي برنامج.">
+<link rel="canonical" href="https://abdcd.com/lesson-images.html">
 <meta property="og:title" content="كيف تضيف صورة في HTML؟ شرح للمبتدئين">
-<meta property="og:description" content="الكود + الشرح + تجربة مباشرة.">
-<link rel="stylesheet" href="base.css">
+<meta property="og:description" content="الكود، والشرح، وتجربة مباشرة.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="base.css?v=2">
 </head>
-<body><div class="wrap">
-<header><a class="logo" href="index.html">عبد أبو عرار</a><a href="index.html">الرئيسية</a></header>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
 <h1>كيف تضيف صورة في HTML؟</h1>
-<p>بسطر واحد بتحط أي صورة بصفحتك. هاد أول شي بتحتاجه لتبني موقع حقيقي.</p>
+<p class="lead">بسطر واحد تستطيع إضافة أي صورة إلى صفحتك، وهذه من أولى الخطوات لبناء موقع حقيقي.</p>
 <h2>الكود</h2>
 <pre>&lt;img src="logo.svg" alt="شعار الموقع" width="120"&gt;</pre>
-<h2>شو معنى كل جزء؟</h2>
+<h2>ما معنى كل جزء؟</h2>
 <ul>
 <li><b>src:</b> مسار الصورة أو رابطها.</li>
-<li><b>alt:</b> وصف نصي يظهر لو الصورة ما تحمّلت، ويساعد جوجل وقارئات الشاشة.</li>
+<li><b>alt:</b> وصف نصي يظهر إذا لم تُحمَّل الصورة، ويساعد محركات البحث وقارئات الشاشة.</li>
 <li><b>width:</b> عرض الصورة بالبكسل.</li>
 </ul>
 <h2>جرّب بنفسك</h2>
@@ -26,17 +30,20 @@
 <iframe id="f" title="النتيجة"></iframe>
 <h2>أخطاء شائعة</h2>
 <ul>
-<li>اسم الصورة غلط أو الحروف الكبيرة والصغيرة مختلفة.</li>
-<li>الصورة بمجلد ثاني ونسيت المسار (مثلاً <code>images/me.jpg</code>).</li>
-<li>نسيان وسم alt.</li>
+<li>كتابة اسم الصورة خطأً، أو اختلاف الحروف الكبيرة والصغيرة.</li>
+<li>وجود الصورة في مجلد آخر ونسيان كتابة المسار (مثلاً <code>images/me.jpg</code>).</li>
+<li>نسيان خاصية alt.</li>
 </ul>
-<div class="box"><p>عجبك الشرح؟ شاهد الفيديو واشترك بالقناة.</p><br><a class="btn" href="https://www.youtube.com/@abdalhmed777">▶ قناتي على يوتيوب</a></div>
-<nav class="pn"><a href="codes.html">أكواد جاهزة</a><a href="index.html#path">كل الدروس</a></nav>
-<footer>تصميم وتطوير: عبد أبو عرار</footer>
-</div>
+<div class="box"><p>هل أعجبك الشرح؟ شاهد الفيديو واشترك في القناة.</p><br><a class="btn" href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">▶ قناتي على اليوتيوب</a></div>
+<nav class="pn"><a href="codes.html">أكواد جاهزة</a><a href="academy.html">كل الدروس</a></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=2"></script>
 <script>
 const t=document.getElementById('t'),f=document.getElementById('f');
-const r=()=>{f.srcdoc='<body style="margin:12px;font-family:sans-serif">'+t.value};
+const r=()=>{f.srcdoc='<base href="'+location.href+'"><body style="margin:12px;font-family:sans-serif">'+t.value};
 t.addEventListener('input',r);r();
 </script>
-</body></html>
+</body>
+</html>

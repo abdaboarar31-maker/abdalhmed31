@@ -3,38 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جميع الفيديوهات — عبد أبو عرار</title>
+<title>جميع الفيديوهات — Abd Code</title>
 <meta name="description" content="كل فيديوهات شرح HTML بالعربي مع ملفات الكود المجانية.">
 <link rel="icon" href="logo.svg">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="canonical" href="https://abdcd.com/videos.html">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="40" height="40"><span>Abd Code</span></a>
-  <nav id="nav" class="nav">
-    <a href="index.html">الرئيسية</a>
-    <a href="css-designs.html">تصاميم CSS</a>
-    <a href="codes.html">أكواد جاهزة</a>
-    <a href="store.html">المتجر</a>
-  </nav>
-  <button id="theme" class="icon-btn" aria-label="تبديل الوضع">🌙</button>
-  <button id="burger" class="icon-btn burger" aria-label="القائمة">☰</button>
-</header>
+<div id="site-header"></div>
 
 <main>
   <section class="wrap block">
     <h1 class="sec">جميع الفيديوهات</h1>
-    <p class="muted mb">كل فيديو تحته ملف الكود. حمّله مجاناً.</p>
+    <p class="muted mb">أسفل كل فيديو ملف الكود الخاص به، ويمكنك تحميله مجاناً.</p>
     <div id="vgrid" class="grid"></div>
   </section>
 </main>
 
-<footer>
-  <div class="foot-brand"><img src="logo.svg" alt="" width="34" height="34"><b>عبد أبو عرار</b></div>
-  <p class="credit">تصميم وتطوير: <b>عبد أبو عرار</b></p>
-</footer>
+<div id="site-footer"></div>
 
 <div id="modal" class="modal" hidden>
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -46,6 +34,8 @@
   </div>
 </div>
 
+<script>window.LAYOUT = { theme: true };</script>
+<script src="layout.js?v=2"></script>
 <script src="config.js"></script>
 <script src="yt-auto.js"></script>
 <script src="videos-data.js"></script>
@@ -58,19 +48,6 @@
   try { LANG = localStorage.getItem('abd-lang') || 'ar'; } catch (e) {}
   if (LANG !== 'ar' && LANG !== 'en') LANG = 'ar';
 
-  /* الوضع الفاتح والداكن */
-  function setTheme(m) {
-    document.documentElement.dataset.theme = m;
-    $('#theme').textContent = m === 'light' ? '☀️' : '🌙';
-    try { localStorage.setItem('abd-theme', m); } catch (e) {}
-  }
-  var th = 'dark';
-  try { th = localStorage.getItem('abd-theme') || 'dark'; } catch (e) {}
-  setTheme(th);
-  $('#theme').addEventListener('click', function () {
-    setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
-  });
-  $('#burger').addEventListener('click', function () { $('#nav').classList.toggle('open'); });
 
   /* الفيديوهات */
   var VIDEOS = (typeof VIDEO_LIST !== 'undefined' && Array.isArray(VIDEO_LIST)) ? VIDEO_LIST : [];

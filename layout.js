@@ -1,166 +1,166 @@
-/* layout.js — النافبار والفوتر المشتركين لكل صفحات Abd Code
-   التعديل هون مرة وحدة بيتغير بكل الصفحات.
+/* layout.js — الشريط العلوي والتذييل المشتركان لجميع صفحات Abd Code.
+   أي تعديل هنا يظهر في كل الصفحات.
 
-   الاستخدام بكل صفحة:
-     1) مكان النافبار:   <div id="site-header"></div>   (أول شي داخل <body>)
-     2) مكان الفوتر:     <div id="site-footer"></div>
-     3) <script src="layout.js?v=1"></script>  قبل سكربتات الصفحة
+   طريقة الاستخدام في أي صفحة:
+     1) <div id="site-header"></div>   أول عنصر داخل <body>
+     2) <div id="site-footer"></div>   آخر الصفحة
+     3) <script src="layout.js?v=2"></script>   قبل سكربتات الصفحة
 
-   اختياري — نافبار خاص بصفحة (حط السطر قبل layout.js):
-     <script>window.LAYOUT = { links: ['home','academy','studio'] };</script>
-   لصفحة إلها CSS خاص وبدون أزرار ثيم/لغة (مثل الستوديو):
-     <script>window.LAYOUT = { variant: 'plain', links: ['home','academy','studio','codes'] };</script>
-   وللأكاديمية (تصميمها الخاص):
-     <script>window.LAYOUT = { variant: 'academy', links: ['home','academy','studio'] };</script>
+   إعدادات اختيارية (توضع قبل layout.js):
+     <script>window.LAYOUT = { theme: true, lang: true, foot: 'compact' };</script>
+       theme  : يُظهر زر الوضع الفاتح/الداكن (للصفحات التي تدعم الوضع الفاتح فقط)
+       lang   : يُظهر زر اللغة (الصفحة نفسها تتولى الترجمة عبر #langBtn و #langMenu)
+       foot   : 'compact' لتذييل من سطر واحد (لصفحات التطبيقات مثل الستوديو)
 */
 (function () {
   'use strict';
 
   var cfg = window.LAYOUT || {};
-  var variant = cfg.variant || 'site';
+  var SITE_URL = 'https://abdcd.com';
+  var YT_URL = 'https://www.youtube.com/@abdalhmed777';
 
-  /* ===== روابط النافبار — عدّل هون بس ===== */
-  /* i18n = مفتاح ترجمة صفحة الموقع الرئيسية، ai = مفتاح ترجمة الأكاديمية */
+  /* ===== روابط الشريط العلوي ===== */
   var LINKS = [
-    { key: 'home',    hash: '#home',      label: 'الرئيسية',     i18n: 'nav_home',   ai: 'n_home' },
-    { key: 'academy', file: 'academy',    label: 'الأكاديمية',   badge: 'جديد',       ai: 'n_acad' },
-    { key: 'studio',  file: 'studio',     label: 'ستوديو الكود',                      ai: 'n_studio' },
-    { key: 'videos',  hash: '#videos',    label: 'الفيديوهات',   i18n: 'nav_videos' },
-    { key: 'codes',   file: 'codes',      label: 'أكواد جاهزة',                       ai: 'n_codes' },
-    { key: 'css',     file: 'css-designs', label: 'تصاميم CSS',  badge: 'جديد' },
-    { key: 'store',   file: 'store',      label: 'المتجر',       i18n: 'nav_store',  ai: 'n_store' }
+    { key: 'home',    href: 'index.html',       label: 'الرئيسية',    en: 'Home' },
+    { key: 'academy', href: 'academy.html',     label: 'الأكاديمية',  en: 'Academy', badge: 'جديد' },
+    { key: 'studio',  href: 'studio.html',      label: 'ستوديو الكود', en: 'Code Studio' },
+    { key: 'videos',  href: 'videos.html',      label: 'الفيديوهات',  en: 'Videos' },
+    { key: 'codes',   href: 'codes.html',       label: 'أكواد جاهزة', en: 'Ready code' },
+    { key: 'css',     href: 'css-designs.html', label: 'تصاميم CSS',  en: 'CSS designs' },
+    { key: 'store',   href: 'store.html',       label: 'المتجر',      en: 'Store' }
   ];
 
-  /* ===== أي صفحة نحن فيها؟ ===== */
-  var seg = location.pathname.split('/').pop().replace(/\.html$/i, '');
-  var isIndex = (seg === '' || seg === 'index');
-  var base = isIndex ? '' : 'index.html'; // روابط الرئيسية الداخلية (#videos) من الصفحات الثانية
+  var seg = location.pathname.split('/').pop().replace(/\.html$/i, '') || 'index';
+  var isIndex = seg === 'index';
+  var en = document.documentElement.lang === 'en';
 
-  function hrefOf(l) {
-    if (l.file) return l.file + '.html';
-    if (l.key === 'home' && !isIndex) return 'index.html';
-    return base + l.hash;
-  }
-  function isActive(l) {
-    if (l.file) return seg === l.file;
-    return isIndex && l.key === 'home';
+  function linkHTML(l) {
+    var active = l.href.replace('.html', '') === seg;
+    return '<a href="' + l.href + '"' + (active ? ' class="on" aria-current="page"' : '') + ' data-en="' + l.en + '" data-ar="' + l.label + '">' +
+      '<span class="abd-lbl">' + (en ? l.en : l.label) + '</span>' + (l.badge ? '<span class="abd-new">' + l.badge + '</span>' : '') + '</a>';
   }
 
-  var shown = LINKS.filter(function (l) {
-    if (cfg.links && cfg.links.indexOf(l.key) === -1) return false;
-    if (variant === 'academy' && !l.ai) return false; // الأكاديمية بتترجم بس الروابط اللي إلها مفتاح
-    return true;
-  });
+  var header =
+    '<header id="abd-top" class="abd-top">' +
+      '<a class="abd-brand" href="' + (isIndex ? '#home' : 'index.html') + '"><img src="logo.svg" alt="" width="34" height="34"><span>Abd Code</span></a>' +
+      '<nav id="nav" class="abd-nav" aria-label="القائمة الرئيسية">' + LINKS.map(linkHTML).join('') + '</nav>' +
+      '<div class="abd-tools">' +
+        (cfg.lang ? '<div class="abd-lg"><button id="langBtn" class="abd-ib" type="button" aria-label="Language">🌐</button><div id="langMenu" class="abd-menu" hidden></div></div>' : '') +
+        (cfg.theme ? '<button id="theme" class="abd-ib" type="button" aria-label="تبديل الوضع">🌙</button>' : '') +
+        '<button id="burger" class="abd-ib abd-burger" type="button" aria-label="القائمة" aria-expanded="false">☰</button>' +
+      '</div>' +
+    '</header>';
 
-  /* ===== النافبار ===== */
-  var nav = shown.map(function (l) {
-    var a = '';
-    if (variant === 'academy') {
-      a += ' data-i="' + l.ai + '"';
-      if (isActive(l)) a += ' class="on"';
-      return '<a href="' + hrefOf(l) + '"' + a + '>' + l.label + '</a>';
-    }
-    if (variant === 'plain') {
-      return '<a href="' + hrefOf(l) + '"' + (isActive(l) ? ' class="on"' : '') + '>' + l.label + '</a>';
-    }
-    if (l.i18n) a += ' data-i18n="' + l.i18n + '"';
-    if (isActive(l)) a += ' class="active" aria-current="page"';
-    var badge = l.badge ? ' <span class="new-b">' + l.badge + '</span>' : '';
-    return '<a href="' + hrefOf(l) + '"' + a + '>' + l.label + badge + '</a>';
-  }).join('\n    ');
+  var year = new Date().getFullYear();
+  var footLinks =
+    '<a href="about.html">من أنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="codes.html">أكواد جاهزة</a> · ' +
+    '<a href="' + (isIndex ? '' : 'index.html') + '#contact">تواصل معي</a> · <a href="' + YT_URL + '" target="_blank" rel="noopener">قناة اليوتيوب</a>';
+  var footer = cfg.foot === 'compact'
+    ? '<footer id="abd-foot" class="abd-foot abd-compact">© ' + year + ' Abd Code · ' + footLinks + '</footer>'
+    : '<footer id="abd-foot" class="abd-foot">' +
+        '<div class="abd-fbrand"><img src="logo.svg" alt="" width="32" height="32"><b>Abd Code</b></div>' +
+        '<p>تعلّم تصميم المواقع بالعربية، خطوة بخطوة.</p>' +
+        '<p class="abd-flinks">' + footLinks + '</p>' +
+        '<p class="abd-rights">© ' + year + ' Abd Code — جميع الحقوق محفوظة · <a href="' + SITE_URL + '">abdcd.com</a></p>' +
+      '</footer>';
 
-  var headerHTML;
-  if (variant === 'academy') {
-    headerHTML =
-      '<header class="top">\n' +
-      '  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="24" height="24"><span>Abd Code</span></a>\n' +
-      '  <nav class="nav" id="nav">' + nav + '</nav>\n' +
-      '  <div class="lw"><button id="lang" class="ib lg" type="button" aria-haspopup="true" aria-expanded="false">🌐 <span id="lgn">العربية</span></button>\n' +
-      '    <div id="lmenu" class="lmenu" hidden><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div></div>\n' +
-      '  <button id="theme" class="ib" type="button" aria-label="Theme">🌙</button>\n' +
-      '  <button id="burger" class="ib burger" type="button" aria-label="Menu">☰</button>\n' +
-      '</header>';
-  } else if (variant === 'plain') {
-    /* صفحات إلها CSS خاص (ستوديو...): نفس كلاسات .top .brand .nav بدون أزرار تحتاج سكربت */
-    headerHTML =
-      '<header class="top">\n' +
-      '  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32"><span>Abd Code</span></a>\n' +
-      '  <nav class="nav">' + nav + '</nav>\n' +
-      '</header>';
-  } else {
-    headerHTML =
-      '<header class="top">\n' +
-      '  <a class="brand" href="' + (isIndex ? '#home' : 'index.html') + '"><img src="logo.svg" alt="" width="40" height="40"><span>Abd Code</span></a>\n' +
-      '  <nav id="nav" class="nav">\n    ' + nav + '\n  </nav>\n' +
-      '  <div class="lg"><button id="langBtn" class="icon-btn" type="button" aria-label="Language">🌐</button><div id="langMenu" class="lg-menu" hidden></div></div>\n' +
-      '  <button id="theme" class="icon-btn" aria-label="تبديل الوضع">🌙</button>\n' +
-      '  <button id="burger" class="icon-btn burger" aria-label="القائمة">☰</button>\n' +
-      '</header>';
-  }
+  /* ===== التنسيق (مستقل عن تنسيق كل صفحة) ===== */
+  var css =
+    '.abd-top{--h-bg:rgba(18,15,42,.78);--h-card:rgba(255,255,255,.07);--h-line:rgba(255,255,255,.12);--h-tx:#f1f0ff;--h-mut:#b4b0dd;' +
+      'position:sticky;top:10px;z-index:50;display:flex;align-items:center;gap:10px;width:min(1180px,calc(100% - 24px));margin:10px auto 0;padding:6px 14px;box-sizing:border-box;' +
+      'background:var(--h-bg);border:1px solid var(--h-line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.3);' +
+      'backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);font-family:Tajawal,Tahoma,Arial,sans-serif;line-height:1.5;direction:rtl}' +
+    ':root[data-theme="light"] .abd-top{--h-bg:rgba(255,255,255,.85);--h-card:rgba(15,22,53,.06);--h-line:rgba(15,22,53,.12);--h-tx:#0f1635;--h-mut:#55618f}' +
+    '.abd-top *{box-sizing:border-box}' +
+    '.abd-brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0}' +
+    '.abd-brand span{direction:ltr;font-weight:800;font-size:1.25rem;background:linear-gradient(90deg,#ff6a2b,#ffc23c);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}' +
+    '.abd-nav{display:flex;gap:2px;margin-inline-start:10px;margin-inline-end:auto;flex-wrap:nowrap}' +
+    '.abd-nav a{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;color:var(--h-mut);text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap;transition:color .2s,background .2s}' +
+    '.abd-nav a:hover,.abd-nav a.on{color:var(--h-tx);background:var(--h-card)}' +
+    '.abd-nav a.on{font-weight:800}' +
+    '.abd-new{padding:1px 7px;border-radius:99px;background:linear-gradient(90deg,#ff6a2b,#ec4899);color:#fff;font-size:10px;font-weight:800}' +
+    '.abd-tools{display:flex;align-items:center;gap:6px}' +
+    '.abd-ib{width:36px;height:36px;border-radius:11px;border:1px solid var(--h-line);background:var(--h-card);color:var(--h-tx);font-size:1rem;cursor:pointer;display:grid;place-items:center;padding:0}' +
+    '.abd-ib:focus-visible,.abd-nav a:focus-visible,.abd-brand:focus-visible{outline:2px solid #ff6a2b;outline-offset:2px}' +
+    '.abd-burger{display:none}' +
+    '.abd-lg{position:relative}' +
+    '.abd-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:130px;background:#1e1a3d;border:1px solid var(--h-line);border-radius:12px;padding:6px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4)}' +
+    '.abd-menu[hidden]{display:none}' +
+    '.abd-menu button{display:block;width:100%;text-align:start;background:none;border:0;color:#fff;padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer}' +
+    '.abd-menu button:hover,.abd-menu button.on{background:rgba(255,255,255,.14)}' +
+    '@media (max-width:1020px){' +
+      '.abd-burger{display:grid}.abd-brand{margin-inline-end:auto}' +
+      '.abd-nav{display:none;position:absolute;top:calc(100% + 8px);inset-inline:0;flex-direction:column;gap:2px;margin:0;padding:8px;background:var(--h-bg);border:1px solid var(--h-line);border-radius:16px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 30px rgba(0,0,0,.35)}' +
+      ':root:not([data-theme="light"]) .abd-nav{background:#17143a}' +
+      '.abd-nav.open{display:flex}.abd-nav a{padding:11px 12px;font-size:1rem}}' +
+    '@media (max-width:420px){.abd-brand img{width:28px;height:28px}.abd-brand span{font-size:1.05rem}}' +
+    '.abd-foot{margin-top:48px;padding:32px 5% 28px;text-align:center;font-family:Tajawal,Tahoma,Arial,sans-serif;line-height:1.8;color:#a9a5d4;background:rgba(21,18,46,.82);border-top:1px solid rgba(255,255,255,.08);direction:rtl}' +
+    ':root[data-theme="light"] .abd-foot{color:#55618f;background:#e8ecff;border-color:#d6dcf5}' +
+    '.abd-foot p{margin:4px 0}' +
+    '.abd-foot a{color:inherit;text-decoration:underline;text-underline-offset:3px}' +
+    '.abd-foot a:hover{color:#ff8a4c}' +
+    '.abd-fbrand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px}' +
+    '.abd-fbrand b{direction:ltr;font-size:1.25rem;background:linear-gradient(90deg,#ff6a2b,#ffc23c);-webkit-background-clip:text;background-clip:text;color:transparent}' +
+    '.abd-rights{font-size:.85rem;opacity:.85}' +
+    '.abd-foot.abd-compact{margin:0;padding:6px 12px 10px;font-size:.8rem;background:none;border:0}';
 
-  /* ===== الفوتر (نفس المحتوى والحقوق بكل الصفحات، عربي/إنجليزي) ===== */
-  var TXT = {
-    ar: { tag: 'تعلّم HTML بالعربي', credit: 'تصميم وتطوير: <b>عبد أبو عرار</b>', about: 'من أنا', privacy: 'سياسة الخصوصية', codes: 'أكواد جاهزة', contact: 'تواصل معي', rights: 'جميع الحقوق محفوظة' },
-    en: { tag: 'Learn HTML in Arabic', credit: 'Design & development: <b>Abd Abu Arar</b>', about: 'About', privacy: 'Privacy policy', codes: 'Ready codes', contact: 'Contact', rights: 'All rights reserved' }
-  };
-  function footInner(lang, i18n) {
-    var t = TXT[lang] || TXT.ar, y = new Date().getFullYear();
-    return '\n  <div class="foot-brand"><img src="logo.svg" alt="" width="34" height="34"><b>Abd Code</b></div>\n' +
-      '  <p' + (i18n ? ' data-i18n="foot_tag"' : '') + '>' + t.tag + '</p>\n' +
-      '  <p class="credit"' + (i18n ? ' data-i18n-html="credit"' : '') + '>' + t.credit + '</p>\n' +
-      '  <p class="credit"><a href="about.html">' + t.about + '</a> · <a href="privacy.html">' + t.privacy + '</a> · <a href="codes.html">' + t.codes + '</a> · <a href="' + base + '#contact">' + t.contact + '</a></p>\n' +
-      '  <p class="rights"' + (i18n ? ' data-i18n-html="rights"' : '') + '>© ' + y + ' Abd Code — ' + t.rights + '</p>\n';
-  }
-
-  var startLang = 'ar';
-  if (variant === 'academy') {
-    try { if (localStorage.getItem('abd-lang') === 'en') startLang = 'en'; } catch (e) {}
-  }
-  function footLine(lang) {
-    var t = TXT[lang] || TXT.ar;
-    return '© ' + new Date().getFullYear() + ' Abd Code — ' + t.rights + ' · <a href="about.html">' + t.about + '</a> · <a href="privacy.html">' + t.privacy + '</a> · <a href="' + base + '#contact">' + t.contact + '</a>';
-  }
-  var footerHTML = variant === 'plain'
-    ? '<footer id="layout-foot" class="compact">' + footLine('ar') + '</footer>'
-    : '<footer id="layout-foot">' + footInner(startLang, variant !== 'academy') + '</footer>';
-
-  /* ===== ستايل ===== */
-  var css;
-  if (variant === 'plain') {
-    css = '#layout-foot.compact{flex:none;text-align:center;font-size:.8rem;padding:6px 12px 10px;color:inherit;opacity:.75}' +
-          '#layout-foot.compact a{color:inherit;text-decoration:underline}';
-  } else if (variant === 'academy') {
-    css = 'footer .foot-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;color:var(--tx)}' +
-          'footer p{margin:2px 0}footer .rights{font-size:.85rem;margin-top:8px}';
-  } else {
-    css =
-      '.lg{position:relative}' +
-      '.lg-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:130px;background:#1e293b;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:6px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4)}' +
-      '.lg-menu[hidden]{display:none}' +
-      '.lg-menu button{display:block;width:100%;text-align:start;background:none;border:0;color:#fff;padding:10px 12px;border-radius:8px;font:inherit;cursor:pointer}' +
-      '.lg-menu button:hover,.lg-menu button.on{background:rgba(255,255,255,.14)}' +
-      '.new-b{display:inline-block;margin-inline-start:4px;padding:2px 8px;border-radius:50px;background:linear-gradient(90deg,#ff6a2b,#ec4899);color:#fff;font-size:11px;font-weight:800;vertical-align:middle;animation:newpulse 1.6s ease-in-out infinite}' +
-      '@keyframes newpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}' +
-      '.nav a.active{font-weight:800}';
-  }
   var st = document.createElement('style');
   st.setAttribute('data-layout', '');
   st.textContent = css;
   document.head.appendChild(st);
 
-  /* ===== حطّهم مكان الـ placeholders ===== */
+  /* خط Tajawal إن لم يكن محمّلاً في الصفحة */
+  if (!document.querySelector('link[href*="family=Tajawal"]')) {
+    var f = document.createElement('link');
+    f.rel = 'stylesheet';
+    f.href = 'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap';
+    document.head.appendChild(f);
+  }
+
   function put(id, html) {
     var el = document.getElementById(id);
     if (el) el.outerHTML = html;
   }
-  put('site-header', headerHTML);
-  put('site-footer', footerHTML);
+  put('site-header', header);
+  put('site-footer', footer);
 
-  /* الأكاديمية: لما تتغير اللغة (lang على <html>) بنبدّل لغة الفوتر */
-  if (variant === 'academy' && window.MutationObserver) {
+  /* ===== الوضع الفاتح/الداكن ===== */
+  var themeBtn = document.getElementById('theme');
+  function setTheme(mode) {
+    document.documentElement.dataset.theme = mode;
+    if (themeBtn) themeBtn.textContent = mode === 'light' ? '☀️' : '🌙';
+    try { localStorage.setItem('abd-theme', mode); } catch (e) {}
+  }
+  if (cfg.theme) {
+    var saved = 'dark';
+    try { saved = localStorage.getItem('abd-theme') || 'dark'; } catch (e) {}
+    setTheme(saved);
+    themeBtn.addEventListener('click', function () {
+      setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+    });
+  }
+
+  /* ===== قائمة الجوال ===== */
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  function closeNav() { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+  burger.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#abd-top')) closeNav(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+
+  /* تبديل لغة نصوص الشريط عند تغيّر لغة الصفحة */
+  if (window.MutationObserver) {
     new MutationObserver(function () {
-      var f = document.getElementById('layout-foot');
-      if (f) f.innerHTML = footInner(document.documentElement.lang === 'en' ? 'en' : 'ar', false);
+      var isEn = document.documentElement.lang === 'en';
+      [].forEach.call(document.querySelectorAll('.abd-nav a'), function (a) {
+        a.querySelector('.abd-lbl').textContent = isEn ? a.dataset.en : a.dataset.ar;
+      });
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
+
+  window.ABD_LAYOUT = { setTheme: setTheme, closeNav: closeNav };
 })();

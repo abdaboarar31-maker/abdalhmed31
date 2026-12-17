@@ -1,15 +1,13 @@
 (function () {
-/* ===== إعداداتك (عدّل هون) ===== */
+/* ===== الإعدادات: تُقرأ من config.js (مكان واحد لكل الموقع) ===== */
+const SITE = window.SITE || {};
 const CONFIG = {
-  channelUrl: 'https://www.youtube.com/channel/UC6V8FpZwiLoSbL07uwB2TAg',
-  email: 'abdaboarar31@gmail.com',
-  visitorGoal: 1000,
-  ytApiKey: 'AIzaSyC2Z0mIJHVFuUtuPQ1pOiJ6cTZ_ohHpVIg',
-  channelId: 'UC6V8FpZwiLoSbL07uwB2TAg',
-  counterKey: 'abd-abu-arar-site',
-  /* إذا بدك تكتب الأرقام بإيدك (مثلاً من YouTube Studio) شيل // وعدّل الأرقام: */
-  // statsOverride: { subs: 2, views: 81, vids: 8 }
-  statsOverride: null
+  channelUrl: 'https://www.youtube.com/channel/' + (SITE.channelId || ''),
+  email: SITE.email || '',
+  ytApiKey: SITE.ytApiKey || '',
+  channelId: SITE.channelId || '',
+  counterKey: SITE.counterKey || 'abd-abu-arar-site',
+  statsOverride: SITE.statsOverride || null
 };
 
 /* الفيديوهات من ملف videos-data.js */
@@ -20,13 +18,13 @@ const PATH = [
   { t: 'HTML', d: 'هيكل الصفحة والوسوم الأساسية', ok: true },
   { t: 'CSS', d: 'الألوان والتنسيق والتصميم', ok: true },
   { t: 'JavaScript', d: 'التفاعل والحركة', ok: true },
-  { t: 'انشر موقعك', d: 'ارفعه على الإنترنت مجاناً', ok: true }
+  { t: 'انشر موقعك', d: 'انشره على الإنترنت مجاناً', ok: true }
 ];
 
 const QUIZ = [
-  { q: 'أي وسم بنستخدمه للعنوان الرئيسي بالصفحة؟', o: ['<h1>', '<p>', '<a>'], a: 0 },
-  { q: 'أي وسم بيعمل رابط؟', o: ['<img>', '<a>', '<div>'], a: 1 },
-  { q: 'شو هي HTML؟', o: ['لغة ترميز بتبني هيكل صفحات الويب', 'لغة لإدارة قواعد البيانات', 'برنامج لتعديل الصور'], a: 0 }
+  { q: 'أي وسم نستخدمه للعنوان الرئيسي في الصفحة؟', o: ['<h1>', '<p>', '<a>'], a: 0 },
+  { q: 'أي وسم يُنشئ رابطاً؟', o: ['<img>', '<a>', '<div>'], a: 1 },
+  { q: 'ما هي HTML؟', o: ['لغة ترميز تبني هيكل صفحات الويب', 'لغة لإدارة قواعد البيانات', 'برنامج لتعديل الصور'], a: 0 }
 ];
 
 const STARTER = `<!DOCTYPE html>
@@ -41,8 +39,8 @@ const STARTER = `<!DOCTYPE html>
 </head>
 <body>
   <h1>أهلاً يا عالم!</h1>
-  <p>هذا أول موقع إلي بـ HTML</p>
-  <button onclick="alert('برافو!')">اضغط هنا</button>
+  <p>هذا أول موقع لي بلغة HTML</p>
+  <button onclick="alert('أحسنت!')">اضغط هنا</button>
 </body>
 </html>`;
 
@@ -50,26 +48,26 @@ const STARTER = `<!DOCTYPE html>
 const T = {
   ar: { name: 'العربية', dir: 'rtl', title: 'Abd Code — تعلّم HTML بالعربي',
     nav_videos: 'الفيديوهات', nav_play: 'جرّب بنفسك', nav_path: 'المسار', nav_store: 'المتجر', nav_quiz: 'اختبار', nav_about: 'عنّي', nav_contact: 'تواصل',
-    subscribe: '▶ اشترك', sub_big: 'اشترك بقناتي على اليوتيوب', nav_home: 'الرئيسية', dl_count: 'تحميل', h1: 'تعلّم تصميم المواقع بـ <span class="grad">HTML</span> من الصفر', badge: '🔥 مجاني · بالعربي · للمبتدئين', stats_title: '📊 أرقام القناة والموقع', live_total: 'زائر زار الموقع', live_today: 'اليوم', live_none: 'كن أول زائر اليوم 👋', lead: 'شرح بسيط وبالعربي، خطوة بخطوة، مع تجارب حيّة بتعملها بنفسك.',
+    subscribe: '▶ اشترك', sub_big: 'اشترك في قناتي على اليوتيوب', nav_home: 'الرئيسية', dl_count: 'تحميل', h1: 'تعلّم تصميم المواقع بـ <span class="grad">HTML</span> من الصفر', badge: '🔥 مجاني · بالعربي · للمبتدئين', stats_title: '📊 أرقام القناة والموقع', live_total: 'زائر زار الموقع', live_today: 'اليوم', live_none: 'كن أول زائر اليوم 👋', lead: 'شرح مبسّط باللغة العربية، خطوة بخطوة، مع تجارب حيّة تنفّذها بنفسك.',
     watch: '▶ شاهد أول فيديو', tryit: 'جرّب الكود الآن', goal: '🎯 هدفنا: زوّار حقيقيون', visitor: 'زائر',
     st_subs: 'مشترك', st_views: 'مشاهدة', st_vids: 'فيديو', sec_videos: 'الفيديوهات', sec_play: 'جرّب بنفسك',
-    play_hint: 'عدّل على الكود وشوف النتيجة فوراً. ما في شي بينحفظ، جرّب براحتك.', code: 'الكود', result: 'النتيجة', copy: 'نسخ', reset: 'إعادة',
+    play_hint: 'عدّل الكود وشاهد النتيجة فوراً. لا يُحفظ أي شيء، فجرّب بحرية.', code: 'الكود', result: 'النتيجة', copy: 'نسخ', reset: 'إعادة',
     sec_path: 'مسار التعلّم', sec_quiz: 'اختبر نفسك', sec_about: 'عنّي',
-    about: 'أنا <b>عبد أبو عرار</b>. بشرح تصميم المواقع بـ HTML بالعربي وبطريقة بسيطة، عشان أي حدا يبدأ من الصفر ويبني موقعه الأول.',
-    sec_contact: 'تواصل معي', lbl_name: 'اسمك', lbl_msg: 'رسالتك', send: 'إرسال', ytbtn: '▶ قناتي على يوتيوب', foot_tag: 'تعلّم HTML بالعربي',
-    how_t: 'كيف تبدأ؟', how_s: 'ثلاث خطوات بس وبتصير جاهز.', how1_t: 'شاهد الدرس', how1_d: 'فيديو مرتب بيشرح الفكرة من الصفر وبدون تعقيد.', how2_t: 'حمّل الكود وجرّب', how2_d: 'تحت كل فيديو زر تحميل، وعدّل على الكود وشوف النتيجة فوراً.', how3_t: 'ابنِ موقعك', how3_d: 'خذ تصميم جاهز أو مشروع من المتجر وطوّره على ذوقك.',
-    why_t: 'ليش Abd Code؟', why1_t: 'مجاني', why1_d: 'الشروحات والتجارب الحيّة مجانية للجميع.', why2_t: 'بالعربي وبسيط', why2_d: 'شرح خطوة بخطوة بلغة قريبة منك.', why3_t: 'أكواد جاهزة', why3_d: 'حمّل ملفات الكود وجرّبها بنفسك.', why4_t: 'جرّب مباشرة', why4_d: 'محرر حي بالموقع بدون ما تحمّل أي برنامج.',
-    faq_t: 'أسئلة شائعة', fq1_q: 'هل الشروحات مجانية؟', fq1_a: 'أيوه، الشروحات والتجارب الحيّة مجانية. وفي بالمتجر مشاريع وقوالب مدفوعة اختيارية.', fq2_q: 'شو بحتاج حتى أبدأ؟', fq2_a: 'جهاز وإنترنت بس. تقدر تجرب الكود مباشرة من قسم «جرّب بنفسك» بدون ما تحمّل أي برنامج.', fq3_q: 'وين ألاقي ملفات الكود؟', fq3_a: 'تحت كل فيديو في زر تحميل، وكمان بصفحة «أكواد جاهزة».', fq4_q: 'كيف أتواصل معك؟', fq4_a: 'من نموذج التواصل بأسفل الصفحة، ورسالتك بتوصلني مباشرة على إيميلي.',
-    ct_h: 'خلّينا نحكي 👋', ct_p: 'عندك سؤال أو فكرة؟ اكتب رسالتك وبوصلني مباشرة.', ct_1: 'اقتراح فيديو جديد', ct_2: 'سؤال عن منتج بالمتجر', ct_3: 'مشكلة بالكود',
+    about: 'أنا <b>عبد أبو عرار</b>، أشرح تصميم المواقع بلغة HTML باللغة العربية وبأسلوب مبسّط، ليتمكّن أي شخص من البدء من الصفر وبناء موقعه الأول.',
+    sec_contact: 'تواصل معي', lbl_name: 'اسمك', lbl_msg: 'رسالتك', send: 'إرسال', ytbtn: '▶ قناتي على اليوتيوب', foot_tag: 'تعلّم HTML بالعربي',
+    how_t: 'كيف تبدأ؟', how_s: 'ثلاث خطوات فقط وتصبح جاهزاً.', how1_t: 'شاهد الدرس', how1_d: 'فيديو منظّم يشرح الفكرة من الصفر ودون تعقيد.', how2_t: 'حمّل الكود وجرّب', how2_d: 'أسفل كل فيديو زر تحميل؛ عدّل الكود وشاهد النتيجة فوراً.', how3_t: 'ابنِ موقعك', how3_d: 'اختر تصميماً جاهزاً أو مشروعاً من المتجر وطوّره كما تحب.',
+    why_t: 'لماذا Abd Code؟', why1_t: 'مجاني', why1_d: 'الشروحات والتجارب الحيّة مجانية للجميع.', why2_t: 'بالعربية وبأسلوب بسيط', why2_d: 'شرح خطوة بخطوة بلغة واضحة وقريبة منك.', why3_t: 'أكواد جاهزة', why3_d: 'حمّل ملفات الكود وجرّبها بنفسك.', why4_t: 'جرّب مباشرة', why4_d: 'محرر حيّ داخل الموقع دون الحاجة إلى تثبيت أي برنامج.',
+    faq_t: 'أسئلة شائعة', fq1_q: 'هل الشروحات مجانية؟', fq1_a: 'نعم، الشروحات والتجارب الحيّة مجانية، ويضم المتجر مشاريع وقوالب مدفوعة اختيارية.', fq2_q: 'ماذا أحتاج لأبدأ؟', fq2_a: 'جهاز واتصال بالإنترنت فقط. يمكنك تجربة الكود مباشرة من قسم «جرّب بنفسك» دون تثبيت أي برنامج.', fq3_q: 'أين أجد ملفات الكود؟', fq3_a: 'يوجد زر تحميل أسفل كل فيديو، وكذلك في صفحة «أكواد جاهزة».', fq4_q: 'كيف أتواصل معك؟', fq4_a: 'عبر نموذج التواصل أسفل الصفحة، وستصلني رسالتك مباشرة على بريدي الإلكتروني.',
+    ct_h: 'لنتحدّث 👋', ct_p: 'هل لديك سؤال أو فكرة؟ اكتب رسالتك وستصلني مباشرة.', ct_1: 'اقتراح فيديو جديد', ct_2: 'سؤال عن منتج في المتجر', ct_3: 'مشكلة في الكود',
     credit: 'تصميم وتطوير: <b>عبد أبو عرار</b>',
-    rights: '© {y} عبد أبو عرار. جميع الحقوق محفوظة. يُمنع نسخ أو إعادة نشر المحتوى (الشروحات والكتب والتصاميم) دون إذن خطي.',
-    c_title: 'أهلاً فيك 👋', c_text: 'أهلاً وسهلاً فيك بموقعي! هون بتتعلّم HTML بالعربي خطوة بخطوة، مجاناً. نتمنى لك رحلة ممتعة 🌟',
-    c_ok: 'موافق', c_no: 'لا، شكراً', thanks: 'شكراً لك! انحسبت زيارتك 🙌',
-    sent: 'وصلت رسالتك، شكراً!', fill: 'اكتب اسمك ورسالتك أول', fail: 'ما انبعتت الرسالة، جرّب كمان شوي',
+    rights: '© {y} Abd Code — جميع الحقوق محفوظة. يُمنع نسخ المحتوى أو إعادة نشره دون إذن خطي.',
+    c_title: 'أهلاً وسهلاً 👋', c_text: 'باستخدامك الموقع فإنك توافق على شروطه. تُحتسب موافقتك زيارةً واحدة في عدّاد الزوار، ولا نجمع أي بيانات شخصية.',
+    c_ok: 'موافق', c_no: 'لا، شكراً', thanks: 'شكراً لك! احتُسبت زيارتك 🙌',
+    sent: 'وصلت رسالتك، شكراً لك!', fill: 'اكتب اسمك ورسالتك أولاً', fail: 'تعذّر إرسال الرسالة، حاول مرة أخرى بعد قليل',
     yt_open: 'افتح على يوتيوب', dl: '⬇️ حمّل ملف الكود', all_videos: 'شاهد جميع الفيديوهات', soon: 'قريباً', premieres: 'ينزل',
-    avail: 'متوفر', q_n: 'سؤال {a} من {b}', q_next: 'السؤال التالي', q_res: 'شوف النتيجة', q_again: 'أعد الاختبار',
-    q_best: 'ممتاز! أنت جاهز للدرس الجاي 🔥', q_mid: 'قريب جداً. راجع الفيديو وجرّب تاني.', q_low: 'ولا يهمك، ابدأ من أول فيديو وبتتعلّم.',
-    toast_reset: 'رجع الكود الأصلي', toast_copy: 'تم نسخ الكود', channel_missing: 'حط رابط قناتك بأول ملف script.js' },
+    avail: 'متوفر', q_n: 'سؤال {a} من {b}', q_next: 'السؤال التالي', q_res: 'اعرض النتيجة', q_again: 'أعد الاختبار',
+    q_best: 'ممتاز! أنت جاهز للدرس التالي 🔥', q_mid: 'اقتربت كثيراً. راجع الفيديو وحاول مرة أخرى.', q_low: 'لا بأس، ابدأ من الفيديو الأول وستتعلّم.',
+    toast_reset: 'أُعيد الكود الأصلي', toast_copy: 'تم نسخ الكود', channel_missing: 'أضف معرّف القناة في ملف config.js' },
   en: { name: 'English', dir: 'ltr', title: 'Abd Code — Learn HTML',
     nav_videos: 'Videos', nav_play: 'Playground', nav_path: 'Roadmap', nav_store: 'Store', nav_quiz: 'Quiz', nav_about: 'About', nav_contact: 'Contact',
     subscribe: '▶ Subscribe', sub_big: 'Subscribe to my YouTube channel', nav_home: 'Home', dl_count: 'downloads', h1: 'Learn web design with <span class="grad">HTML</span> from scratch', badge: '🔥 Free · Arabic · Beginner-friendly', stats_title: '📊 My channel & site in numbers', live_total: 'visitors so far', live_today: 'today', live_none: 'Be the first visitor today 👋', lead: 'Simple, step-by-step lessons with live experiments you try yourself.',
@@ -168,29 +166,7 @@ document.addEventListener('click', async e => {
   if (n != null) { DL[k] = n; $$('[data-dlc="' + k + '"]').forEach(el => { el.textContent = dlLabel(k); }); }
 });
 
-/* ===== الوضع الفاتح والداكن ===== */
-function setTheme(mode) {
-  document.documentElement.dataset.theme = mode;
-  $('#theme').textContent = mode === 'light' ? '☀️' : '🌙';
-  try { localStorage.setItem('abd-theme', mode); } catch (e) {}
-}
-let savedTheme = 'dark';
-try { savedTheme = localStorage.getItem('abd-theme') || 'dark'; } catch (e) {}
-setTheme(savedTheme);
-$('#theme').addEventListener('click', () =>
-  setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
-
-/* ===== القائمة ===== */
-$('#burger').addEventListener('click', () => $('#nav').classList.toggle('open'));
-$$('#nav a').forEach(a => a.addEventListener('click', () => $('#nav').classList.remove('open')));
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      $$('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-    }
-  });
-}, { rootMargin: '-40% 0px -55% 0px' });
-$$('main section[id]').forEach(s => io.observe(s));
+/* الوضع الفاتح/الداكن والقائمة يتولاهما layout.js */
 
 /* ===== روابط القناة ===== */
 const channelLink = CONFIG.channelUrl
@@ -276,7 +252,7 @@ function closeVideo() {
 $('#mclose').addEventListener('click', closeVideo);
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeVideo(); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeVideo(); $('#nav').classList.remove('open'); }
+  if (e.key === 'Escape') closeVideo();
 });
 
 /* ===== المحرر الحي ===== */
@@ -365,18 +341,33 @@ $('#cok').addEventListener('click', accept);
 
 /* ===== إحصائيات يوتيوب الحقيقية ===== */
 let ST = {};
+let statsDone = false;
 function renderStats() {
-  setNum($('#stSubs'), ST.subs);
-  setNum($('#stViews'), ST.views);
-  setNum($('#stVids'), ST.vids);
+  [['#stSubs', 'subs'], ['#stViews', 'views'], ['#stVids', 'vids']].forEach(([sel, k]) => {
+    const el = $(sel); if (!el) return;
+    setNum(el, ST[k]);
+    /* إذا لم يصل الرقم من يوتيوب يُخفى مربعه بدلاً من عرض «—» */
+    el.parentElement.hidden = statsDone && ST[k] == null;
+  });
 }
 async function loadStats() {
+  const cacheKey = 'abd-yt-stats';
   try {
-    const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&id=' + CONFIG.channelId + '&key=' + CONFIG.ytApiKey);
-    const s = (await r.json()).items[0].statistics;
-    ST = { subs: s.hiddenSubscriberCount ? null : +s.subscriberCount, views: +s.viewCount, vids: +s.videoCount };
+    const c = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+    if (c && Date.now() - c.t < 30 * 60 * 1000) ST = c.s;
   } catch (e) {}
-  if (CONFIG.statsOverride) ST = CONFIG.statsOverride;
+  if (!ST.views && CONFIG.ytApiKey && !/ضع_/.test(CONFIG.ytApiKey)) {
+    try {
+      const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&id=' + CONFIG.channelId + '&key=' + CONFIG.ytApiKey);
+      const j = await r.json();
+      if (j.error) console.warn('YouTube API:', j.error.message);
+      const s = j.items[0].statistics;
+      ST = { subs: s.hiddenSubscriberCount ? null : +s.subscriberCount, views: +s.viewCount, vids: +s.videoCount };
+      try { localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), s: ST })); } catch (e) {}
+    } catch (e) {}
+  }
+  if (CONFIG.statsOverride && !ST.views) ST = CONFIG.statsOverride;
+  statsDone = true;
   renderStats();
 }
 
@@ -425,7 +416,7 @@ function showNewBar(v) {
   const bar = document.createElement('div');
   bar.className = 'newbar';
   const i = VIDEOS.findIndex(x => x.id === v.id);
-  const label = LANG === 'en' ? 'New video:' : 'نزل فيديو جديد:';
+  const label = LANG === 'en' ? 'New video:' : 'فيديو جديد:';
   const go = LANG === 'en' ? 'Watch now' : 'شاهد الآن';
   bar.innerHTML = '<span>🆕 ' + label + ' <b>' + esc(v.title) + '</b></span>' +
     (v.short || i < 0 ? '<a class="btn small" href="css-designs.html#v-' + esc(v.id) + '">' + go + '</a>'
@@ -435,7 +426,7 @@ function showNewBar(v) {
     if (e.target.closest('[data-nb]')) openVideo(+e.target.closest('[data-nb]').dataset.nb);
     if (e.target.closest('.nb-x')) { try { localStorage.setItem('abd-newbar', v.id); } catch (er) {} bar.remove(); }
   });
-  const top = document.querySelector('.top');
+  const top = document.getElementById('abd-top');
   if (top) top.after(bar);
 }
 async function loadAuto() {

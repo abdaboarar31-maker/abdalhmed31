@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أكاديمية Abd Code — تعلّم HTML وCSS وJavaScript مجاناً بالعربي</title>
 <meta name="description" content="دروس HTML بالعربي من الصفر مع محرر كود حي وتمارين بتتصحح لحالها. مجاناً وبدون تسجيل.">
-<link rel="canonical" href="https://abdcode.pages.dev/academy.html">
+<link rel="canonical" href="https://abdcd.com/academy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Abd Code">
 <meta property="og:title" content="أكاديمية Abd Code — تعلّم البرمجة مجاناً بالعربي">
 <meta property="og:description" content="مسارات مرتبة، كود حي، وتمارين بتتصحح لحالها. بدون تسجيل.">
-<meta property="og:url" content="https://abdcode.pages.dev/academy.html">
+<meta property="og:url" content="https://abdcd.com/academy.html">
 <script>try{var m=localStorage.getItem("abd-theme");if(m)document.documentElement.dataset.theme=m}catch(e){}</script>
 <link rel="stylesheet" href="splash.css?v=3">
 <script src="splash.js?v=3"></script>
@@ -249,7 +249,7 @@ footer{background:none;border-top:1px solid var(--ln)}
 <body>
 <header class="top">
   <a class="brand" href="index.html"><img src="logo.svg" alt="" width="24" height="24"><span>Abd Code</span></a>
-  <nav class="nav" id="nav"><a href="index.html" data-i="n_home">الرئيسية</a><a href="academy.html" class="on" data-i="n_acad">الأكاديمية</a><a href="studio.html" data-i="n_studio">ستوديو الكود</a></nav>
+  <nav class="nav" id="nav"><a href="index.html" data-i="n_home">الرئيسية</a><a href="academy.html" class="on" data-i="n_acad">الأكاديمية</a><a href="studio.html" data-i="n_studio">ستوديو الكود</a><a href="videos.html">الفيديوهات</a><a href="codes.html" data-i="n_codes">أكواد جاهزة</a><a href="css-designs.html">تصاميم CSS</a><a href="store.html" data-i="n_store">المتجر</a></nav>
   <div class="lw"><button id="lang" class="ib lg" type="button" aria-haspopup="true" aria-expanded="false">🌐 <span id="lgn">العربية</span></button>
     <div id="lmenu" class="lmenu" hidden><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div></div>
   <button id="theme" class="ib" type="button" aria-label="Theme">🌙</button>
@@ -397,9 +397,9 @@ const L=[
  ok:d=>d.querySelectorAll('h1').length===1&&d.querySelectorAll('p').length>=2&&[...d.querySelectorAll('h1,p')].every(e=>e.textContent.trim()),
  hint:'لازم h1 واحد بس، وفقرتين p على الأقل، وكلهم فيهم نص.'},
 {u:0,t:'الروابط',b:`<p>الرابط بيتعمل بوسم <code>a</code>، والعنوان بيتحط بالخاصية <code>href</code>. النص بين الوسمين هو اللي بيضغط عليه الزائر.</p>
-<pre>&lt;a href="https://abdcode.pages.dev"&gt;موقعي&lt;/a&gt;</pre>`,
+<pre>&lt;a href="https://abdcd.com"&gt;موقعي&lt;/a&gt;</pre>`,
  task:'اعمل رابط <code>a</code> فيه نص، وعنوانو <code>href</code> بيبدأ بـ <code>https://</code>.',
- start:'<a>اضغط هنا</a>',sol:'<a href="https://abdcode.pages.dev">اضغط هنا</a>',
+ start:'<a>اضغط هنا</a>',sol:'<a href="https://abdcd.com">اضغط هنا</a>',
  ok:d=>{const a=d.querySelector('a[href^="https://"]');return a&&a.textContent.trim()},
  hint:'لازم a فيه href بيبدأ بـ https:// ونص.'},
 {u:1,t:'الصور',b:`<p>وسم <code>img</code> بيعرض صورة. <code>src</code> فيه رابط الصورة، و<code>alt</code> نص بديل بيوصفها (مهم لقوقل وللمكفوفين). وسم img ما إلو وسم إغلاق.</p>
