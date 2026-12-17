@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بين عالمين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ead0;--ink:#1a1a3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b22;--ink:#f6ead0}}
+:root[data-theme="dark"]{--bg:#0b0b22;--ink:#f6ead0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;display:flex;justify-content:center;align-items:center}
+.wrap{position:relative;width:min(100%,900px);aspect-ratio:2/1;touch-action:none;user-select:none}
+canvas{width:100%;height:100%;display:block;border-radius:16px}
+.hud{position:absolute;top:8px;left:16px;right:16px;display:flex;justify-content:space-between;font-weight:800;font-size:clamp(14px,3.2vw,24px);pointer-events:none;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:rgba(10,10,34,.88);border-radius:16px;color:#f6ead0;padding:12px}
+.ov h1{margin:0;font-size:clamp(28px,7vw,52px);font-weight:800;color:#ffd166}
+.ov p{margin:0;font-size:clamp(12px,2.6vw,18px);line-height:1.7;color:#c9c6f2}
+button{font:inherit;font-weight:800;font-size:clamp(16px,3vw,22px);background:#ffd166;color:#1a1a3a;border:0;border-radius:999px;padding:8px 36px;cursor:pointer}
+#mu{position:absolute;top:40px;left:16px;font-size:18px;padding:2px 12px;background:rgba(255,255,255,.2);color:#fff}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="c" width="800" height="400"></canvas>
+  <div class="hud"><span id="sc">0</span><span id="bs"></span></div>
+  <button id="mu" aria-label="الصوت">🔊</button>
+  <div class="ov" id="ov">
+    <h1 id="ttl">بين عالمين</h1>
+    <p id="msg">العوائق البرتقالية صلبة بالنهار فقط، والزرقاء صلبة بالليل فقط.<br>بدّل العالم وامرق من جوّا العائق وخذ نقاط، وكل عبور متتابع بيضاعف النقاط (كومبو).<br>اضغط على الشاشة (أو أي زر بالكيبورد) لتبديل بين النهار والليل.</p>
+    <button id="go">ابدأ</button>
+    <p id="best"></p>
+  </div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),W=800,H=400,G=330,PX=140,S=28,COL=['#ff7a3c','#4ee3ff'];
+const $=id=>document.getElementById(id);const TH=[0,100,250,450,700,1000,1400,1900];
+let jbuf=0,gnd=0,st='menu',dim=0,dimT=0,py=G-S,vy=0,obs=[],gems=[],pops=[],parts=[],speed=330,dist=0,bonus=0,combo=0,comboT=0,stage=1,banner=0,btxt='',flash=0,shake=0,best=0,last=0,AC,mute=0,mt=0,step=0;
+try{best=+localStorage.getItem('twoworlds-best')||0}catch(e){}
+const SK=[];for(let i=0;i<70;i++)SK.push({x:Math.random()*W,y:Math.random()*230,r:Math.random()*1.6+.4,p:Math.random()*6});
+function beep(f,d,ty,v){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'square';o.frequency.value=f;g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+$('mu').onclick=e=>{mute^=1;$('mu').textContent=mute?'🔇':'🔊';e.stopPropagation()};
+function showBest(){$('best').textContent=best?'أفضل نتيجة: '+best:'';$('bs').textContent=best?'الأفضل '+best:''}
+showBest();
+function start(){dim=0;dimT=0;py=G-S;vy=0;obs=[];gems=[];pops=[];parts=[];speed=230;dist=0;jbuf=0;gnd=0;bonus=0;combo=0;stage=1;banner=0;st='play';$('ov').classList.add('hide')}
+function score(){return Math.floor(dist/10)+bonus}
+function boom(){for(let i=0;i<36;i++){const a=Math.random()*6.28,v=80+Math.random()*320;parts.push({x:PX+S/2,y:py+S/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.8,c:COL[dim],s:6})}}
+function die(){st='over';shake=16;boom();beep(110,.5,'sawtooth');const s=score();if(s>best){best=s;try{localStorage.setItem('twoworlds-best',best)}catch(e){}}
+$('ttl').textContent='خسرت';$('msg').innerHTML='نتيجتك: '+s+' · وصلت للمستوى '+stage+'<br>جرّب تعمل كومبو أعلى بالعبور المتتابع.';$('go').textContent='جرّب مرة ثانية';showBest();setTimeout(()=>$('ov').classList.remove('hide'),600)}
+function jump(){if(st==='play')jbuf=.14}
+function flip(){if(st!=='play')return;dim^=1;flash=.3;parts.push({ring:1,x:PX+S/2,y:py+S/2,r:10,l:.35,c:COL[dim]});beep(dim?330:660,.12,'triangle')}
+$('go').onclick=start;
+const wrap=document.querySelector('.wrap');
+wrap.addEventListener('pointerdown',e=>{if(e.target.closest('button')||st!=='play')return;e.preventDefault();flip()});
+wrap.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{const k=e.key;
+ if(k===' '||k==='ArrowUp'||k==='w'){e.preventDefault();st==='play'?flip():start()}
+ else if(k==='x'||k==='Shift'||k==='ArrowDown'||k==='s'){st==='play'?flip():start()}
+ else if(k==='Enter'&&st!=='play')start()});
+function spawn(){const l=obs[obs.length-1],edge=l?l.x+l.w:0,gap=speed*((stage>=3?.8:.95)+Math.random()*.6);
+ if(edge<W-gap){const r=Math.random();let o;
+  if(false)o={x:W+40,w:30,h:30,d:2,t:'s'};
+  else if(stage>=2&&r<.45)o={x:W+40,w:44,h:46,y:G-70,d:Math.random()<.5?0:1,t:'f'};
+  else o={x:W+40,w:30+Math.random()*34,h:34+Math.random()*40,d:Math.random()<.5?0:1,t:'b'};
+  if(o.y===undefined)o.y=G-o.h;obs.push(o);
+  if(o.t!=='f'&&Math.random()<.6)gems.push({x:o.x+o.w+110,y:G-S/2,got:0})}}
+function hitbox(o){return o.x<PX+S&&o.x+o.w>PX&&o.y<py+S&&o.y+o.h>py}
+function update(dt){
+ dimT+=(dim-dimT)*Math.min(1,dt*12);flash=Math.max(0,flash-dt);
+ gnd=py>=G-S-1?.08:gnd-dt;jbuf-=dt;if(jbuf>0&&gnd>0){vy=-640;jbuf=0;gnd=0;beep(520,.1)}
+ vy+=1800*dt;py+=vy*dt;if(py>G-S){py=G-S;vy=0}
+ speed=Math.min(640,speed+dt*6);dist+=speed*dt;
+ let ns=1;for(let i=0;i<TH.length;i++)if(score()>=TH[i])ns=i+1;if(ns!==stage){stage=ns;speed+=25;banner=2.2;btxt='المستوى '+stage+(stage===2?' · مكعّبات طائرة':stage===3?' · عوائق أقرب من بعض':'');beep(780,.25,'triangle',.07);flash=.4}
+ banner=Math.max(0,banner-dt);comboT-=dt;if(comboT<=0)combo=0;
+ mt+=dt;if(mt>.22){mt=0;step++;const n=dim?[220,262,330,262,294,262,247,196]:[262,330,392,330,523,392,330,294];beep(n[step%8]/2,.2,'triangle',.03)}
+ spawn();
+ for(const o of obs){o.x-=speed*dt;
+  if(hitbox(o)){if(o.d===2||o.d===dim)return die();
+   if(!o.got){o.got=1;combo=Math.min(5,combo+1);comboT=3.5;const b=5*combo;bonus+=b;pops.push({t:'+'+b,x:PX,y:py-10,l:1});beep(700+combo*120,.09,'triangle')}}}
+ for(const g of gems){g.x-=speed*dt;if(!g.got&&Math.abs(g.x-PX-S/2)<22&&Math.abs(g.y-py-S/2)<24){g.got=1;bonus+=2;beep(990,.06,'sine')}}
+ obs=obs.filter(o=>o.x+o.w>-20);gems=gems.filter(g=>g.x>-20&&!g.got);
+ for(const p of pops){p.l-=dt;p.y-=30*dt}pops=pops.filter(p=>p.l>0);
+ parts.push({x:PX,y:py+S/2+(Math.random()-.5)*S,vx:-speed*.4,vy:(Math.random()-.5)*40,l:.35,c:COL[dim],s:7});
+ $('sc').textContent=score()}
+function tickParts(dt){for(const p of parts){p.l-=dt;if(p.ring)p.r+=320*dt;else{p.x+=p.vx*dt;p.y+=p.vy*dt}}parts=parts.filter(p=>p.l>0)}
+function sky(c1,c2,a){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+function ridge(off,base,amp,c,a){ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,G);for(let x=0;x<=W;x+=10){const u=x+off;ctx.lineTo(x,base-amp*(.5+.5*Math.sin(u*.011)+.3*Math.sin(u*.027)))}ctx.lineTo(W,G);ctx.fill();ctx.globalAlpha=1}
+function draw(){
+ ctx.save();if(shake>.5){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85}
+ sky('#ffb86b','#ffe9b8',1);sky('#0b0b2e','#2b2766',dimT);
+ const t=performance.now()/1000;
+ for(const s of SK){ctx.globalAlpha=dimT*(.5+.5*Math.sin(t*2+s.p));ctx.fillStyle='#fff';ctx.fillRect(s.x,s.y,s.r,s.r)}ctx.globalAlpha=1;
+ ctx.fillStyle=dimT>.5?'#e8eaff':'#fff4c2';ctx.beginPath();ctx.arc(680,70,dimT>.5?28:40,0,7);ctx.fill();
+ ridge(dist*.08,250,90,'#e59a5a',1-dimT);ridge(dist*.08,250,90,'#1d1a52',dimT);
+ ridge(dist*.2+300,300,60,'#c9712d',1-dimT);ridge(dist*.2+300,300,60,'#13113a',dimT);
+ ctx.fillStyle=dimT>.5?'#201d5c':'#b8642a';ctx.fillRect(0,G,W,H-G);
+ ctx.fillStyle=COL[dim];ctx.fillRect(0,G,W,4);
+ ctx.fillStyle='rgba(255,255,255,.12)';for(let x=-(dist%60);x<W;x+=60)ctx.fillRect(x,G+30,30,3);
+ for(const o of obs){ctx.fillStyle=o.d===2?'#eceaf7':COL[o.d];const solid=o.d===2||o.d===dim;
+  if(o.t==='s'){ctx.beginPath();ctx.moveTo(o.x,G);ctx.lineTo(o.x+o.w/2,G-o.h);ctx.lineTo(o.x+o.w,G);ctx.fill()}
+  else if(solid){ctx.fillRect(o.x,o.y,o.w,o.h);ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(o.x+4,o.y+4,o.w-8,4)}
+  else{ctx.globalAlpha=.18;ctx.fillRect(o.x,o.y,o.w,o.h);ctx.globalAlpha=.75;ctx.setLineDash([5,5]);ctx.strokeStyle=COL[o.d];ctx.lineWidth=2;ctx.strokeRect(o.x,o.y,o.w,o.h);ctx.setLineDash([]);ctx.globalAlpha=1}}
+ ctx.fillStyle='#ffd166';for(const g of gems){ctx.beginPath();ctx.moveTo(g.x,g.y-10);ctx.lineTo(g.x+9,g.y);ctx.lineTo(g.x,g.y+10);ctx.lineTo(g.x-9,g.y);ctx.fill()}
+ for(const p of parts){ctx.globalAlpha=Math.min(1,p.l*3);if(p.ring){ctx.strokeStyle=p.c;ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke()}else{ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s*p.l*2,p.s*p.l*2)}}ctx.globalAlpha=1;
+ if(st!=='over'){ctx.save();ctx.translate(PX+S/2,py+S/2);ctx.rotate(Math.max(-.4,Math.min(.4,vy/1500)));ctx.shadowColor=COL[dim];ctx.shadowBlur=18;ctx.fillStyle='#fff';ctx.fillRect(-S/2,-S/2,S,S);ctx.shadowBlur=0;ctx.fillStyle=COL[dim];ctx.fillRect(-S/2+3,-S/2+3,S-6,S-6);
+  ctx.fillStyle='#fff';ctx.fillRect(2,-7,6,8);ctx.fillRect(-8,-7,6,8);ctx.fillStyle='#111';ctx.fillRect(5,-4,3,4);ctx.fillRect(-5,-4,3,4);ctx.restore()}
+ ctx.font='800 20px Cairo,sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';for(const p of pops){ctx.globalAlpha=Math.min(1,p.l*2);ctx.fillText(p.t,p.x+S/2,p.y)}ctx.globalAlpha=1;
+ {const a=TH[stage-1],b=TH[stage],p=b?Math.min(1,(score()-a)/(b-a)):1;ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(W/2-100,36,200,8);ctx.fillStyle='#ffd166';ctx.fillRect(W/2-100,36,200*p,8);ctx.font='800 16px Cairo,sans-serif';ctx.fillStyle='#fff';ctx.fillText('المستوى '+stage+(b?'':' (الأخير)'),W/2,28)}
+ if(combo>1){ctx.font='800 26px Cairo,sans-serif';ctx.fillStyle='#ffd166';ctx.fillText('كومبو x'+combo,W/2,60)}
+ if(banner>0){ctx.globalAlpha=Math.min(1,banner);ctx.font='800 30px Cairo,sans-serif';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=10;ctx.fillText(btxt,W/2,150);ctx.shadowBlur=0;ctx.globalAlpha=1}
+ if(flash>0){ctx.fillStyle='#fff';ctx.globalAlpha=flash;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+ ctx.textAlign='start';ctx.restore()}
+function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(st==='play')update(dt);tickParts(dt);if(st!=='play')dist+=40*dt;draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

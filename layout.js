@@ -22,7 +22,8 @@
   /* ===== روابط الشريط العلوي ===== */
   var LINKS = [
     { key: 'home',    href: 'index.html',       label: 'الرئيسية',    en: 'Home' },
-    { key: 'academy', href: 'academy.html',     label: 'الأكاديمية',  en: 'Academy', badge: 'جديد' },
+    { key: 'academy', href: 'academy.html',     label: 'الأكاديمية',  en: 'Academy' },
+    { key: 'apps',    href: 'apps.html',        label: 'التطبيقات',   en: 'Apps', badge: 'جديد' },
     { key: 'studio',  href: 'studio.html',      label: 'ستوديو الكود', en: 'Code Studio' },
     { key: 'videos',  href: 'videos.html',      label: 'الفيديوهات',  en: 'Videos' },
     { key: 'codes',   href: 'codes.html',       label: 'أكواد جاهزة', en: 'Ready code' },
@@ -88,7 +89,7 @@
     '.abd-menu[hidden]{display:none}' +
     '.abd-menu button{display:block;width:100%;text-align:start;background:none;border:0;color:#fff;padding:9px 12px;border-radius:8px;font:inherit;cursor:pointer}' +
     '.abd-menu button:hover,.abd-menu button.on{background:rgba(255,255,255,.14)}' +
-    '@media (max-width:1020px){' +
+    '@media (max-width:1120px){' +
       '.abd-burger{display:grid}.abd-brand{margin-inline-end:auto}' +
       '.abd-nav{display:none;position:absolute;top:calc(100% + 8px);inset-inline:0;flex-direction:column;gap:2px;margin:0;padding:8px;background:var(--h-bg);border:1px solid var(--h-line);border-radius:16px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 30px rgba(0,0,0,.35)}' +
       ':root:not([data-theme="light"]) .abd-nav{background:#17143a}' +

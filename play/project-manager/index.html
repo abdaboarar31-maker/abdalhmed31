@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0B11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>مدير المشاريع برو | abdcode</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand-title">
+        <div class="brand-icon">A</div>
+        <div>
+          <h1>مدير المشاريع برو</h1>
+        </div>
+      </div>
+      <span class="brand-badge">abdcode</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total-amount">$0</div>
+        <div class="stat-label">إجمالي العروض</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-value" id="stat-active-count">0</div>
+        <div class="stat-label">قيد التنفيذ</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-value" id="stat-done-count">0</div>
+        <div class="stat-label">مكتملة</div>
+      </div>
+    </section>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="progress">قيد التنفيذ</button>
+      <button class="filter-btn" data-filter="pending">بانتظار الموافقة</button>
+      <button class="filter-btn" data-filter="done">مكتملة</button>
+    </div>
+
+    <div class="projects-list" id="projects-container"></div>
+  </main>
+
+  <button class="fab-btn" id="open-modal-btn">
+    <span>+</span>
+    <span>طلب جديد</span>
+  </button>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>إضافة طلب / عرض سعر جديد</h2>
+        <button class="close-modal" id="close-modal-btn">&times;</button>
+      </div>
+      <form id="project-form">
+        <div class="form-group">
+          <label>عنوان المشروع أو الخدمة</label>
+          <input type="text" id="inp-title" class="form-control" placeholder="مثال: تصميم موقع شخصي متجاوب" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>اسم العميل</label>
+            <input type="text" id="inp-client" class="form-control" placeholder="اسم العميل" required />
+          </div>
+          <div class="form-group">
+            <label>السعر ($)</label>
+            <input type="number" id="inp-price" class="form-control" placeholder="150" min="0" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>الحالة الأولية</label>
+          <select id="inp-status" class="form-control">
+            <option value="progress">قيد التنفيذ</option>
+            <option value="pending">بانتظار الموافقة</option>
+            <option value="done">مكتمل</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>تفاصيل العرض / ملاحظات التسليم</label>
+          <textarea id="inp-notes" class="form-control" rows="2" placeholder="مدة التنفيذ 3 أيام، يشمل التعديلات..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">حفظ وإضافة للقائمة</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم نسخ ملخص العرض بنجاح!</div>
+
+  <footer>abdcode</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
