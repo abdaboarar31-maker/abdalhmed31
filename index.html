@@ -93,35 +93,117 @@
   <!-- لمحة: التطبيق الرسمي -->
   <section id="lamha" class="wrap block" aria-labelledby="lamha-home-t">
     <style>
-      .lm{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:28px;border-radius:24px;color:#f5f0ff;
-        background:radial-gradient(520px 340px at 8% 10%,rgba(217,70,239,.3),transparent 60%),radial-gradient(480px 360px at 95% 95%,rgba(139,92,246,.35),transparent 60%),#1a1033;border:1px solid rgba(217,70,239,.4)}
-      .lm .tg{display:inline-block;font-size:.82rem;font-weight:800;color:#ffd7f2;background:rgba(217,70,239,.22);border:1px solid rgba(217,70,239,.5);padding:3px 12px;border-radius:99px}
-      .lm h2{font-size:clamp(1.7rem,5vw,2.5rem);margin:10px 0 6px;display:flex;align-items:center;gap:10px;color:#fff}
-      .lm h2 span{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:linear-gradient(135deg,#d946ef,#8b5cf6)}
-      .lm p{color:#ddd3f5;margin:0 0 16px;line-height:1.9}
-      .lm .bt{display:flex;flex-wrap:wrap;gap:10px}
-      .lm .b1{display:inline-block;font-weight:800;border-radius:99px;padding:11px 24px;background:linear-gradient(90deg,#d946ef,#8b5cf6);color:#fff;text-decoration:none}
-      .lm .b2{display:inline-block;font-weight:800;border-radius:99px;padding:10px 22px;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none}
-      .lm .ph{display:flex;justify-content:center;gap:12px}
-      .lm .ph img{width:min(46%,170px);border-radius:22px;border:1px solid rgba(255,255,255,.15);box-shadow:0 16px 36px rgba(0,0,0,.45)}
-      .lm .ph img:first-child{transform:translateY(-14px)}
-      @media (max-width:760px){.lm{grid-template-columns:1fr;padding:20px}.lm .ph{order:-1}}
+      #lamha{position:relative}
+      #lamha::before{content:"";position:absolute;inset:-40px 0;z-index:-1;pointer-events:none;background:radial-gradient(520px 380px at 80% 40%,rgba(255,79,216,.18),transparent 70%),radial-gradient(520px 420px at 15% 60%,rgba(168,85,247,.2),transparent 70%)}
+      .lx{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+      .lx .tg{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:800;color:#f5d0fe;background:rgba(217,70,239,.16);border:1px solid rgba(232,121,249,.45);padding:4px 14px;border-radius:99px}
+      .lx h2{display:flex;align-items:center;gap:14px;margin:14px 0 8px;font-size:clamp(2.4rem,7vw,3.6rem);line-height:1.1}
+      .lx h2 img{width:64px;height:64px;border-radius:18px;box-shadow:0 12px 34px rgba(255,79,216,.45)}
+      .lx h2 span{background:linear-gradient(90deg,#fff,#f5d0fe,#c4b5fd,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lxShine 6s linear infinite}
+      :root[data-theme="light"] .lx h2 span{background-image:linear-gradient(90deg,#86198f,#a855f7,#6366f1,#86198f)}
+      @keyframes lxShine{to{background-position:200% 0}}
+      .lx .ld{font-size:1.12rem;color:var(--muted);margin-bottom:18px;line-height:1.9}
+      .lx .ft{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+      .lx .ft span{font-size:.9rem;font-weight:700;padding:6px 14px;border-radius:99px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3)}
+      .lx .ih{font-weight:800;margin-bottom:10px;font-size:.95rem;color:var(--muted)}
+      .dv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      .dv button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border-radius:18px;cursor:pointer;font:inherit;font-weight:800;color:var(--text);background:rgba(255,255,255,.04);border:1px solid rgba(232,121,249,.25);transition:transform .25s,box-shadow .25s,background .25s}
+      .dv button:hover,.dv button:focus-visible{transform:translateY(-4px);background:linear-gradient(160deg,rgba(255,79,216,.22),rgba(99,102,241,.18));box-shadow:0 14px 30px rgba(168,85,247,.35)}
+      .dv svg{width:34px;height:34px}
+      .dv small{font-weight:500;font-size:.75rem;color:var(--muted)}
+      .lx .go{display:inline-flex;margin-top:16px;font-weight:800;color:#f0abfc;text-decoration:none}
+      /* المعرض */
+      .gal{position:relative;aspect-ratio:1100/820}
+      .gal .sl{position:absolute;inset:0;margin:0;opacity:0;transform:scale(.94) translateY(16px);transition:opacity .8s,transform .8s;cursor:zoom-in}
+      .gal .sl.on{opacity:1;transform:none;animation:lxFloat 6s ease-in-out infinite}
+      .gal .sl img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(20,0,50,.5))}
+      .gal .sl.wide img{border-radius:22px;object-fit:cover;box-shadow:0 30px 60px rgba(20,0,50,.5)}
+      .gal .sl:hover img{filter:drop-shadow(0 30px 60px rgba(255,79,216,.45))}
+      @keyframes lxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+      .gal .zm{position:absolute;bottom:14px;inset-inline-start:14px;z-index:3;font-size:.8rem;font-weight:800;color:#fff;background:rgba(15,8,30,.6);backdrop-filter:blur(8px);padding:5px 12px;border-radius:99px;pointer-events:none}
+      .dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+      .dots button{width:10px;height:10px;border-radius:99px;border:0;padding:0;cursor:pointer;background:rgba(168,85,247,.35);transition:width .3s,background .3s}
+      .dots button.on{width:30px;background:linear-gradient(90deg,#ff4fd8,#6366f1)}
+      /* العارض المكبّر */
+      .lb{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(6,3,14,.9);backdrop-filter:blur(8px);padding:20px}
+      .lb[hidden]{display:none}
+      .lb img{max-width:min(1200px,94vw);max-height:84vh;object-fit:contain;border-radius:16px;transition:transform .3s;cursor:zoom-in}
+      .lb img.z{transform:scale(1.7);cursor:zoom-out}
+      .lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
+      .lb .x{top:18px;left:18px}.lb .pv{right:18px;top:50%}.lb .nx{left:18px;top:50%}
+      .lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#e9d5ff;font-weight:700}
+      /* نافذة التثبيت */
+      .im{position:fixed;inset:0;z-index:91;display:grid;place-items:center;background:rgba(6,3,14,.75);backdrop-filter:blur(6px);padding:18px}
+      .im[hidden]{display:none}
+      .im .bx{width:min(420px,100%);border-radius:24px;padding:24px;background:linear-gradient(170deg,#2a1748,#120a24);border:1px solid rgba(232,121,249,.3);color:#f6f0ff;text-align:center;position:relative}
+      .im h3{margin:6px 0 12px;font-size:1.3rem}
+      .im ol{text-align:start;line-height:2;padding-inline-start:1.2em;margin:0 0 16px;color:#e4d8ff}
+      .im .b1{display:inline-block;font-weight:800;border-radius:99px;padding:11px 26px;background:linear-gradient(90deg,#ff4fd8,#a855f7,#6366f1);color:#fff;text-decoration:none}
+      .im .x{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer}
+      @media (max-width:860px){.lx{grid-template-columns:1fr}.gal-w{order:-1}}
+      @media (prefers-reduced-motion:reduce){.gal .sl.on,.lx h2 span{animation:none}}
     </style>
-    <div class="lm">
+    <div class="lx">
       <div>
         <span class="tg">★ التطبيق الرسمي لموقع Abd Code</span>
-        <h2 id="lamha-home-t"><span aria-hidden="true">🔥</span>لمحة</h2>
-        <p>شارك لحظاتك بالصور والنصوص والقصص، وتواصل مع الآخرين برسائل خاصة، مع خيار النشر باسمك أو دون اسم. مجاني ويُثبَّت على الجوال والحاسوب بضغطة واحدة.</p>
-        <div class="bt">
-          <a class="b1" href="https://lamha.abdcode.workers.dev/" target="_blank" rel="noopener">ثبّت لمحة الآن ←</a>
-          <a class="b2" href="apps.html">تعرّف على التطبيق وباقي التطبيقات</a>
+        <h2 id="lamha-home-t"><img src="apps/shots/lamha-icon.svg" alt="" width="64" height="64"><span>لمحة</span></h2>
+        <p class="ld">شارك لحظاتك بالصور والقصص، وتواصل مع الآخرين برسائل خاصة، مع خيار النشر باسمك أو دون اسم. مجاني بالكامل، ويعمل على الجوال والحاسوب.</p>
+        <div class="ft"><span>📸 قصص ومنشورات</span><span>💬 رسائل خاصة</span><span>🕶️ نشر دون اسم</span><span>🔥 مواضيع رائجة</span><span>🌙 وضع ليلي</span></div>
+        <p class="ih">ثبّت لمحة على جهازك:</p>
+        <div class="dv">
+          <button type="button" data-dev="iphone"><svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="1.8" stroke-linecap="round"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4fd8"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4"/><circle cx="12" cy="18.5" r=".6" fill="#ff4fd8"/></svg>آيفون<small>Safari</small></button>
+          <button type="button" data-dev="galaxy"><svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="1.8" stroke-linecap="round"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><circle cx="12" cy="4.6" r=".7" fill="#a855f7"/><path d="M10 19.5h4"/></svg>جالاكسي وأندرويد<small>Chrome</small></button>
+          <button type="button" data-dev="pc"><svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M1.5 19.5h21M9 16l-.5 3.5M15 16l.5 3.5"/></svg>الحاسوب<small>Chrome · Edge</small></button>
         </div>
+        <a class="go" href="apps.html">تعرّف على باقي تطبيقاتي ←</a>
       </div>
-      <div class="ph">
-        <img src="apps/shots/lamha-home.webp" alt="الشاشة الرئيسية في تطبيق لمحة" width="170" height="306" loading="lazy">
-        <img src="apps/shots/lamha-explore.webp" alt="شاشة الاستكشاف في تطبيق لمحة" width="170" height="306" loading="lazy">
+      <div class="gal-w">
+        <div class="gal" id="lgal" aria-roledescription="معرض صور" tabindex="0">
+          <figure class="sl on" data-cap="لمحة على الجوال: الرئيسية والاستكشاف والوضع الفاتح"><img src="apps/shots/lamha-phones.webp" alt="ثلاث شاشات من تطبيق لمحة على الجوال" width="1100" height="820"></figure>
+          <figure class="sl" data-cap="لمحة على الحاسوب"><img src="apps/shots/lamha-desktop.webp" alt="تطبيق لمحة على شاشة الحاسوب" width="1100" height="700" loading="lazy"></figure>
+          <figure class="sl wide" data-cap="لمحة — التطبيق الرسمي لموقع Abd Code"><img src="apps/shots/lamha-promo.webp" alt="تصميم دعائي لتطبيق لمحة" width="1400" height="900" loading="lazy"></figure>
+          <figure class="sl" data-cap="شاشة الاستكشاف والوضع الفاتح"><img src="apps/shots/lamha-screens.webp" alt="شاشتان من تطبيق لمحة" width="700" height="820" loading="lazy"></figure>
+          <span class="zm">🔍 اضغط للتكبير</span>
+        </div>
+        <div class="dots" id="ldots" role="tablist" aria-label="صور لمحة"></div>
       </div>
     </div>
+    <div class="lb" id="llb" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
+      <button class="x" type="button" aria-label="إغلاق">✕</button><button class="pv" type="button" aria-label="السابقة">›</button><button class="nx" type="button" aria-label="التالية">‹</button>
+      <img alt=""><p></p>
+    </div>
+    <div class="im" id="lim" hidden role="dialog" aria-modal="true" aria-labelledby="lim-t">
+      <div class="bx"><button class="x" type="button" aria-label="إغلاق">✕</button><h3 id="lim-t"></h3><ol></ol>
+        <a class="b1" href="https://lamha.abdcode.workers.dev/" target="_blank" rel="noopener">افتح لمحة الآن ←</a></div>
+    </div>
+    <script>
+    (function(){
+      var g=document.getElementById('lgal'),S=[].slice.call(g.querySelectorAll('.sl')),D=document.getElementById('ldots'),i=0,tm=null;
+      S.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','الصورة '+(k+1));b.onclick=function(){show(k);play()};D.appendChild(b)});
+      function show(k){i=(k+S.length)%S.length;S.forEach(function(s,j){s.classList.toggle('on',j===i)});[].forEach.call(D.children,function(b,j){b.classList.toggle('on',j===i)})}
+      function play(){clearInterval(tm);tm=setInterval(function(){show(i+1)},4200)}
+      show(0);play();
+      g.addEventListener('mouseenter',function(){clearInterval(tm)});g.addEventListener('mouseleave',play);
+      var lb=document.getElementById('llb'),li=lb.querySelector('img'),lp=lb.querySelector('p'),last=null;
+      function open(k){show(k);li.src=S[i].querySelector('img').src;li.alt=S[i].querySelector('img').alt;lp.textContent=S[i].dataset.cap;li.classList.remove('z');lb.hidden=false;clearInterval(tm);lb.querySelector('.x').focus()}
+      function close(){lb.hidden=true;play();if(last)last.focus()}
+      g.addEventListener('click',function(){last=g;open(i)});
+      g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();last=g;open(i)}});
+      lb.querySelector('.x').onclick=close;
+      lb.querySelector('.nx').onclick=function(){open(i+1)};lb.querySelector('.pv').onclick=function(){open(i-1)};
+      li.onclick=function(){li.classList.toggle('z')};
+      lb.addEventListener('click',function(e){if(e.target===lb)close()});
+      var im=document.getElementById('lim'),T={
+        iphone:['التثبيت على الآيفون',['افتح لمحة في متصفح Safari.','اضغط زر المشاركة في أسفل الشاشة.','اختر «إضافة إلى الشاشة الرئيسية»، ثم «إضافة».']],
+        galaxy:['التثبيت على جالاكسي وأندرويد',['افتح لمحة في متصفح Chrome.','اضغط النقاط الثلاث في أعلى الشاشة.','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».']],
+        pc:['التثبيت على الحاسوب',['افتح لمحة في Chrome أو Edge.','اضغط أيقونة التثبيت في شريط العنوان.','اختر «تثبيت»، فيظهر التطبيق مع برامجك.']]};
+      [].forEach.call(document.querySelectorAll('.dv button'),function(b){b.onclick=function(){var t=T[b.dataset.dev];im.querySelector('h3').textContent=t[0];im.querySelector('ol').innerHTML=t[1].map(function(x){return '<li>'+x+'</li>'}).join('');im.hidden=false;last=b;im.querySelector('.x').focus()}});
+      function cim(){im.hidden=true;if(last)last.focus()}
+      im.querySelector('.x').onclick=cim;im.addEventListener('click',function(e){if(e.target===im)cim()});
+      document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!lb.hidden)close();if(!im.hidden)cim();if(!lb.hidden||e.key){} });
+      document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='ArrowLeft')open(i+1);if(e.key==='ArrowRight')open(i-1)});
+    })();
+    </script>
   </section>
 
   <section id="how" class="wrap block narrow">
