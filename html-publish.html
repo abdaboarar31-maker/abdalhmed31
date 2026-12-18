@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف تنشر موقعك على الإنترنت مجاناً؟ | Abd Code</title>
+<meta name="description" content="خطوات نشر موقع HTML مجاناً عبر GitHub Pages أو Cloudflare Pages، وما يجب تجهيزه قبل النشر، وكيف يظهر موقعك في بحث جوجل.">
+<link rel="canonical" href="https://abdcd.com/html-publish">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abd Code">
+<meta property="og:title" content="كيف تنشر موقعك على الإنترنت مجاناً؟">
+<meta property="og:description" content="خطوات نشر موقع HTML مجاناً عبر GitHub Pages أو Cloudflare Pages، وما يجب تجهيزه قبل النشر، وكيف يظهر موقعك في بحث جوجل.">
+<meta property="og:url" content="https://abdcd.com/html-publish">
+<meta property="og:image" content="https://abdcd.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="base.css?v=2">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "انشر موقعك", "item": "https://abdcd.com/html-publish"}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+<nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 8 من 8 في HTML</span></nav>
+<h1>كيف تنشر موقعك على الإنترنت مجاناً؟</h1>
+<p class="lead">موقعك جاهز على جهازك، وبقي أن يراه الناس. تستطيع نشره مجاناً، ودون شراء استضافة.</p>
+<h2>الكود</h2>
+<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;موقعي&lt;/title&gt;
+  &lt;meta name="description" content="وصف قصير لموقعي"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلاً بك في موقعي&lt;/h1&gt;
+  &lt;p&gt;الموقع جاهز للنشر.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<h2>ما معنى كل جزء؟</h2>
+<dl class="parts">
+<div><dt><code>viewport</code></dt><dd>تجعل الصفحة تظهر بحجم مناسب على الهاتف.</dd></div>
+<div><dt><code>&lt;title&gt;</code></dt><dd>عنوان الصفحة في التبويب وفي نتائج البحث.</dd></div>
+<div><dt><code>description</code></dt><dd>وصف قصير قد يظهر تحت العنوان في نتائج البحث.</dd></div>
+</dl>
+<h2>جرّب بنفسك</h2>
+<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
+<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="14">&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;موقعي&lt;/title&gt;
+  &lt;meta name="description" content="وصف قصير لموقعي"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلاً بك في موقعي&lt;/h1&gt;
+  &lt;p&gt;الموقع جاهز للنشر.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
+<h2>النشر عبر GitHub Pages</h2>
+<ol>
+<li>أنشئ حساباً مجانياً في موقع GitHub.</li>
+<li>أنشئ مستودعاً جديداً (Repository) واجعله عاماً (Public).</li>
+<li>ارفع ملفات موقعك، على أن يكون اسم الصفحة الرئيسية <code>index.html</code>.</li>
+<li>افتح Settings ثم Pages، واختر الفرع <code>main</code> ثم اضغط Save.</li>
+<li>انتظر دقائق قليلة، وسيظهر رابط موقعك في الصفحة نفسها.</li>
+</ol>
+<h2>بعد النشر</h2>
+<ul>
+<li>افتح الموقع من هاتفك وتأكد من الصور والروابط.</li>
+<li>سجّل موقعك في Google Search Console ليعرفه محرك البحث.</li>
+<li>شارك الرابط مع أصدقائك.</li>
+</ul>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>تسمية الصفحة الرئيسية باسم آخر غير <code>index.html</code>، فلا تفتح عند زيارة الموقع.</li>
+<li>كتابة مسارات من جهازك مثل <code>C:\images\me.jpg</code>، وهي لا تعمل على الإنترنت.</li>
+<li>رفع ملفات فيها كلمات مرور أو معلومات خاصة.</li>
+</ul>
+<h2>أسئلة متكررة</h2>
+<h3>هل أحتاج إلى شراء دومين؟</h3>
+<p>لا. تمنحك خدمات النشر المجانية رابطاً جاهزاً، ويمكنك شراء دومين باسمك لاحقاً وربطه بالموقع.</p>
+<h3>متى يظهر موقعي في جوجل؟</h3>
+<p>قد يستغرق ذلك أياماً أو أسابيع، ولا يضمن أحد موعداً محدداً. التسجيل في Google Search Console يساعد.</p>
+<div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
+<nav class="pn" aria-label="الدروس المجاورة"><a href="html-forms"><small>الدرس السابق</small>النماذج</a><a href="css-start"><small>الدرس التالي</small>أول تنسيق CSS</a></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=3"></script>
+<script src="lesson.js?v=1"></script>
+</body>
+</html>

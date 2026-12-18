@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هيكل صفحة HTML الأساسي: شرح للمبتدئين | Abd Code</title>
+<meta name="description" content="تعرّف على الهيكل الأساسي لأي صفحة HTML: الوسوم html وhead وbody، وما يُكتب في كل جزء، مع كود جاهز للنسخ وتجربة مباشرة.">
+<link rel="canonical" href="https://abdcd.com/html-structure">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abd Code">
+<meta property="og:title" content="هيكل صفحة HTML الأساسي: شرح للمبتدئين">
+<meta property="og:description" content="تعرّف على الهيكل الأساسي لأي صفحة HTML: الوسوم html وhead وbody، وما يُكتب في كل جزء، مع كود جاهز للنسخ وتجربة مباشرة.">
+<meta property="og:url" content="https://abdcd.com/html-structure">
+<meta property="og:image" content="https://abdcd.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="base.css?v=2">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "هيكل الصفحة", "item": "https://abdcd.com/html-structure"}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+<nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 1 من 8 في HTML</span></nav>
+<h1>هيكل صفحة HTML الأساسي: شرح للمبتدئين</h1>
+<p class="lead">كل صفحة على الإنترنت تبدأ بالهيكل نفسه. احفظه مرة واحدة، وستستخدمه في كل موقع تبنيه.</p>
+<h2>الكود</h2>
+<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;صفحتي الأولى&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلاً بك&lt;/h1&gt;
+  &lt;p&gt;هذه أول صفحة أصنعها.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<h2>ما معنى كل جزء؟</h2>
+<dl class="parts">
+<div><dt><code>&lt;!DOCTYPE html&gt;</code></dt><dd>يخبر المتصفح أن الملف مكتوب بلغة HTML الحديثة، ويُكتب دائماً في السطر الأول.</dd></div>
+<div><dt><code>&lt;html lang="ar" dir="rtl"&gt;</code></dt><dd>يحيط بالصفحة كلها. <code>lang</code> تحدد اللغة، و<code>dir="rtl"</code> تجعل الكتابة من اليمين إلى اليسار.</dd></div>
+<div><dt><code>&lt;head&gt;</code></dt><dd>معلومات عن الصفحة لا تظهر داخلها، مثل عنوان التبويب والترميز.</dd></div>
+<div><dt><code>&lt;meta charset="UTF-8"&gt;</code></dt><dd>يجعل الحروف العربية تظهر بشكل صحيح.</dd></div>
+<div><dt><code>&lt;title&gt;</code></dt><dd>النص الذي يظهر في تبويب المتصفح وفي نتائج البحث.</dd></div>
+<div><dt><code>&lt;body&gt;</code></dt><dd>كل ما يراه الزائر: العناوين والنصوص والصور والأزرار.</dd></div>
+</dl>
+<h2>جرّب بنفسك</h2>
+<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
+<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="12">&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;صفحتي الأولى&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلاً بك&lt;/h1&gt;
+  &lt;p&gt;هذه أول صفحة أصنعها.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
+<h2>كيف تُنشئ الصفحة على جهازك؟</h2>
+<ol>
+<li>افتح أي محرر نصوص، مثل المفكرة أو VS Code.</li>
+<li>الصق الكود السابق في ملف جديد.</li>
+<li>احفظ الملف باسم <code>index.html</code>.</li>
+<li>انقر على الملف مرتين ليفتح في المتصفح.</li>
+</ol>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>كتابة محتوى الصفحة داخل <code>head</code> بدلاً من <code>body</code>.</li>
+<li>نسيان وسم الإغلاق، مثل <code>&lt;/p&gt;</code> أو <code>&lt;/h1&gt;</code>.</li>
+<li>حفظ الملف باسم <code>index.html.txt</code>، فيظهر الكود نصاً بدل الصفحة.</li>
+</ul>
+<h2>أسئلة متكررة</h2>
+<h3>ما الفرق بين head وbody؟</h3>
+<p>الجزء <code>head</code> يحمل معلومات عن الصفحة للمتصفح ومحركات البحث، أما <code>body</code> فيحمل المحتوى الذي يراه الزائر.</p>
+<h3>لماذا تظهر الحروف العربية رموزاً غريبة؟</h3>
+<p>غالباً لأن السطر <code>&lt;meta charset="UTF-8"&gt;</code> غير موجود، أو لأن الملف لم يُحفظ بترميز UTF-8.</p>
+<div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
+<nav class="pn" aria-label="الدروس المجاورة"><a href="lessons"><small>الفهرس</small>كل الدروس</a><a href="html-headings"><small>الدرس التالي</small>العناوين والفقرات</a></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=3"></script>
+<script src="lesson.js?v=1"></script>
+</body>
+</html>

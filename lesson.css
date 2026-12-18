@@ -1,0 +1,15 @@
+/* lesson.css — إضافات صفحات الدروس فوق base.css */
+.crumb{color:var(--mut);font-size:.9rem}.crumb a{color:inherit}
+h3{font-size:1.05rem;margin:18px 0 4px}
+ol{padding-inline-start:1.5em}li{margin:4px 0}
+code{overflow-wrap:anywhere}
+.codebox{position:relative}.codebox pre{padding-top:46px}
+.copy{position:absolute;top:8px;right:8px;font:inherit;font-size:.85rem;font-weight:800;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:4px 14px;cursor:pointer}
+.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.parts>div{padding:10px 0;border-bottom:1px solid var(--line)}.parts>div:last-child{border:0}
+.parts dt{font-weight:700}.parts dd{margin:4px 0 0;color:#dcdaf7}
+textarea{height:auto;font-size:16px;margin-top:8px;resize:vertical}iframe{height:240px}
+.box .btn{margin-top:14px}.yt{margin-top:12px;font-size:.95rem}
+.pn a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--tx);font-weight:700}
+.pn a:last-child{text-align:end}.pn small{display:block;color:var(--mut);font-weight:400}
+.toc li{padding:5px 0}

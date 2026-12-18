@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المصفوفات والحلقات في JavaScript: شرح for وforEach | Abd Code</title>
+<meta name="description" content="شرح المصفوفات في JavaScript والمرور على عناصرها بالحلقات for وforEach، وإضافة العناصر وحذفها، مع مثال يبني قائمة وتجربة مباشرة.">
+<link rel="canonical" href="https://abdcd.com/js-arrays-loops">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abd Code">
+<meta property="og:title" content="المصفوفات والحلقات في JavaScript: شرح for وforEach">
+<meta property="og:description" content="شرح المصفوفات في JavaScript والمرور على عناصرها بالحلقات for وforEach، وإضافة العناصر وحذفها، مع مثال يبني قائمة وتجربة مباشرة.">
+<meta property="og:url" content="https://abdcd.com/js-arrays-loops">
+<meta property="og:image" content="https://abdcd.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="base.css?v=2">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "المصفوفات والحلقات", "item": "https://abdcd.com/js-arrays-loops"}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+<nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 5 من 5 في JavaScript</span></nav>
+<h1>المصفوفات والحلقات في JavaScript: شرح for وforEach</h1>
+<p class="lead">المصفوفة تحفظ قيماً كثيرة في متغير واحد، والحلقة تمر عليها كلها بدل تكرار الكود.</p>
+<h2>الكود</h2>
+<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;ul id="list"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const fruits = ["تفاح", "موز", "عنب"];
+  const list = document.getElementById("list");
+
+  fruits.forEach(function (fruit) {
+    const li = document.createElement("li");
+    li.textContent = fruit;
+    list.append(li);
+  });
+&lt;/script&gt;</pre></div>
+<h2>ما معنى كل جزء؟</h2>
+<dl class="parts">
+<div><dt><code>[ ]</code></dt><dd>تُكتب عناصر المصفوفة بين قوسين مربعين وتفصل بينها فاصلة.</dd></div>
+<div><dt><code>forEach</code></dt><dd>تنفذ الدالة مرة لكل عنصر.</dd></div>
+<div><dt><code>createElement</code></dt><dd>تنشئ عنصراً جديداً في الصفحة.</dd></div>
+<div><dt><code>append</code></dt><dd>تضيف العنصر إلى القائمة.</dd></div>
+</dl>
+<h2>جرّب بنفسك</h2>
+<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
+<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="13">&lt;ul id="list"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const fruits = ["تفاح", "موز", "عنب"];
+  const list = document.getElementById("list");
+
+  fruits.forEach(function (fruit) {
+    const li = document.createElement("li");
+    li.textContent = fruit;
+    list.append(li);
+  });
+&lt;/script&gt;</textarea>
+<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
+<h2>أوامر تحتاج إليها</h2>
+<ul>
+<li><code>fruits[0]</code> العنصر الأول، لأن العد يبدأ من الصفر.</li>
+<li><code>fruits.length</code> عدد العناصر.</li>
+<li><code>fruits.push("تين")</code> إضافة عنصر في النهاية.</li>
+<li><code>fruits.pop()</code> حذف العنصر الأخير.</li>
+</ul>
+<h2>الحلقة for</h2>
+<pre>for (let i = 0; i &lt; fruits.length; i++) {
+  console.log(fruits[i]);
+}</pre>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>البدء من الرقم 1، فيضيع العنصر الأول.</li>
+<li>كتابة <code>i &lt;= fruits.length</code>، فتظهر في النهاية القيمة <code>undefined</code>.</li>
+<li>نسيان <code>i++</code>، فلا تتوقف الحلقة وتتجمد الصفحة.</li>
+</ul>
+<h2>أسئلة متكررة</h2>
+<h3>متى أستخدم for ومتى أستخدم forEach؟</h3>
+<p>استخدم <code>forEach</code> للمرور على كل العناصر ببساطة، و<code>for</code> عندما تحتاج إلى التوقف في المنتصف بالأمر <code>break</code>.</p>
+<h3>كيف أبحث عن عنصر في المصفوفة؟</h3>
+<p>بالأمر <code>includes</code>، مثل <code>fruits.includes("موز")</code>، ويعيد <code>true</code> أو <code>false</code>.</p>
+<div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
+<nav class="pn" aria-label="الدروس المجاورة"><a href="js-events"><small>الدرس السابق</small>الأحداث والأزرار</a><a href="lessons"><small>الفهرس</small>كل الدروس</a></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=3"></script>
+<script src="lesson.js?v=1"></script>
+</body>
+</html>

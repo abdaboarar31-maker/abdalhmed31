@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنسيق الخطوط والنصوص في CSS وإضافة خط عربي | Abd Code</title>
+<meta name="description" content="كيف تغيّر حجم الخط ونوعه ومحاذاته في CSS؟ شرح font-size وfont-family وtext-align، وطريقة إضافة خط عربي من Google Fonts.">
+<link rel="canonical" href="https://abdcd.com/css-fonts">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abd Code">
+<meta property="og:title" content="تنسيق الخطوط والنصوص في CSS وإضافة خط عربي">
+<meta property="og:description" content="كيف تغيّر حجم الخط ونوعه ومحاذاته في CSS؟ شرح font-size وfont-family وtext-align، وطريقة إضافة خط عربي من Google Fonts.">
+<meta property="og:url" content="https://abdcd.com/css-fonts">
+<meta property="og:image" content="https://abdcd.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="base.css?v=2">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "الخطوط والنصوص", "item": "https://abdcd.com/css-fonts"}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+<nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 3 من 6 في CSS</span></nav>
+<h1>تنسيق الخطوط والنصوص في CSS وإضافة خط عربي</h1>
+<p class="lead">الخط المناسب يجعل صفحتك أوضح وأجمل. إليك الخصائص التي ستستخدمها في كل مشروع.</p>
+<h2>الكود</h2>
+<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;style&gt;
+  p {
+    font-family: Tahoma, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.8;
+    text-align: center;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;أنا أتعلّم تنسيق النصوص.&lt;/p&gt;</pre></div>
+<h2>ما معنى كل جزء؟</h2>
+<dl class="parts">
+<div><dt><code>font-family</code></dt><dd>نوع الخط. اكتب خطاً بديلاً بعد الفاصلة.</dd></div>
+<div><dt><code>font-size</code></dt><dd>حجم الخط.</dd></div>
+<div><dt><code>font-weight</code></dt><dd>سماكة الخط: <code>bold</code> أو رقم مثل <code>700</code>.</dd></div>
+<div><dt><code>line-height</code></dt><dd>المسافة بين السطور، والقيمة <code>1.8</code> مريحة للنص العربي.</dd></div>
+<div><dt><code>text-align</code></dt><dd>المحاذاة: <code>right</code> أو <code>center</code> أو <code>left</code>.</dd></div>
+</dl>
+<h2>جرّب بنفسك</h2>
+<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
+<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="12">&lt;style&gt;
+  p {
+    font-family: Tahoma, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.8;
+    text-align: center;
+  }
+&lt;/style&gt;
+
+&lt;p&gt;أنا أتعلّم تنسيق النصوص.&lt;/p&gt;</textarea>
+<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
+<h2>إضافة خط عربي من Google Fonts</h2>
+<pre>&lt;link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;style&gt;
+  body { font-family: Tajawal, sans-serif; }
+&lt;/style&gt;</pre>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>استخدام خط لا يدعم العربية، فيظهر النص بخط مختلف عن المتوقع.</li>
+<li>تصغير النص كثيراً. حجم 16 بكسل أو أكثر مناسب للقراءة على الهاتف.</li>
+<li>استخدام <code>letter-spacing</code> مع العربية، لأنها تفصل الحروف المتصلة.</li>
+</ul>
+<h2>أسئلة متكررة</h2>
+<h3>كيف أضع النص في الوسط؟</h3>
+<p>أضف <code>text-align: center;</code> إلى العنصر الذي يحتوي النص.</p>
+<h3>ما أفضل خط عربي للمواقع؟</h3>
+<p>لا يوجد خط واحد للجميع. من الخطوط المجانية الواضحة: Tajawal وCairo وAlmarai.</p>
+<div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
+<nav class="pn" aria-label="الدروس المجاورة"><a href="css-colors"><small>الدرس السابق</small>الألوان والخلفيات</a><a href="css-box-model"><small>الدرس التالي</small>الصندوق: padding وmargin</a></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=3"></script>
+<script src="lesson.js?v=1"></script>
+</body>
+</html>

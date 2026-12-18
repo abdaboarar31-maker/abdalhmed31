@@ -4,46 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كيف تضيف صورة في HTML؟ شرح للمبتدئين | Abd Code</title>
-<meta name="description" content="تعلّم إضافة صورة إلى صفحتك بوسم img: الكود، وشرح src وalt وwidth، وتجربة مباشرة دون تثبيت أي برنامج.">
-<link rel="canonical" href="https://abdcd.com/lesson-images.html">
+<meta name="description" content="تعلّم إضافة صورة إلى صفحتك بوسم img: الكود، وشرح src وalt وwidth، وسبب عدم ظهور الصورة، وتجربة مباشرة دون تثبيت أي برنامج.">
+<link rel="canonical" href="https://abdcd.com/lesson-images">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abd Code">
 <meta property="og:title" content="كيف تضيف صورة في HTML؟ شرح للمبتدئين">
-<meta property="og:description" content="الكود، والشرح، وتجربة مباشرة.">
+<meta property="og:description" content="تعلّم إضافة صورة إلى صفحتك بوسم img: الكود، وشرح src وalt وwidth، وسبب عدم ظهور الصورة، وتجربة مباشرة دون تثبيت أي برنامج.">
+<meta property="og:url" content="https://abdcd.com/lesson-images">
+<meta property="og:image" content="https://abdcd.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="base.css?v=2">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "الصور", "item": "https://abdcd.com/lesson-images"}]}</script>
 </head>
 <body>
 <div id="site-header"></div>
 
 <main class="wrap">
-<h1>كيف تضيف صورة في HTML؟</h1>
+<nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 4 من 8 في HTML</span></nav>
+<h1>كيف تضيف صورة في HTML؟ شرح للمبتدئين</h1>
 <p class="lead">بسطر واحد تستطيع إضافة أي صورة إلى صفحتك، وهذه من أولى الخطوات لبناء موقع حقيقي.</p>
 <h2>الكود</h2>
-<pre>&lt;img src="logo.svg" alt="شعار الموقع" width="120"&gt;</pre>
+<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;img src="logo.svg" alt="شعار الموقع" width="120"&gt;</pre></div>
 <h2>ما معنى كل جزء؟</h2>
-<ul>
-<li><b>src:</b> مسار الصورة أو رابطها.</li>
-<li><b>alt:</b> وصف نصي يظهر إذا لم تُحمَّل الصورة، ويساعد محركات البحث وقارئات الشاشة.</li>
-<li><b>width:</b> عرض الصورة بالبكسل.</li>
-</ul>
+<dl class="parts">
+<div><dt><code>src</code></dt><dd>مسار الصورة أو رابطها.</dd></div>
+<div><dt><code>alt</code></dt><dd>وصف نصي يظهر إذا لم تُحمَّل الصورة، ويساعد محركات البحث وقارئات الشاشة.</dd></div>
+<div><dt><code>width</code></dt><dd>عرض الصورة بالبكسل.</dd></div>
+</dl>
 <h2>جرّب بنفسك</h2>
-<textarea id="t" aria-label="محرر الكود">&lt;img src="logo.svg" alt="شعار الموقع" width="120"&gt;</textarea>
-<iframe id="f" title="النتيجة"></iframe>
+<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
+<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="4">&lt;img src="logo.svg" alt="شعار الموقع" width="120"&gt;</textarea>
+<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
+<h2>كيف تكتب مسار الصورة؟</h2>
+<ul>
+<li>الصورة بجانب ملف الصفحة: <code>src="me.jpg"</code></li>
+<li>الصورة داخل مجلد اسمه images: <code>src="images/me.jpg"</code></li>
+<li>الصورة على الإنترنت: <code>src="https://example.com/me.jpg"</code></li>
+</ul>
+<h2>صورة تناسب شاشة الهاتف</h2>
+<pre>&lt;style&gt;
+  img { max-width: 100%; height: auto; }
+&lt;/style&gt;
+&lt;img src="logo.svg" alt="شعار الموقع"&gt;</pre>
 <h2>أخطاء شائعة</h2>
 <ul>
 <li>كتابة اسم الصورة خطأً، أو اختلاف الحروف الكبيرة والصغيرة.</li>
-<li>وجود الصورة في مجلد آخر ونسيان كتابة المسار (مثلاً <code>images/me.jpg</code>).</li>
-<li>نسيان خاصية alt.</li>
+<li>وجود الصورة في مجلد آخر ونسيان كتابة المسار، مثل <code>images/me.jpg</code>.</li>
+<li>نسيان الخاصية <code>alt</code>.</li>
 </ul>
-<div class="box"><p>هل أعجبك الشرح؟ شاهد الفيديو واشترك في القناة.</p><br><a class="btn" href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">▶ قناتي على اليوتيوب</a></div>
-<nav class="pn"><a href="codes.html">أكواد جاهزة</a><a href="academy.html">كل الدروس</a></nav>
+<h2>أسئلة متكررة</h2>
+<h3>لماذا لا تظهر الصورة في صفحتي؟</h3>
+<p>راجع ثلاثة أمور: اسم الملف وامتداده، ومكان الملف بالنسبة إلى الصفحة، وحالة الحروف الكبيرة والصغيرة.</p>
+<h3>هل لوسم img وسم إغلاق؟</h3>
+<p>لا، فهو وسم مفرد لا يحيط بأي محتوى.</p>
+<div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
+<nav class="pn" aria-label="الدروس المجاورة"><a href="html-links"><small>الدرس السابق</small>الروابط</a><a href="html-lists"><small>الدرس التالي</small>القوائم</a></nav>
 </main>
 
 <div id="site-footer"></div>
-<script src="layout.js?v=2"></script>
-<script>
-const t=document.getElementById('t'),f=document.getElementById('f');
-const r=()=>{f.srcdoc='<base href="'+location.href+'"><body style="margin:12px;font-family:sans-serif">'+t.value};
-t.addEventListener('input',r);r();
-</script>
+<script src="layout.js?v=3"></script>
+<script src="lesson.js?v=1"></script>
 </body>
 </html>

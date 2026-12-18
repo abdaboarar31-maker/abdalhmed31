@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف تعمل جدولاً في HTML؟ شرح مع كود جاهز | Abd Code</title>
+<meta name="description" content="طريقة عمل جدول في HTML بوسوم table وtr وth وtd، وإضافة حدود وألوان، ودمج الخلايا بخاصية colspan وrowspan، مع تجربة مباشرة.">
+<link rel="canonical" href="https://abdcd.com/html-tables">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abd Code">
+<meta property="og:title" content="كيف تعمل جدولاً في HTML؟ شرح مع كود جاهز">
+<meta property="og:description" content="طريقة عمل جدول في HTML بوسوم table وtr وth وtd، وإضافة حدود وألوان، ودمج الخلايا بخاصية colspan وrowspan، مع تجربة مباشرة.">
+<meta property="og:url" content="https://abdcd.com/html-tables">
+<meta property="og:image" content="https://abdcd.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="base.css?v=2">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "الجداول", "item": "https://abdcd.com/html-tables"}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+<nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 6 من 8 في HTML</span></nav>
+<h1>كيف تعمل جدولاً في HTML؟ شرح مع كود جاهز</h1>
+<p class="lead">الجدول يعرض البيانات في صفوف وأعمدة، مثل الأسعار والعلامات والمواعيد. ويتكون من أربعة وسوم فقط.</p>
+<h2>الكود</h2>
+<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;الاسم&lt;/th&gt;
+    &lt;th&gt;العلامة&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;سارة&lt;/td&gt;
+    &lt;td&gt;95&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;أحمد&lt;/td&gt;
+    &lt;td&gt;88&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre></div>
+<h2>ما معنى كل جزء؟</h2>
+<dl class="parts">
+<div><dt><code>&lt;table&gt;</code></dt><dd>يحيط بالجدول كله.</dd></div>
+<div><dt><code>&lt;tr&gt;</code></dt><dd>صف واحد.</dd></div>
+<div><dt><code>&lt;th&gt;</code></dt><dd>خلية عنوان، ويظهر نصها عريضاً وفي الوسط.</dd></div>
+<div><dt><code>&lt;td&gt;</code></dt><dd>خلية بيانات عادية.</dd></div>
+</dl>
+<h2>جرّب بنفسك</h2>
+<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
+<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="15">&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;الاسم&lt;/th&gt;
+    &lt;th&gt;العلامة&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;سارة&lt;/td&gt;
+    &lt;td&gt;95&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;أحمد&lt;/td&gt;
+    &lt;td&gt;88&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</textarea>
+<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
+<h2>جدول أجمل بلغة CSS</h2>
+<pre>&lt;style&gt;
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+  th { background: #ff6a2b; color: white; }
+&lt;/style&gt;</pre>
+<h2>دمج الخلايا</h2>
+<ul>
+<li><code>colspan="2"</code> تجعل الخلية تمتد على عمودين.</li>
+<li><code>rowspan="2"</code> تجعل الخلية تمتد على صفين.</li>
+</ul>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>اختلاف عدد الخلايا بين صف وآخر، فيظهر الجدول غير متساوٍ.</li>
+<li>كتابة <code>td</code> خارج <code>tr</code>.</li>
+<li>استخدام الجدول لتقسيم الصفحة. الجداول للبيانات، والتقسيم يكون بـ Flexbox.</li>
+</ul>
+<h2>أسئلة متكررة</h2>
+<h3>لماذا لا تظهر حدود الجدول؟</h3>
+<p>لأن المتصفح لا يرسمها تلقائياً. أضف <code>border: 1px solid</code> للخلايا بلغة CSS.</p>
+<h3>كيف أزيل الفراغ بين حدود الخلايا؟</h3>
+<p>أضف <code>border-collapse: collapse;</code> إلى <code>table</code>.</p>
+<div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
+<nav class="pn" aria-label="الدروس المجاورة"><a href="html-lists"><small>الدرس السابق</small>القوائم</a><a href="html-forms"><small>الدرس التالي</small>النماذج</a></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=3"></script>
+<script src="lesson.js?v=1"></script>
+</body>
+</html>

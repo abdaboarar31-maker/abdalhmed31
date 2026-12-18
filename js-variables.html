@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتغيرات في JavaScript: الفرق بين let وconst وvar | Abd Code</title>
+<meta name="description" content="شرح المتغيرات في JavaScript للمبتدئين: الفرق بين let وconst وvar، وأنواع القيم، وعرض قيمة المتغير داخل الصفحة، مع تجربة مباشرة.">
+<link rel="canonical" href="https://abdcd.com/js-variables">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abd Code">
+<meta property="og:title" content="المتغيرات في JavaScript: الفرق بين let وconst وvar">
+<meta property="og:description" content="شرح المتغيرات في JavaScript للمبتدئين: الفرق بين let وconst وvar، وأنواع القيم، وعرض قيمة المتغير داخل الصفحة، مع تجربة مباشرة.">
+<meta property="og:url" content="https://abdcd.com/js-variables">
+<meta property="og:image" content="https://abdcd.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="base.css?v=2">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "المتغيرات", "item": "https://abdcd.com/js-variables"}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+<nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 1 من 5 في JavaScript</span></nav>
+<h1>المتغيرات في JavaScript: الفرق بين let وconst وvar</h1>
+<p class="lead">المتغير اسم تحفظ فيه قيمة لتستخدمها لاحقاً. وكل برنامج تكتبه سيعتمد عليه.</p>
+<h2>الكود</h2>
+<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;p id="out"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const name = "سارة";
+  let points = 10;
+  points = points + 5;
+
+  document.getElementById("out").textContent = name + " لديها " + points + " نقطة";
+&lt;/script&gt;</pre></div>
+<h2>ما معنى كل جزء؟</h2>
+<dl class="parts">
+<div><dt><code>const</code></dt><dd>متغير لا يُعاد تعيين قيمته.</dd></div>
+<div><dt><code>let</code></dt><dd>متغير يمكنك تغيير قيمته لاحقاً.</dd></div>
+<div><dt><code>=</code></dt><dd>تضع القيمة في المتغير، ولا تعني المساواة كما في الرياضيات.</dd></div>
+<div><dt><code>textContent</code></dt><dd>تكتب النص داخل عنصر في الصفحة.</dd></div>
+</dl>
+<h2>جرّب بنفسك</h2>
+<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
+<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="10">&lt;p id="out"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const name = "سارة";
+  let points = 10;
+  points = points + 5;
+
+  document.getElementById("out").textContent = name + " لديها " + points + " نقطة";
+&lt;/script&gt;</textarea>
+<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
+<h2>أنواع القيم الأساسية</h2>
+<ul>
+<li>نص، ويُكتب بين علامتي اقتباس: <code>"مرحباً"</code></li>
+<li>رقم: <code>25</code></li>
+<li>صح أو خطأ: <code>true</code> أو <code>false</code></li>
+</ul>
+<h2>أيهما أختار؟</h2>
+<p>ابدأ بـ <code>const</code> دائماً، وانتقل إلى <code>let</code> عندما تحتاج إلى تغيير القيمة. أما <code>var</code> فهي الطريقة القديمة، وستراها في الأكواد القديمة.</p>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>كتابة الرقم بين علامتي اقتباس: <code>"5" + 1</code> تعطي النص 51 وليس 6.</li>
+<li>محاولة تغيير متغير عُرّف بـ <code>const</code>، فيظهر خطأ.</li>
+<li>اختلاف حالة الحروف: <code>Name</code> و<code>name</code> متغيران مختلفان.</li>
+</ul>
+<h2>أسئلة متكررة</h2>
+<h3>ما الفرق بين let وvar؟</h3>
+<p>يعمل <code>let</code> داخل الأقواس التي عُرّف فيها فقط، أما <code>var</code> فيخرج من أقواس الشرط والحلقة، وقد يسبب أخطاء يصعب اكتشافها.</p>
+<h3>أين أرى الأخطاء؟</h3>
+<p>افتح أدوات المطور في المتصفح بالضغط على F12، ثم اختر Console.</p>
+<div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
+<nav class="pn" aria-label="الدروس المجاورة"><a href="css-hover-transition"><small>الدرس السابق</small>الحركة: hover وtransition</a><a href="js-functions"><small>الدرس التالي</small>الدوال</a></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=3"></script>
+<script src="lesson.js?v=1"></script>
+</body>
+</html>

@@ -54,7 +54,7 @@
 
   var year = new Date().getFullYear();
   var footLinks =
-    '<a href="about.html">من أنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="codes.html">أكواد جاهزة</a> · ' +
+    '<a href="lessons">كل الدروس</a> · <a href="about.html">من أنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="codes.html">أكواد جاهزة</a> · ' +
     '<a href="' + (isIndex ? '' : 'index.html') + '#contact">تواصل معي</a> · <a href="' + YT_URL + '" target="_blank" rel="noopener">قناة اليوتيوب</a>';
   var footer = cfg.foot === 'compact'
     ? '<footer id="abd-foot" class="abd-foot abd-compact">© ' + year + ' Abd Code · ' + footLinks + '</footer>'

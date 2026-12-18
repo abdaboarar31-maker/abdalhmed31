@@ -21,10 +21,6 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
-    <loc>https://abdcd.com/lesson-images.html</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
-  <url>
     <loc>https://abdcd.com/academy.html</loc>
     <lastmod>2026-12-17</lastmod>
   </url>
@@ -41,4 +37,24 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url><loc>https://abdcd.com/apps.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://abdcd.com/lessons</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/html-structure</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/html-headings</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/html-links</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/lesson-images</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/html-lists</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/html-tables</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/html-forms</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/html-publish</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/css-start</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/css-colors</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/css-fonts</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/css-box-model</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/css-flexbox</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/css-hover-transition</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/js-variables</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/js-functions</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/js-if-else</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/js-events</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://abdcd.com/js-arrays-loops</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

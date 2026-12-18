@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف تعمل نموذج تواصل في HTML؟ شرح form وinput | Abd Code</title>
+<meta name="description" content="طريقة عمل نموذج في HTML: وسوم form وinput وlabel وtextarea وbutton، وأنواع الحقول، والحقول الإلزامية، مع نموذج جاهز للنسخ.">
+<link rel="canonical" href="https://abdcd.com/html-forms">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abd Code">
+<meta property="og:title" content="كيف تعمل نموذج تواصل في HTML؟ شرح form وinput">
+<meta property="og:description" content="طريقة عمل نموذج في HTML: وسوم form وinput وlabel وtextarea وbutton، وأنواع الحقول، والحقول الإلزامية، مع نموذج جاهز للنسخ.">
+<meta property="og:url" content="https://abdcd.com/html-forms">
+<meta property="og:image" content="https://abdcd.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="base.css?v=2">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "النماذج", "item": "https://abdcd.com/html-forms"}]}</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+<nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 7 من 8 في HTML</span></nav>
+<h1>كيف تعمل نموذج تواصل في HTML؟ شرح form وinput</h1>
+<p class="lead">النموذج هو ما يكتب فيه الزائر اسمه ورسالته. ومنه تُبنى صفحات التواصل والتسجيل والبحث.</p>
+<h2>الكود</h2>
+<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;form&gt;
+  &lt;label for="name"&gt;الاسم&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+
+  &lt;label for="mail"&gt;البريد الإلكتروني&lt;/label&gt;
+  &lt;input type="email" id="mail" name="mail"&gt;
+
+  &lt;label for="msg"&gt;رسالتك&lt;/label&gt;
+  &lt;textarea id="msg" name="msg" rows="3"&gt;&lt;/textarea&gt;
+
+  &lt;button&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;</pre></div>
+<h2>ما معنى كل جزء؟</h2>
+<dl class="parts">
+<div><dt><code>&lt;form&gt;</code></dt><dd>يحيط بجميع حقول النموذج.</dd></div>
+<div><dt><code>&lt;label&gt;</code></dt><dd>اسم الحقل. القيمة في <code>for</code> تطابق <code>id</code> الحقل، فيُفتح الحقل عند الضغط على اسمه.</dd></div>
+<div><dt><code>&lt;input&gt;</code></dt><dd>حقل من سطر واحد، ويتغير شكله بحسب <code>type</code>.</dd></div>
+<div><dt><code>&lt;textarea&gt;</code></dt><dd>حقل لنص طويل.</dd></div>
+<div><dt><code>required</code></dt><dd>تمنع الإرسال إذا كان الحقل فارغاً.</dd></div>
+<div><dt><code>&lt;button&gt;</code></dt><dd>زر الإرسال.</dd></div>
+</dl>
+<h2>جرّب بنفسك</h2>
+<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
+<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="13">&lt;form&gt;
+  &lt;label for="name"&gt;الاسم&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+
+  &lt;label for="mail"&gt;البريد الإلكتروني&lt;/label&gt;
+  &lt;input type="email" id="mail" name="mail"&gt;
+
+  &lt;label for="msg"&gt;رسالتك&lt;/label&gt;
+  &lt;textarea id="msg" name="msg" rows="3"&gt;&lt;/textarea&gt;
+
+  &lt;button&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;</textarea>
+<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
+<h2>أشهر أنواع الحقول</h2>
+<ul>
+<li><code>type="text"</code> نص عادي.</li>
+<li><code>type="email"</code> بريد إلكتروني، ويتحقق المتصفح من صيغته.</li>
+<li><code>type="password"</code> كلمة مرور لا تظهر حروفها.</li>
+<li><code>type="number"</code> رقم.</li>
+<li><code>type="date"</code> تاريخ.</li>
+<li><code>type="checkbox"</code> مربع اختيار.</li>
+</ul>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>نسيان الخاصية <code>name</code>، فلا تصل قيمة الحقل عند الإرسال.</li>
+<li>الاكتفاء بـ <code>placeholder</code> دون <code>label</code>، فيختفي اسم الحقل عند بدء الكتابة.</li>
+<li>الاعتقاد بأن HTML وحدها ترسل الرسالة إلى بريدك.</li>
+</ul>
+<h2>أسئلة متكررة</h2>
+<h3>إلى أين تذهب بيانات النموذج؟</h3>
+<p>إلى العنوان المكتوب في الخاصية <code>action</code>. لغة HTML ترسم النموذج فقط، وتحتاج إلى خادم أو خدمة نماذج تستقبل الرسائل.</p>
+<h3>كيف أجعل الحقل إلزامياً؟</h3>
+<p>أضف كلمة <code>required</code> داخل وسم <code>input</code>.</p>
+<div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
+<nav class="pn" aria-label="الدروس المجاورة"><a href="html-tables"><small>الدرس السابق</small>الجداول</a><a href="html-publish"><small>الدرس التالي</small>انشر موقعك</a></nav>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=3"></script>
+<script src="lesson.js?v=1"></script>
+</body>
+</html>
