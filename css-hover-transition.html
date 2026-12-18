@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="base.css?v=2">
-<link rel="stylesheet" href="lesson.css?v=1">
+<link rel="stylesheet" href="lesson.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "الحركة: hover وtransition", "item": "https://abdcd.com/css-hover-transition"}]}</script>
 </head>
 <body>
@@ -25,8 +25,7 @@
 <nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 6 من 6 في CSS</span></nav>
 <h1>تأثير hover في CSS: زر يتحرك عند مرور الماوس</h1>
 <p class="lead">حركة بسيطة عند مرور الماوس تجعل الأزرار حية، وتخبر الزائر بأن العنصر قابل للضغط.</p>
-<h2>الكود</h2>
-<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;style&gt;
+<div class="win"><iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe><div class="cb"><div class="ct"><span>عدّل الكود وشاهد النتيجة</span><button class="copy" type="button" id="cp">نسخ</button></div><textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="18">&lt;style&gt;
   button {
     padding: 14px 30px;
     border: 0;
@@ -42,33 +41,13 @@
   }
 &lt;/style&gt;
 
-&lt;button&gt;مرّر الماوس هنا&lt;/button&gt;</pre></div>
+&lt;button&gt;مرّر الماوس هنا&lt;/button&gt;</textarea></div></div>
 <h2>ما معنى كل جزء؟</h2>
 <dl class="parts">
 <div><dt><code>:hover</code></dt><dd>تُطبَّق التنسيقات عندما يمر مؤشر الماوس فوق العنصر.</dd></div>
 <div><dt><code>transition: 0.3s</code></dt><dd>مدة الانتقال بين الشكلين، وهي ما يجعل الحركة ناعمة.</dd></div>
 <div><dt><code>transform</code></dt><dd>تحريك العنصر أو تكبيره أو تدويره.</dd></div>
 </dl>
-<h2>جرّب بنفسك</h2>
-<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
-<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="16">&lt;style&gt;
-  button {
-    padding: 14px 30px;
-    border: 0;
-    border-radius: 50px;
-    background: #ff6a2b;
-    color: white;
-    font-size: 18px;
-    transition: 0.3s;
-  }
-  button:hover {
-    background: #e04f12;
-    transform: translateY(-4px);
-  }
-&lt;/style&gt;
-
-&lt;button&gt;مرّر الماوس هنا&lt;/button&gt;</textarea>
-<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
 <h2>حركات جاهزة داخل :hover</h2>
 <ul>
 <li>تكبير: <code>transform: scale(1.1);</code></li>
@@ -83,16 +62,14 @@
 <li>إخفاء معلومة مهمة لا تظهر إلا عند مرور الماوس، فزائر الهاتف لن يراها.</li>
 </ul>
 <h2>أسئلة متكررة</h2>
-<h3>هل يعمل hover على الهاتف؟</h3>
-<p>لا يوجد مؤشر ماوس على الهاتف، وقد يظهر التأثير عند اللمس. استخدم <code>:active</code> لإظهار أثر الضغط.</p>
-<h3>كيف أجعل الحركة أبطأ؟</h3>
-<p>زد المدة، مثل <code>transition: 0.8s;</code>.</p>
+<details class="qa"><summary>هل يعمل hover على الهاتف؟</summary><p>لا يوجد مؤشر ماوس على الهاتف، وقد يظهر التأثير عند اللمس. استخدم <code>:active</code> لإظهار أثر الضغط.</p></details>
+<details class="qa"><summary>كيف أجعل الحركة أبطأ؟</summary><p>زد المدة، مثل <code>transition: 0.8s;</code>.</p></details>
 <div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
 <nav class="pn" aria-label="الدروس المجاورة"><a href="css-flexbox"><small>الدرس السابق</small>Flexbox للتخطيط</a><a href="js-variables"><small>الدرس التالي</small>المتغيرات</a></nav>
 </main>
 
 <div id="site-footer"></div>
 <script src="layout.js?v=3"></script>
-<script src="lesson.js?v=1"></script>
+<script src="lesson.js?v=2"></script>
 </body>
 </html>

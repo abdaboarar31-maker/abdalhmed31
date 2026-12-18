@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="base.css?v=2">
-<link rel="stylesheet" href="lesson.css?v=1">
+<link rel="stylesheet" href="lesson.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "هيكل الصفحة", "item": "https://abdcd.com/html-structure"}]}</script>
 </head>
 <body>
@@ -25,8 +25,7 @@
 <nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 1 من 8 في HTML</span></nav>
 <h1>هيكل صفحة HTML الأساسي: شرح للمبتدئين</h1>
 <p class="lead">كل صفحة على الإنترنت تبدأ بالهيكل نفسه. احفظه مرة واحدة، وستستخدمه في كل موقع تبنيه.</p>
-<h2>الكود</h2>
-<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;!DOCTYPE html&gt;
+<div class="win"><iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe><div class="cb"><div class="ct"><span>عدّل الكود وشاهد النتيجة</span><button class="copy" type="button" id="cp">نسخ</button></div><textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="12">&lt;!DOCTYPE html&gt;
 &lt;html lang="ar" dir="rtl"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
@@ -36,7 +35,7 @@
   &lt;h1&gt;أهلاً بك&lt;/h1&gt;
   &lt;p&gt;هذه أول صفحة أصنعها.&lt;/p&gt;
 &lt;/body&gt;
-&lt;/html&gt;</pre></div>
+&lt;/html&gt;</textarea></div></div>
 <h2>ما معنى كل جزء؟</h2>
 <dl class="parts">
 <div><dt><code>&lt;!DOCTYPE html&gt;</code></dt><dd>يخبر المتصفح أن الملف مكتوب بلغة HTML الحديثة، ويُكتب دائماً في السطر الأول.</dd></div>
@@ -46,20 +45,6 @@
 <div><dt><code>&lt;title&gt;</code></dt><dd>النص الذي يظهر في تبويب المتصفح وفي نتائج البحث.</dd></div>
 <div><dt><code>&lt;body&gt;</code></dt><dd>كل ما يراه الزائر: العناوين والنصوص والصور والأزرار.</dd></div>
 </dl>
-<h2>جرّب بنفسك</h2>
-<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
-<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="12">&lt;!DOCTYPE html&gt;
-&lt;html lang="ar" dir="rtl"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;title&gt;صفحتي الأولى&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;أهلاً بك&lt;/h1&gt;
-  &lt;p&gt;هذه أول صفحة أصنعها.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</textarea>
-<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
 <h2>كيف تُنشئ الصفحة على جهازك؟</h2>
 <ol>
 <li>افتح أي محرر نصوص، مثل المفكرة أو VS Code.</li>
@@ -74,16 +59,14 @@
 <li>حفظ الملف باسم <code>index.html.txt</code>، فيظهر الكود نصاً بدل الصفحة.</li>
 </ul>
 <h2>أسئلة متكررة</h2>
-<h3>ما الفرق بين head وbody؟</h3>
-<p>الجزء <code>head</code> يحمل معلومات عن الصفحة للمتصفح ومحركات البحث، أما <code>body</code> فيحمل المحتوى الذي يراه الزائر.</p>
-<h3>لماذا تظهر الحروف العربية رموزاً غريبة؟</h3>
-<p>غالباً لأن السطر <code>&lt;meta charset="UTF-8"&gt;</code> غير موجود، أو لأن الملف لم يُحفظ بترميز UTF-8.</p>
+<details class="qa"><summary>ما الفرق بين head وbody؟</summary><p>الجزء <code>head</code> يحمل معلومات عن الصفحة للمتصفح ومحركات البحث، أما <code>body</code> فيحمل المحتوى الذي يراه الزائر.</p></details>
+<details class="qa"><summary>لماذا تظهر الحروف العربية رموزاً غريبة؟</summary><p>غالباً لأن السطر <code>&lt;meta charset="UTF-8"&gt;</code> غير موجود، أو لأن الملف لم يُحفظ بترميز UTF-8.</p></details>
 <div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
 <nav class="pn" aria-label="الدروس المجاورة"><a href="lessons"><small>الفهرس</small>كل الدروس</a><a href="html-headings"><small>الدرس التالي</small>العناوين والفقرات</a></nav>
 </main>
 
 <div id="site-footer"></div>
 <script src="layout.js?v=3"></script>
-<script src="lesson.js?v=1"></script>
+<script src="lesson.js?v=2"></script>
 </body>
 </html>

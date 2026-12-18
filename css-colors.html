@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="base.css?v=2">
-<link rel="stylesheet" href="lesson.css?v=1">
+<link rel="stylesheet" href="lesson.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "الألوان والخلفيات", "item": "https://abdcd.com/css-colors"}]}</script>
 </head>
 <body>
@@ -25,30 +25,19 @@
 <nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 2 من 6 في CSS</span></nav>
 <h1>الألوان والخلفيات في CSS: شرح مع أمثلة</h1>
 <p class="lead">بخاصيتين فقط تغيّر شكل صفحتك بالكامل: لون للنص، ولون للخلفية.</p>
-<h2>الكود</h2>
-<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;style&gt;
+<div class="win"><iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe><div class="cb"><div class="ct"><span>عدّل الكود وشاهد النتيجة</span><button class="copy" type="button" id="cp">نسخ</button></div><textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="8">&lt;style&gt;
   body { background-color: #0f172a; color: white; }
   h1 { color: #ffc23c; }
 &lt;/style&gt;
 
 &lt;h1&gt;ليلة هادئة&lt;/h1&gt;
-&lt;p&gt;نص أبيض على خلفية داكنة.&lt;/p&gt;</pre></div>
+&lt;p&gt;نص أبيض على خلفية داكنة.&lt;/p&gt;</textarea></div></div>
 <h2>ما معنى كل جزء؟</h2>
 <dl class="parts">
 <div><dt><code>color</code></dt><dd>لون النص.</dd></div>
 <div><dt><code>background-color</code></dt><dd>لون الخلفية.</dd></div>
 <div><dt><code>#0f172a</code></dt><dd>كود اللون: علامة <code>#</code> ثم ستة رموز تمثل الأحمر والأخضر والأزرق.</dd></div>
 </dl>
-<h2>جرّب بنفسك</h2>
-<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
-<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="8">&lt;style&gt;
-  body { background-color: #0f172a; color: white; }
-  h1 { color: #ffc23c; }
-&lt;/style&gt;
-
-&lt;h1&gt;ليلة هادئة&lt;/h1&gt;
-&lt;p&gt;نص أبيض على خلفية داكنة.&lt;/p&gt;</textarea>
-<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
 <h2>طرق كتابة اللون</h2>
 <ul>
 <li>بالاسم: <code>red</code> أو <code>teal</code>.</li>
@@ -69,16 +58,14 @@ body { background: url("sky.jpg") center / cover no-repeat; }</pre>
 <li>استخدام ألوان كثيرة. لونان أو ثلاثة تكفي لتصميم مرتب.</li>
 </ul>
 <h2>أسئلة متكررة</h2>
-<h3>كيف أعرف كود لون أعجبني؟</h3>
-<p>استخدم أداة اختيار الألوان في أدوات المطور داخل المتصفح، أو ابحث عن Color Picker.</p>
-<h3>ما الفرق بين background وbackground-color؟</h3>
-<p>الخاصية <code>background-color</code> للون فقط، أما <code>background</code> فتجمع اللون والصورة والتدرج في سطر واحد.</p>
+<details class="qa"><summary>كيف أعرف كود لون أعجبني؟</summary><p>استخدم أداة اختيار الألوان في أدوات المطور داخل المتصفح، أو ابحث عن Color Picker.</p></details>
+<details class="qa"><summary>ما الفرق بين background وbackground-color؟</summary><p>الخاصية <code>background-color</code> للون فقط، أما <code>background</code> فتجمع اللون والصورة والتدرج في سطر واحد.</p></details>
 <div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
 <nav class="pn" aria-label="الدروس المجاورة"><a href="css-start"><small>الدرس السابق</small>أول تنسيق CSS</a><a href="css-fonts"><small>الدرس التالي</small>الخطوط والنصوص</a></nav>
 </main>
 
 <div id="site-footer"></div>
 <script src="layout.js?v=3"></script>
-<script src="lesson.js?v=1"></script>
+<script src="lesson.js?v=2"></script>
 </body>
 </html>

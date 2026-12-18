@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="base.css?v=2">
-<link rel="stylesheet" href="lesson.css?v=1">
+<link rel="stylesheet" href="lesson.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "الروابط", "item": "https://abdcd.com/html-links"}]}</script>
 </head>
 <body>
@@ -25,18 +25,13 @@
 <nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 3 من 8 في HTML</span></nav>
 <h1>كيف تضيف رابطاً في HTML؟ شرح وسم a</h1>
 <p class="lead">الرابط هو ما يجعل الإنترنت شبكة. تحتاج إلى وسم واحد اسمه a وخاصية واحدة اسمها href.</p>
-<h2>الكود</h2>
-<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;a href="https://abdcd.com"&gt;زيارة الموقع&lt;/a&gt;</pre></div>
+<div class="win"><iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe><div class="cb"><div class="ct"><span>عدّل الكود وشاهد النتيجة</span><button class="copy" type="button" id="cp">نسخ</button></div><textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="2">&lt;a href="https://abdcd.com"&gt;زيارة الموقع&lt;/a&gt;</textarea></div></div>
 <h2>ما معنى كل جزء؟</h2>
 <dl class="parts">
 <div><dt><code>&lt;a&gt;</code></dt><dd>وسم الرابط، ويُغلق بالوسم <code>&lt;/a&gt;</code>.</dd></div>
 <div><dt><code>href</code></dt><dd>العنوان الذي ينتقل إليه الزائر.</dd></div>
 <div><dt><code>زيارة الموقع</code></dt><dd>النص الظاهر الذي يضغط عليه الزائر.</dd></div>
 </dl>
-<h2>جرّب بنفسك</h2>
-<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
-<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="4">&lt;a href="https://abdcd.com"&gt;زيارة الموقع&lt;/a&gt;</textarea>
-<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
 <h2>أنواع الروابط الأكثر استخداماً</h2>
 <pre>&lt;!-- صفحة أخرى داخل موقعك --&gt;
 &lt;a href="about.html"&gt;من أنا&lt;/a&gt;
@@ -57,18 +52,15 @@
 <li>الخطأ في اسم الملف، فالحروف الكبيرة والصغيرة مختلفة على أغلب الخوادم.</li>
 </ul>
 <h2>أسئلة متكررة</h2>
-<h3>كيف أفتح الرابط في نافذة جديدة؟</h3>
-<p>أضف الخاصية <code>target="_blank"</code> إلى وسم <code>a</code>، ومعها <code>rel="noopener"</code>.</p>
-<h3>كيف أجعل الصورة رابطاً؟</h3>
-<p>ضع وسم الصورة داخل وسم الرابط: <code>&lt;a href="page.html"&gt;&lt;img src="photo.jpg" alt="وصف"&gt;&lt;/a&gt;</code>.</p>
-<h3>كيف أزيل الخط تحت الرابط؟</h3>
-<p>بلغة CSS: <code>a { text-decoration: none; }</code>.</p>
+<details class="qa"><summary>كيف أفتح الرابط في نافذة جديدة؟</summary><p>أضف الخاصية <code>target="_blank"</code> إلى وسم <code>a</code>، ومعها <code>rel="noopener"</code>.</p></details>
+<details class="qa"><summary>كيف أجعل الصورة رابطاً؟</summary><p>ضع وسم الصورة داخل وسم الرابط: <code>&lt;a href="page.html"&gt;&lt;img src="photo.jpg" alt="وصف"&gt;&lt;/a&gt;</code>.</p></details>
+<details class="qa"><summary>كيف أزيل الخط تحت الرابط؟</summary><p>بلغة CSS: <code>a { text-decoration: none; }</code>.</p></details>
 <div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
 <nav class="pn" aria-label="الدروس المجاورة"><a href="html-headings"><small>الدرس السابق</small>العناوين والفقرات</a><a href="lesson-images"><small>الدرس التالي</small>الصور</a></nav>
 </main>
 
 <div id="site-footer"></div>
 <script src="layout.js?v=3"></script>
-<script src="lesson.js?v=1"></script>
+<script src="lesson.js?v=2"></script>
 </body>
 </html>

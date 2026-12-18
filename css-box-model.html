@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="base.css?v=2">
-<link rel="stylesheet" href="lesson.css?v=1">
+<link rel="stylesheet" href="lesson.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://abdcd.com/"}, {"@type": "ListItem", "position": 2, "name": "الدروس", "item": "https://abdcd.com/lessons"}, {"@type": "ListItem", "position": 3, "name": "الصندوق: padding وmargin", "item": "https://abdcd.com/css-box-model"}]}</script>
 </head>
 <body>
@@ -25,8 +25,7 @@
 <nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> ‹ <a href="lessons">الدروس</a> ‹ <span>درس 4 من 6 في CSS</span></nav>
 <h1>الفرق بين padding وmargin في CSS</h1>
 <p class="lead">المسافة داخل العنصر اسمها padding، والمسافة خارجه اسمها margin. هذا هو الفرق كله، والمثال يوضحه.</p>
-<h2>الكود</h2>
-<div class="codebox"><button class="copy" type="button" id="cp">نسخ</button><pre id="src">&lt;style&gt;
+<div class="win"><iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe><div class="cb"><div class="ct"><span>عدّل الكود وشاهد النتيجة</span><button class="copy" type="button" id="cp">نسخ</button></div><textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="13">&lt;style&gt;
   .box {
     padding: 20px;
     margin: 30px;
@@ -37,7 +36,7 @@
 &lt;/style&gt;
 
 &lt;div class="box"&gt;صندوق أول&lt;/div&gt;
-&lt;div class="box"&gt;صندوق ثانٍ&lt;/div&gt;</pre></div>
+&lt;div class="box"&gt;صندوق ثانٍ&lt;/div&gt;</textarea></div></div>
 <h2>ما معنى كل جزء؟</h2>
 <dl class="parts">
 <div><dt><code>padding</code></dt><dd>مسافة بين المحتوى والإطار، وتأخذ لون خلفية العنصر.</dd></div>
@@ -45,21 +44,6 @@
 <div><dt><code>margin</code></dt><dd>مسافة بين العنصر وما حوله، وهي شفافة دائماً.</dd></div>
 <div><dt><code>border-radius</code></dt><dd>تدوير الزوايا.</dd></div>
 </dl>
-<h2>جرّب بنفسك</h2>
-<p>عدّل الكود، وستتغير النتيجة مباشرة.</p>
-<textarea id="t" spellcheck="false" aria-label="محرر الكود" rows="13">&lt;style&gt;
-  .box {
-    padding: 20px;
-    margin: 30px;
-    border: 2px solid royalblue;
-    border-radius: 12px;
-    background: #e8f0ff;
-  }
-&lt;/style&gt;
-
-&lt;div class="box"&gt;صندوق أول&lt;/div&gt;
-&lt;div class="box"&gt;صندوق ثانٍ&lt;/div&gt;</textarea>
-<iframe id="f" title="النتيجة" sandbox="allow-scripts"></iframe>
 <h2>تحديد كل جهة وحدها</h2>
 <ul>
 <li><code>padding: 10px 20px;</code> القيمة الأولى للأعلى والأسفل، والثانية لليمين واليسار.</li>
@@ -73,16 +57,14 @@
 <li>خروج العنصر عن الشاشة بعد إضافة <code>padding</code>. الحل: <code>* { box-sizing: border-box; }</code>.</li>
 </ul>
 <h2>أسئلة متكررة</h2>
-<h3>متى أستخدم padding ومتى أستخدم margin؟</h3>
-<p>استخدم <code>padding</code> لإبعاد النص عن حافة الصندوق، و<code>margin</code> لإبعاد الصندوق عن غيره.</p>
-<h3>لماذا لا تعمل margin: auto؟</h3>
-<p>لأن العنصر يحتاج إلى عرض محدد، مثل <code>width: 300px;</code>.</p>
+<details class="qa"><summary>متى أستخدم padding ومتى أستخدم margin؟</summary><p>استخدم <code>padding</code> لإبعاد النص عن حافة الصندوق، و<code>margin</code> لإبعاد الصندوق عن غيره.</p></details>
+<details class="qa"><summary>لماذا لا تعمل margin: auto؟</summary><p>لأن العنصر يحتاج إلى عرض محدد، مثل <code>width: 300px;</code>.</p></details>
 <div class="box"><p>في الأكاديمية تمارين وأسئلة على كل درس، وشهادة عند إنهاء المسار. مجاناً ودون تسجيل.</p><a class="btn" href="academy.html">🎓 تدرّب في الأكاديمية</a><p class="yt"><a href="https://www.youtube.com/@abdalhmed777" target="_blank" rel="noopener">شاهد الشروحات على قناة اليوتيوب</a></p></div>
 <nav class="pn" aria-label="الدروس المجاورة"><a href="css-fonts"><small>الدرس السابق</small>الخطوط والنصوص</a><a href="css-flexbox"><small>الدرس التالي</small>Flexbox للتخطيط</a></nav>
 </main>
 
 <div id="site-footer"></div>
 <script src="layout.js?v=3"></script>
-<script src="lesson.js?v=1"></script>
+<script src="lesson.js?v=2"></script>
 </body>
 </html>
