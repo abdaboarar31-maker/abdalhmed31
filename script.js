@@ -439,7 +439,12 @@ async function loadAuto() {
       const m = Math.max(1, Math.round(v.secs / 60));
       return { id: v.id, tag: 'full', code: '', title: v.title, desc: v.desc, dur: LANG === 'en' ? m + ' min' : m + ' دقيقة' };
     });
-    if (fresh.length) { VIDEOS.unshift(...fresh); renderVideos(); }
+    VIDEOS.unshift(...fresh);
+    /* الأحدث أولاً: الموعد القادم ثم تاريخ النشر على يوتيوب */
+    const when = Object.fromEntries(all.map(v => [v.id, v.published]));
+    const at = v => when[v.id] || (soonCheck(v) ? Infinity : 0);
+    VIDEOS.sort((x, y) => at(x) === at(y) ? 0 : at(y) - at(x));
+    renderVideos();
     showNewBar(all[0]);
   } catch (e) {}
 }
