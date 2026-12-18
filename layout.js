@@ -4,7 +4,7 @@
    طريقة الاستخدام في أي صفحة:
      1) <div id="site-header"></div>   أول عنصر داخل <body>
      2) <div id="site-footer"></div>   آخر الصفحة
-     3) <script src="layout.js?v=2"></script>   قبل سكربتات الصفحة
+     3) <script src="layout.js?v=4"></script>   قبل سكربتات الصفحة
 
    إعدادات اختيارية (توضع قبل layout.js):
      <script>window.LAYOUT = { theme: true, lang: true, foot: 'compact' };</script>
@@ -17,7 +17,7 @@
 
   var cfg = window.LAYOUT || {};
   var SITE_URL = 'https://abdcd.com';
-  var YT_URL = 'https://www.youtube.com/@abdalhmed777';
+  var YT_URL = 'https://www.youtube.com/channel/UC6V8FpZwiLoSbL07uwB2TAg';
 
   /* ===== روابط الشريط العلوي ===== */
   var LINKS = [

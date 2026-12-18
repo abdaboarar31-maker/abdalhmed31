@@ -41,7 +41,8 @@
 </div>
 
 <script>window.LAYOUT = { theme: true, lang: true };</script>
-<script src="layout.js?v=2"></script>
+<script src="layout.js?v=4"></script>
+<script src="items.js?v=1"></script>
 <script>
 /* ===== طرق الدفع: حط رابط (url) أو نص (info). الفاضي بيظهر "قريباً" ===== */
 const PAYMENTS = [
@@ -57,6 +58,10 @@ const PAYMENTS = [
    img = صورة الكرت | shots = لقطات شاشة | demo = id فيديو يوتيوب سريع (30 ثانية - دقيقة)
    includes = شو بيحتوي | links = رابط دفع خاص بالمنتج، مثال: links: { PayPal: 'https://paypal.me/...' } ===== */
 const PRODUCTS = [
+  /* منتج مجاني: free = رقمه في عدّاد التحميلات، zip = ملف التحميل، play = معاينة حية */
+  { free: 'restaurant-site', zip: 'codes/restaurant-site.zip', play: 'play/restaurant/', cat: 'project', price: '', img: 'store/restaurant.webp', demo: '', shots: [], includes: ['HTML', 'CSS', '4 رسومات', 'ملف شرح'], links: {}, L: {
+    ar: { title: 'موقع مطعم السدرة', desc: 'موقع مطعم كامل بـ HTML و CSS، يعمل على الجوال والحاسوب.', about: 'المشروع الذي بنيناه في الفيديو من الصفر: واجهة بصورة كبيرة، وقائمة أطباق ببطاقات تتحرك مع الماوس، وتصميم يناسب الجوال. غيّر الاسم والصور والألوان ويصبح موقعك.' },
+    en: { title: 'Sidra restaurant website', desc: 'A complete restaurant site in HTML and CSS, for mobile and desktop.', about: 'The project built from scratch in the video: a large hero, a menu of animated cards and a mobile layout. Change the name, images and colors to make it yours.' } } },
   { cat: 'project', price: '$9', img: '', demo: '', shots: [], includes: ['HTML', 'CSS', 'JavaScript', 'ملف شرح'], links: {}, L: {
     ar: { title: 'مشروع تسجيل دخول احترافي', desc: 'صفحة تسجيل دخول وإنشاء حساب جاهزة.', about: 'مشروع كامل لصفحة تسجيل دخول وإنشاء حساب بتصميم عصري يعمل على الجوال والحاسوب، مع فحص الحقول.' },
     en: { title: 'Pro login page project', desc: 'Ready login and sign-up page.', about: 'A complete login and sign-up page with a modern design that works on mobile and desktop, with field validation.' } } },
@@ -67,12 +72,12 @@ const PRODUCTS = [
 
 const T = {
 ar: { name: 'العربية', dir: 'rtl', title: 'متجر الأكواد — Abd Code', home: 'الرئيسية', h1: 'متجر الأكواد',
-  hint: 'مشاريع قوية وقوالب جاهزة. اطّلع على تفاصيل المنتج قبل الشراء.', all: 'الكل', project: 'مشاريع', template: 'قوالب', details: 'التفاصيل', inc: 'محتويات المشروع', demo_t: 'عرض سريع للمشروع',
+  hint: 'مشاريع قوية وقوالب جاهزة. اطّلع على تفاصيل المنتج قبل الشراء.', all: 'الكل', project: 'مشاريع', template: 'قوالب', details: 'التفاصيل', free: 'مجاني', get: 'تحميل', try: 'معاينة', inc: 'محتويات المشروع', demo_t: 'عرض سريع للمشروع',
   buy: 'اشترِ الآن', pay_title: 'اختر طريقة الدفع:', pay_soon: 'قريباً', empty: 'لا توجد منتجات في هذا القسم حالياً.',
   pay_note: 'بعد الدفع، أرسل إثبات الدفع عبر نموذج «تواصل معي» في الصفحة الرئيسية، وسيصلك الملف على بريدك الإلكتروني.',
   credit: 'تصميم وتطوير: <b>عبد أبو عرار</b>', rights: '© {y} عبد أبو عرار. جميع الحقوق محفوظة. يُمنع نسخ أو إعادة نشر المحتوى دون إذن خطي.' },
 en: { name: 'English', dir: 'ltr', title: 'Code Store — Abd Abu Arar', home: 'Home', h1: 'Code Store',
-  hint: 'Powerful projects and ready templates. See the details before you buy.', all: 'All', project: 'Projects', template: 'Templates', details: 'Details', inc: 'What is included', demo_t: 'Quick project demo',
+  hint: 'Powerful projects and ready templates. See the details before you buy.', all: 'All', project: 'Projects', template: 'Templates', details: 'Details', free: 'Free', get: 'Download', try: 'Preview', inc: 'What is included', demo_t: 'Quick project demo',
   buy: 'Buy now', pay_title: 'Choose a payment method:', pay_soon: 'soon', empty: 'No products in this category yet.',
   pay_note: 'After paying, send me the payment proof via the Contact form on the home page and I will email you the file.',
   credit: 'Designed & developed by <b>Abd Abu Arar</b>', rights: '© {y} Abd Abu Arar. All rights reserved. Copying or republishing the content without written permission is prohibited.' }
@@ -93,11 +98,14 @@ function render() {
   $('#sgrid').innerHTML = list.length ? list.map(({ p, i }) => { const L = p.L[LANG] || p.L.ar; return `
     <article class="vcard st"><button class="thumbbtn" data-d="${i}" type="button" aria-label="${esc(L.title)}"><div class="thumb book">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<span class="ph">${p.cat === 'template' ? '🎨' : '💻'}</span>`}</div></button>
       <div class="vinfo"><h3>${esc(L.title)}</h3><p>${esc(L.desc)}</p>
-        <div class="buy"><b>${esc(p.price)}</b><span class="actions"><button class="btn small ghost" data-d="${i}" type="button">${t('details')}</button><button class="btn small" data-b="${i}" type="button">${t('buy')}</button></span></div></div></article>`; }).join('')
+        <div class="buy"><b>${p.free ? t('free') : esc(p.price)}</b><span class="actions">${p.play ? `<a class="btn small ghost" href="${esc(p.play)}" target="_blank" rel="noopener">${t('try')}</a>` : `<button class="btn small ghost" data-d="${i}" type="button">${t('details')}</button>`}<button class="btn small" data-b="${i}" type="button">${p.free ? t('get') : t('buy')}</button></span></div>${p.free ? ITEMS.line(p.free) : ''}</div></article>`; }).join('')
     : `<p class="muted">${t('empty')}</p>`;
+  ITEMS.load();
 }
+const openFree = (i, review) => { const p = PRODUCTS[i], L = p.L[LANG] || p.L.ar; ITEMS.open({ id: p.free, title: L.title, img: p.img, zip: p.zip }, review); };
 $('#chips').addEventListener('click', e => { const c = e.target.closest('[data-c]'); if (c) { CAT = c.dataset.c; render(); } });
 $('#sgrid').addEventListener('click', e => {
+  const n = e.target.closest('[data-it]'); if (n) return openFree(PRODUCTS.findIndex(p => p.free === n.dataset.it), true);
   const d = e.target.closest('[data-d]'); if (d) return openDetails(+d.dataset.d);
   const b = e.target.closest('[data-b]'); if (b) openPay(+b.dataset.b);
 });
@@ -107,10 +115,10 @@ function openDetails(i) {
   $('#dbody').innerHTML = `
     ${p.demo ? `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.demo)}?rel=0" title="${esc(t('demo_t'))}" allowfullscreen></iframe></div>` : ''}
     ${p.shots && p.shots.length ? `<div class="shots">${p.shots.map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>` : ''}
-    <h3 id="dt">${esc(L.title)}</h3><div class="dprice">${esc(p.price)}</div>
+    <h3 id="dt">${esc(L.title)}</h3><div class="dprice">${p.free ? t('free') : esc(p.price)}</div>
     <p class="muted">${esc(L.about || L.desc)}</p>
     ${p.includes && p.includes.length ? `<h3 style="margin-top:14px;font-size:1rem">${t('inc')}</h3><div class="tags">${p.includes.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-    <button class="btn" data-buy="${i}" type="button">${t('buy')}</button>`;
+    <button class="btn" data-buy="${i}" type="button">${p.free ? t('get') : t('buy')}</button>`;
   $('#dmodal').hidden = false;
 }
 function closeDetails() { $('#dmodal').hidden = true; $('#dbody').innerHTML = ''; }
@@ -121,6 +129,7 @@ $('#dmodal').addEventListener('click', e => {
 });
 
 function openPay(i) {
+  if (PRODUCTS[i].free) return openFree(i);
   const p = PRODUCTS[i], L = p.L[LANG] || p.L.ar;
   $('#pt').textContent = L.title + ' — ' + p.price;
   $('#pl').innerHTML = PAYMENTS.map(m => {

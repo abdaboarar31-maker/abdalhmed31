@@ -1,0 +1,120 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tajawal, sans-serif;
+    background: #eef3ea;
+    color: #12352b;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 70px;
+    background: #12352b;
+    color: white;
+}
+
+nav a {
+    color: white;
+    font-size: 22px;
+    margin-right: 36px;
+    text-decoration: none;
+}
+
+.hero {
+    min-height: 78vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 24px;
+    color: white;
+    background: linear-gradient(#0008, #0005),
+                url(images/hero.jpg) center / cover;
+}
+
+.hero h2 {
+    font-size: 76px;
+}
+
+.hero p {
+    font-size: 28px;
+}
+
+.btn {
+    padding: 18px 44px;
+    font-size: 24px;
+    font-weight: 700;
+    border-radius: 50px;
+    background: #f4b32f;
+    color: #12352b;
+    text-decoration: none;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding: 80px 70px;
+}
+
+.card img {
+    width: 100%;
+}
+
+.card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    text-align: center;
+    font-size: 26px;
+    padding-bottom: 26px;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+}
+
+footer {
+    padding: 36px;
+    text-align: center;
+    font-size: 24px;
+    background: #12352b;
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 42px;
+    }
+
+    header {
+        padding: 16px 20px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav a {
+        font-size: 17px;
+        margin-right: 16px;
+    }
+
+    .hero {
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    .menu {
+        padding: 40px 20px;
+    }
+}

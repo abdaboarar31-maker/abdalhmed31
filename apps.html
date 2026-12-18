@@ -54,17 +54,6 @@
 .app .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .app .row a,.app .row button{flex:1;text-align:center;justify-content:center;padding:9px 12px;font-size:.92rem}
 .chip{font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(46,230,214,.12);color:var(--ok);border:1px solid rgba(46,230,214,.35)}
-/* ===== نافذة التحميل ===== */
-.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(5,4,18,.72);backdrop-filter:blur(6px);padding:18px}
-.modal[hidden]{display:none}
-.mbox{background:var(--bg2);border:1px solid var(--line);border-radius:22px;max-width:440px;width:100%;padding:24px;position:relative;text-align:center}
-.mbox h3{margin:4px 0 6px;font-size:1.25rem}
-.mbox .x{position:absolute;top:12px;inset-inline-start:12px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem}
-.sub{background:linear-gradient(135deg,rgba(255,0,0,.12),rgba(255,106,43,.1));border:1px solid rgba(255,80,80,.35);border-radius:16px;padding:16px;margin:14px 0}
-.sub p{margin:0 0 10px;font-size:.95rem}
-.yt{display:inline-flex;align-items:center;gap:8px;background:#ff0033;color:#fff;font-weight:800;text-decoration:none;border-radius:99px;padding:10px 22px}
-.mbox .btn{margin-top:4px}
-.mbox small{display:block;color:var(--mut);margin-top:12px;font-size:.82rem}
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;padding:20px}
   .shots{min-height:auto;order:-1}
@@ -93,9 +82,10 @@
         <li>🔐 <span><b>دخول آمن</b> بحساب Google</span></li>
       </ul>
       <div class="cta">
-        <a class="btn-l" href="https://lamha.abdcode.workers.dev/" target="_blank" rel="noopener">افتح لمحة وثبّتها ←</a>
+        <a class="btn-l" data-open="lamha" href="https://lamha.abdcode.workers.dev/" target="_blank" rel="noopener">افتح لمحة وثبّتها ←</a>
         <a class="btn-g" href="#install">كيف أثبّت التطبيق؟</a>
       </div>
+      <div id="lamha-line"></div>
       <div class="how" id="install">
         <div><b>آيفون</b>افتح لمحة في Safari، ثم اضغط زر المشاركة واختر «إضافة إلى الشاشة الرئيسية».</div>
         <div><b>أندرويد</b>افتح لمحة في Chrome، ثم اضغط «تثبيت التطبيق» من القائمة.</div>
@@ -126,41 +116,27 @@
 
 <div id="site-footer"></div>
 
-<!-- نافذة التحميل -->
-<div id="dl" class="modal" hidden>
-  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="dl-t">
-    <button class="x" id="dl-x" type="button" aria-label="إغلاق">✕</button>
-    <div class="em" id="dl-em" style="font-size:2.2rem"></div>
-    <h3 id="dl-t"></h3>
-    <div class="sub">
-      <p>إذا استفدت من الكود، ادعمني بالاشتراك في القناة 🔔<br>أنشر فيها شروحات لبناء مشاريع مثل هذا خطوة بخطوة.</p>
-      <a class="yt" href="https://www.youtube.com/@abdalhmed777?sub_confirmation=1" target="_blank" rel="noopener">▶ اشترك في القناة</a>
-    </div>
-    <a class="btn" id="dl-go" href="#" download>⬇ تحميل الكود</a>
-    <small>نسخة تعليمية مجانية، قد تختلف قليلاً عن النسخة المنشورة. يُسمح بالتعلّم والتعديل للاستخدام الشخصي.</small>
-  </div>
-</div>
-
 <script>window.LAYOUT = {};</script>
-<script src="layout.js?v=3"></script>
+<script src="layout.js?v=4"></script>
+<script src="items.js?v=1"></script>
 <script>
 /* ===== التطبيقات: عدّل الروابط أو أضف تطبيقاً جديداً من هنا ===== */
 const INSTALL = [
-  { em: '📿', name: 'أذكاري', img: 'apps/cards/adhkari.webp', kind: 'تطبيق', desc: 'أذكار الصباح والمساء والنوم، مع موعد الصلاة القادمة.', url: 'https://adhkari.abdcode.workers.dev/' },
-  { em: '🕌', name: 'مواقيت الصلاة', img: 'apps/cards/mawaqit.webp', kind: 'تطبيق', desc: 'مواقيت الصلاة حسب موقعك، مع عدّاد للصلاة القادمة.', url: 'https://mawaqit.abdcode.workers.dev/' },
-  { em: '🎨', name: 'نبض لايف', img: 'apps/cards/nabd-live.webp', kind: 'تطبيق', desc: 'غرف مباشرة للرسم والكتابة والمحادثة مع الأصدقاء.', url: 'https://abdaboarar31-maker.github.io/nabd-live/' },
-  { em: '⏰', name: 'ذكّرني', img: 'apps/cards/thakkirni.webp', kind: 'تطبيق', desc: 'تذكيرات بسيطة وسريعة تصلك في وقتها.', url: 'https://thakkirni.abdcode.workers.dev/' },
-  { em: '📒', name: 'دفتر أيام العمل', img: 'apps/cards/notebook.webp', kind: 'تطبيق', desc: 'سجّل أيام عملك وساعاتك وتابع حسابك بسهولة.', url: 'https://abdaboarar31-maker.github.io/notebook/notebook/' },
-  { em: '🛠️', name: 'أيدٍ أمينة', img: 'apps/cards/ayadi-amina.webp', kind: 'تطبيق', desc: 'ابحث عن حِرفي موثوق قريب منك: كهربائي، سبّاك، وغيرهما.', url: 'https://ayadi-amina.abdcode.workers.dev/' }
+  { em: '📿', id: 'adhkari', name: 'أذكاري', img: 'apps/cards/adhkari.webp', kind: 'تطبيق', desc: 'أذكار الصباح والمساء والنوم، مع موعد الصلاة القادمة.', url: 'https://adhkari.abdcode.workers.dev/' },
+  { em: '🕌', id: 'mawaqit', name: 'مواقيت الصلاة', img: 'apps/cards/mawaqit.webp', kind: 'تطبيق', desc: 'مواقيت الصلاة حسب موقعك، مع عدّاد للصلاة القادمة.', url: 'https://mawaqit.abdcode.workers.dev/' },
+  { em: '🎨', id: 'nabd-live', name: 'نبض لايف', img: 'apps/cards/nabd-live.webp', kind: 'تطبيق', desc: 'غرف مباشرة للرسم والكتابة والمحادثة مع الأصدقاء.', url: 'https://abdaboarar31-maker.github.io/nabd-live/' },
+  { em: '⏰', id: 'thakkirni', name: 'ذكّرني', img: 'apps/cards/thakkirni.webp', kind: 'تطبيق', desc: 'تذكيرات بسيطة وسريعة تصلك في وقتها.', url: 'https://thakkirni.abdcode.workers.dev/' },
+  { em: '📒', id: 'notebook', name: 'دفتر أيام العمل', img: 'apps/cards/notebook.webp', kind: 'تطبيق', desc: 'سجّل أيام عملك وساعاتك وتابع حسابك بسهولة.', url: 'https://abdaboarar31-maker.github.io/notebook/notebook/' },
+  { em: '🛠️', id: 'ayadi-amina', name: 'أيدٍ أمينة', img: 'apps/cards/ayadi-amina.webp', kind: 'تطبيق', desc: 'ابحث عن حِرفي موثوق قريب منك: كهربائي، سبّاك، وغيرهما.', url: 'https://ayadi-amina.abdcode.workers.dev/' }
 ];
 const CODE = [
-  { em: '🏗️', name: 'برج الأحلام', img: 'apps/cards/dream-tower.webp', kind: 'لعبة', desc: 'ابنِ أعلى برج ممكن بتوقيت دقيق لكل طابق.', play: 'https://star-game1.abdcode.workers.dev/', zip: 'apps/downloads/dream-tower.zip' },
-  { em: '🚀', name: 'حرب الفضاء', img: 'apps/cards/space-game.webp', kind: 'لعبة', desc: 'دافع عن المجرّة ودمّر النيازك والمركبات المعادية.', play: 'https://space-game.abdcode.workers.dev/', zip: 'apps/downloads/space-game.zip' },
-  { em: '🌙', name: 'حارس القمر', img: 'apps/cards/moon-guard.webp', kind: 'لعبة', desc: 'احمِ القمر من الأخطار القادمة في لعبة أركيد سريعة.', play: 'play/moon-guard/', zip: 'apps/downloads/moon-guard.zip' },
-  { em: '🌲', name: 'صدى الغابة', img: 'apps/cards/forest-echo.webp', kind: 'لعبة', desc: 'مغامرة داخل غابة غامضة مليئة بالأسرار.', play: 'play/forest-echo/', zip: 'apps/downloads/forest-echo.zip' },
-  { em: '🌗', name: 'بين عالمين', img: 'apps/cards/bain-alamayn.webp', kind: 'لعبة', desc: 'تنقّل بين عالمين مختلفين لتجاوز كل مرحلة.', play: 'play/bain-alamayn/', zip: 'apps/downloads/bain-alamayn.zip' },
-  { em: '💰', name: 'مصاريفي', img: 'apps/cards/masareefi.webp', kind: 'تطبيق', desc: 'نظّم ميزانيتك وتابع مصاريفك الشهرية.', play: 'https://masareefi.abdcode.workers.dev/', zip: 'apps/downloads/masareefi.zip' },
-  { em: '📋', name: 'مدير المشاريع برو', img: 'apps/cards/project-manager.webp', kind: 'تطبيق', desc: 'نظّم مشاريعك ومهامك في مكان واحد.', play: 'play/project-manager/', zip: 'apps/downloads/project-manager.zip' }
+  { em: '🏗️', id: 'dream-tower', name: 'برج الأحلام', img: 'apps/cards/dream-tower.webp', kind: 'لعبة', desc: 'ابنِ أعلى برج ممكن بتوقيت دقيق لكل طابق.', play: 'https://star-game1.abdcode.workers.dev/', zip: 'apps/downloads/dream-tower.zip' },
+  { em: '🚀', id: 'space-game', name: 'حرب الفضاء', img: 'apps/cards/space-game.webp', kind: 'لعبة', desc: 'دافع عن المجرّة ودمّر النيازك والمركبات المعادية.', play: 'https://space-game.abdcode.workers.dev/', zip: 'apps/downloads/space-game.zip' },
+  { em: '🌙', id: 'moon-guard', name: 'حارس القمر', img: 'apps/cards/moon-guard.webp', kind: 'لعبة', desc: 'احمِ القمر من الأخطار القادمة في لعبة أركيد سريعة.', play: 'play/moon-guard/', zip: 'apps/downloads/moon-guard.zip' },
+  { em: '🌲', id: 'forest-echo', name: 'صدى الغابة', img: 'apps/cards/forest-echo.webp', kind: 'لعبة', desc: 'مغامرة داخل غابة غامضة مليئة بالأسرار.', play: 'play/forest-echo/', zip: 'apps/downloads/forest-echo.zip' },
+  { em: '🌗', id: 'bain-alamayn', name: 'بين عالمين', img: 'apps/cards/bain-alamayn.webp', kind: 'لعبة', desc: 'تنقّل بين عالمين مختلفين لتجاوز كل مرحلة.', play: 'play/bain-alamayn/', zip: 'apps/downloads/bain-alamayn.zip' },
+  { em: '💰', id: 'masareefi', name: 'مصاريفي', img: 'apps/cards/masareefi.webp', kind: 'تطبيق', desc: 'نظّم ميزانيتك وتابع مصاريفك الشهرية.', play: 'https://masareefi.abdcode.workers.dev/', zip: 'apps/downloads/masareefi.zip' },
+  { em: '📋', id: 'project-manager', name: 'مدير المشاريع برو', img: 'apps/cards/project-manager.webp', kind: 'تطبيق', desc: 'نظّم مشاريعك ومهامك في مكان واحد.', play: 'play/project-manager/', zip: 'apps/downloads/project-manager.zip' }
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -169,27 +145,22 @@ const head = a => '<a class="pic" href="' + (a.url || a.play) + '"' + ext(a.url 
 
 document.getElementById('install-grid').innerHTML = INSTALL.map(a =>
   '<article class="app">' + head(a) + '<p>' + esc(a.desc) + '</p>' +
-  '<div class="row"><a class="btn" href="' + a.url + '"' + ext(a.url) + '>افتح وثبّت</a></div></article>').join('');
+  '<div class="row"><a class="btn" href="' + a.url + '"' + ext(a.url) + ' data-open="' + a.id + '">افتح وثبّت</a></div>' + ITEMS.line(a.id, 'open') + '</article>').join('');
 
 document.getElementById('code-grid').innerHTML = CODE.map((a, i) =>
   '<article class="app">' + head(a) + '<p>' + esc(a.desc) + '</p><span class="chip">الكود متاح</span>' +
   '<div class="row"><a class="btn-g" href="' + a.play + '"' + ext(a.play) + '>▶ جرّب</a>' +
-  '<button class="btn" type="button" data-i="' + i + '">⬇ الكود</button></div></article>').join('');
+  '<button class="btn" type="button" data-i="' + i + '">⬇ الكود</button></div>' + ITEMS.line(a.id) + '</article>').join('');
 
-const dl = document.getElementById('dl');
-let lastFocus = null;
-document.getElementById('code-grid').addEventListener('click', e => {
-  const b = e.target.closest('button[data-i]'); if (!b) return;
-  const a = CODE[b.dataset.i]; lastFocus = b;
-  document.getElementById('dl-em').textContent = a.em;
-  document.getElementById('dl-t').textContent = 'كود ' + a.name;
-  const go = document.getElementById('dl-go'); go.href = a.zip;
-  dl.hidden = false; document.getElementById('dl-x').focus();
+const LAMHA = { id: 'lamha', name: 'لمحة', img: 'apps/shots/lamha-promo.webp' };
+document.getElementById('lamha-line').innerHTML = ITEMS.line('lamha', 'open');
+const show = (a, review) => ITEMS.open({ id: a.id, title: a.name, img: a.img, zip: a.zip, label: 'تحميل الكود' }, review);
+document.querySelector('main').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (b) return show(CODE[b.dataset.i]);
+  const n = e.target.closest('[data-it]'); if (n) return show([LAMHA, ...INSTALL, ...CODE].find(a => a.id === n.dataset.it), true);
+  const o = e.target.closest('[data-open]'); if (o) ITEMS.hit(o.dataset.open);
 });
-function closeDl(){ dl.hidden = true; if (lastFocus) lastFocus.focus(); }
-document.getElementById('dl-x').addEventListener('click', closeDl);
-dl.addEventListener('click', e => { if (e.target === dl) closeDl(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dl.hidden) closeDl(); });
+ITEMS.load();
 </script>
 </body>
 </html>
