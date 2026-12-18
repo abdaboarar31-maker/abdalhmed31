@@ -17,6 +17,9 @@
 /* توقيت النشر: الساعة 10 بتوقيت هالمنطقة (غيّرها إذا بلدك مختلفة) */
 const RELEASE_TZ = 'Asia/Jerusalem';
 const VIDEO_LIST = [
+  { id: 'Kg2MxsX7NTY', tag: 'full', date: '2026-12-19 18:00', code: 'codes/restaurant-site.zip', L: {
+    ar: { title: 'بناء موقع مطعم كامل من الصفر بـ HTML و CSS', desc: 'نبني موقع مطعم سطراً بسطر، مع شرح كل خطوة.', dur: '6 دقائق' },
+    en: { title: 'Build a full restaurant website with HTML and CSS', desc: 'A restaurant site built line by line, every step explained.', dur: '6 min' } } },
      { id: 'TXEcbefL01M', tag: 'quick', code: '', L: {
     ar: { title: 'كود CSS بينكتب قدامك وبيتحول لكرت زجاجي', desc: 'شوف الكود وهو بيتحول لتصميم زجاجي مباشرة.', dur: '30 ثانية' },
     en: { title: 'CSS code that turns into a glass card', desc: 'Watch the code turn into a glass design live.', dur: '30 sec' } } },
