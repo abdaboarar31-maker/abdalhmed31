@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>لوحة المالك | نبض لايف</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  body { margin: 0; font-family: 'Cairo', system-ui, sans-serif; background: #090912; color: #F8FAFC; padding: 16px; }
+  h1 { color: #E5C158; font-size: 1.3rem; }
+  .card { background: #131324; border: 1px solid rgba(229,193,88,.2); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  button { font-family: inherit; border: 1px solid rgba(229,193,88,.35); background: rgba(229,193,88,.12); color: #E5C158; border-radius: 9px; padding: 6px 10px; cursor: pointer; font-weight: 700; font-size: .8rem; margin-inline-start: 6px; }
+  button.danger { color: #FCA5A5; border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.14); }
+  .row { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.07); font-size: .88rem; }
+  .live { color: #6EE7B7; font-weight: 700; }
+  .log { max-height: 260px; overflow-y: auto; font-size: .8rem; color: #A5B4FC; }
+  .hidden { display: none; }
+  #err { color: #FCA5A5; }
+</style>
+</head>
+<body>
+<h1>لوحة المالك</h1>
+<div id="gate" class="card">
+  <p>سجّل دخولك بحساب Google المالك:</p>
+  <div id="gBtn" style="margin-top:10px"></div>
+  <p id="err"></p>
+</div>
+<div id="panel" class="hidden">
+  <div class="card"><b id="who"></b> <button onclick="logout()">خروج</button> <button onclick="load()">تحديث</button></div>
+  <div class="card"><b>الغرف</b><div id="rooms"></div></div>
+  <div class="card"><b id="roomTitle">سجل الغرفة</b><div id="roomLog" class="log"></div></div>
+  <div class="card"><b>المحظورون</b><div id="bans"></div></div>
+</div>
+<script>
+const HUB = "https://nabd-hub.abdcode.workers.dev";                       // رابط الخادم، مثال: https://nabd-hub.اسمك.workers.dev
+const GOOGLE_CLIENT_ID = "1043081108402-0dqb1b9rc9b7eq51gsm8ofpjlm5cclsm.apps.googleusercontent.com";          // Client ID من Google Cloud Console
+let TOKEN = null, current = null, timer = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function init() {
+  if (!window.google || !GOOGLE_CLIENT_ID) { $("err").textContent = "أضف GOOGLE_CLIENT_ID وHUB في هذا الملف."; return setTimeout(init, 400); }
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: (r) => { TOKEN = r.credential; start(); } });
+  google.accounts.id.renderButton($("gBtn"), { theme: "filled_black", size: "large", text: "signin_with" }); $("err").textContent = "";
+}
+async function api(path, body) {
+  const r = await fetch(HUB + path, { method: body ? "POST" : "GET", headers: { "authorization": "Bearer " + TOKEN, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 401) { logout(); throw new Error("unauthorized"); }
+  return r.json();
+}
+function start() {
+  $("gate").classList.add("hidden"); $("panel").classList.remove("hidden");
+  $("who").textContent = "مرحباً بالمالك";
+  load(); clearInterval(timer); timer = setInterval(load, 5000);
+}
+function logout() { TOKEN = null; clearInterval(timer); $("panel").classList.add("hidden"); $("gate").classList.remove("hidden"); }
+async function load() {
+  if (!TOKEN) return;
+  const rooms = await api("/api/rooms");
+  $("rooms").innerHTML = rooms.map((r) => `<div class="row"><b>#${esc(r.code)}</b> — ${r.live.length} متصل ${r.live.length ? `<span class="live">(${r.live.map((x) => esc(x.name)).join("، ")})</span>` : ""}
+    <div><button onclick="openRoom('${esc(r.code)}')">السجل</button><button onclick="kickRoom('${esc(r.code)}')">طرد الكل</button><button class="danger" onclick="delRoom('${esc(r.code)}')">حذف</button></div>
+    <div style="font-size:.75rem;color:#94A3B8">${new Date(r.last).toLocaleString("ar")}</div>
+    ${r.live.map((x) => `<button class="danger" onclick="ban('${esc(x.device)}','${esc(x.name)}')">حظر ${esc(x.name)}</button>`).join("")}</div>`).join("") || "لا توجد غرف";
+  const bans = await api("/api/bans");
+  $("bans").innerHTML = Object.entries(bans).map(([d, n]) => `<div class="row">${esc(n) || "جهاز"} <button onclick="unban('${esc(d)}')">رفع الحظر</button></div>`).join("") || "لا يوجد";
+  if (current) openRoom(current, true);
+}
+async function openRoom(code, quiet) {
+  current = code; $("roomTitle").textContent = "سجل الغرفة #" + code;
+  const d = await api("/api/room?code=" + encodeURIComponent(code));
+  const names = { join: "دخل", leave: "طلع", chat: "رسالة", text: "كتابة", draw: "رسم", clear: "مسح", nudge: "نبضة", react: "تفاعل", pulse: "نبض" };
+  $("roomLog").innerHTML = d.log.slice().reverse().map((e) => `<div>${new Date(e.t).toLocaleTimeString("ar")} — <b>${esc(e.who)}</b> ${names[e.k] || esc(e.k)} ${e.d ? esc(String(e.d).slice(0, 120)) : ""}</div>`).join("") || "السجل فاضي";
+}
+async function ban(device, name) { if (confirm("حظر " + name + "؟")) { await api("/api/ban", { device, name }); load(); } }
+async function unban(device) { await api("/api/unban", { device }); load(); }
+async function kickRoom(room) { if (confirm("طرد كل من في الغرفة؟")) { await api("/api/kick", { room }); load(); } }
+async function delRoom(room) { if (confirm("حذف الغرفة وسجلها نهائياً؟")) { await api("/api/delete", { room }); current = null; load(); } }
+init();
+</script>
+</body>
+</html>
