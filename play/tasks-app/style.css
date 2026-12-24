@@ -93,3 +93,4 @@ button { cursor: pointer; }
 .toast button { border: 0; background: none; color: #a5b4fc; font-weight: 800; }
 
 @media (max-width: 420px) { .opts .btn { flex: 1 1 100%; padding: 11px; } }
+.clear[hidden] { display: none; }
