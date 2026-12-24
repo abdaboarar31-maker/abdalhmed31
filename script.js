@@ -61,8 +61,8 @@ const T = {
     ct_h: 'لنتحدّث 👋', ct_p: 'هل لديك سؤال أو فكرة؟ اكتب رسالتك وستصلني مباشرة.', ct_1: 'اقتراح فيديو جديد', ct_2: 'سؤال عن منتج في المتجر', ct_3: 'مشكلة في الكود',
     credit: 'تصميم وتطوير: <b>عبد أبو عرار</b>',
     rights: '© {y} Abd Code — جميع الحقوق محفوظة. يُمنع نسخ المحتوى أو إعادة نشره دون إذن خطي.',
-    c_title: 'أهلاً وسهلاً 👋', c_text: 'باستخدامك الموقع فإنك توافق على شروطه. تُحتسب موافقتك زيارةً واحدة في عدّاد الزوار، ولا نجمع أي بيانات شخصية.',
-    c_ok: 'موافق', c_no: 'لا، شكراً', thanks: 'شكراً لك! احتُسبت زيارتك 🙌',
+    c_title: 'أهلاً وسهلاً 👋', c_text: 'باستخدامك الموقع فإنك توافق على شروطه. ونحتسب الزيارات بعدد مجهول الهوية، ولا نجمع أي بيانات شخصية.',
+    c_ok: 'موافق', c_no: 'لا، شكراً', thanks: 'شكراً لك! أهلاً بك 🙌',
     sent: 'وصلت رسالتك، شكراً لك!', fill: 'اكتب اسمك ورسالتك أولاً', fail: 'تعذّر إرسال الرسالة، حاول مرة أخرى بعد قليل',
     yt_open: 'افتح على يوتيوب', dl: '⬇️ حمّل ملف الكود', all_videos: 'شاهد جميع الفيديوهات', soon: 'قريباً', premieres: 'ينزل',
     avail: 'متوفر', q_n: 'سؤال {a} من {b}', q_next: 'السؤال التالي', q_res: 'اعرض النتيجة', q_again: 'أعد الاختبار',
@@ -83,8 +83,8 @@ const T = {
     ct_h: "Let's talk 👋", ct_p: 'Have a question or an idea? Write your message and it reaches me directly.', ct_1: 'Suggest a new video', ct_2: 'Question about a store product', ct_3: 'A problem with code',
     credit: 'Designed & developed by <b>Abd Abu Arar</b>',
     rights: '© {y} Abd Abu Arar. All rights reserved. Copying or republishing the content (tutorials, books, designs) without written permission is prohibited.',
-    c_title: 'Welcome 👋', c_text: 'By using this site you agree to its terms. Your agreement counts as one visit in the visitor counter, and we collect no personal data.',
-    c_ok: 'I agree', c_no: 'No, thanks', thanks: 'Thank you! Your visit was counted 🙌',
+    c_title: 'Welcome 👋', c_text: 'By using this site you agree to its terms. Visits are counted anonymously, and we collect no personal data.',
+    c_ok: 'I agree', c_no: 'No, thanks', thanks: 'Thank you! Welcome 🙌',
     sent: 'Message sent, thank you!', fill: 'Please enter your name and message', fail: "Couldn't send, please try again soon",
     yt_open: 'Open on YouTube', dl: '⬇️ Download the code', all_videos: 'Watch all videos', soon: 'Coming soon', premieres: 'Premieres',
     avail: 'Available', q_n: 'Question {a} of {b}', q_next: 'Next question', q_res: 'See result', q_again: 'Retake quiz',
@@ -314,18 +314,23 @@ function renderGoal() {
   if (visitors == null) { el.textContent = '…'; return; }
   el.textContent = today > 0 ? t('live_today') + ': ' + fmtNum(today) : t('live_none');
 }
-async function counter(op) {
-  const base = 'https://abacus.jasoncameron.dev/' + op + '/' + CONFIG.counterKey + '/';
-  const read = async k => {
-    try { const r = await fetch(base + k); return r.ok ? (await r.json()).value : (r.status === 404 ? 0 : null); }
-    catch (e) { return null; }
-  };
-  [visitors, today] = await Promise.all([read('visits'), read(dayKey)]);
+async function counter() {
+  /* كل زيارة تُحتسب تلقائياً في قاعدة الموقع: الزائر مرة واحدة، وزائر اليوم مرة في اليوم */
+  const D = new Date().toISOString().slice(0, 10);
+  let isNew = true, isDay = true;
+  try { isNew = !localStorage.getItem('abd_seen'); isDay = localStorage.getItem('abd_day') !== D; } catch (e) {}
+  try {
+    const r = await fetch('/api/stats?page=home', { method: 'POST', body: JSON.stringify({ new: isNew, day: isDay }) });
+    if (r.ok) {
+      const d = await r.json(); visitors = d.visitors; today = d.today;
+      try { localStorage.setItem('abd_seen', '1'); localStorage.setItem('abd_day', D); } catch (e) {}
+    }
+  } catch (e) {}
   renderGoal();
 }
 function accept() {
   try { localStorage.setItem('abd-consent', '1'); } catch (e) {}
-  $('#cmodal').hidden = true; counter('hit'); toast(t('thanks'));
+  $('#cmodal').hidden = true; toast(t('thanks'));
 }
 function decline() {
   try { sessionStorage.setItem('abd-skip', '1'); } catch (e) {}
@@ -335,7 +340,7 @@ $('#cok').addEventListener('click', accept);
 {
   let c = null, s = null;
   try { c = localStorage.getItem('abd-consent'); s = sessionStorage.getItem('abd-skip'); } catch (e) {}
-  counter('get');
+  counter();
   if (c !== '1' && !s) setTimeout(() => { $('#cmodal').hidden = false; }, 700);
 }
 

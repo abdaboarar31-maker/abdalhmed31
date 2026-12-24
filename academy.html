@@ -597,15 +597,15 @@ function fmtShort(n){
 }
 (async function () {
   var page = document.querySelector('.rs').dataset.page, K = 'abd_seen';
-  var isNew = true;
-  try { isNew = !localStorage.getItem(K); } catch (e) {}
+  var isNew = true, D = new Date().toISOString().slice(0, 10), isDay = true;
+  try { isNew = !localStorage.getItem(K); isDay = localStorage.getItem('abd_day') !== D; } catch (e) {}
   try {
-    var r = await fetch('/api/stats?page=' + page, { method: 'POST', body: JSON.stringify({ new: isNew }) });
+    var r = await fetch('/api/stats?page=' + page, { method: 'POST', body: JSON.stringify({ new: isNew, day: isDay }) });
     var d = await r.json();
     ['students', 'visitors', 'academy'].forEach(function (k) {
       document.getElementById('st-' + k).textContent = fmtShort(d[k] || 0);
     });
-    try { localStorage.setItem(K, '1'); } catch (e) {}
+    try { localStorage.setItem(K, '1'); localStorage.setItem('abd_day', D); } catch (e) {}
   } catch (e) {}
 })();
 </script>
@@ -632,8 +632,8 @@ function fmtShort(n){
     fetch('/api/reviews',{method:'POST',body:JSON.stringify({name:$('rv-name').value,rating:rating,text:$('rv-text').value,website:$('rv-hp').value})})
     .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
     .then(function(x){
-      if(x.ok){m.textContent='شكراً لك! سيظهر رأيك بعد المراجعة.';$('rv-text').value='';rating=0;paint(0)}
-      else m.textContent=x.d.error==='wait'?'انتظر دقيقتين قبل إرسال رأي آخر':'اكتب رأياً أطول قليلاً وحدد عدد النجوم';
+      if(x.ok){m.textContent='شكراً لك! أُضيف رأيك.';$('rv-text').value='';rating=0;paint(0);load()}
+      else m.textContent=x.d.error||'حدث خطأ، حاول لاحقاً';
     }).catch(function(){m.textContent='حدث خطأ، حاول لاحقاً'});
   };
   load();
