@@ -78,7 +78,7 @@ body{background:linear-gradient(135deg,#ff5a1f,#3a1cff)}
 ];
 const NS='abd-abu-arar-site';
 async function cnt(op,k){try{const r=await fetch('https://abacus.jasoncameron.dev/'+op+'/'+NS+'/'+k);return r.ok?(await r.json()).value:(r.status===404?0:null)}catch(_){return null}}
-const showCn=(el,n)=>{el.textContent=n>0?'📋 اننسخ '+n.toLocaleString('en')+' مرة':''};
+const showCn=(el,n)=>{el.textContent=n>0?'📋 نُسخ '+(n==1?'مرة واحدة':n==2?'مرتين':n<=10?n+' مرات':n.toLocaleString('en')+' مرة'):''};
 const cats=['الكل',...new Set(D.map(d=>d.c))],tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
 function draw(c){
   grid.innerHTML='';
