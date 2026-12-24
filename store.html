@@ -10,13 +10,14 @@
 <link rel="canonical" href="https://abdcd.com/store.html">
 <link rel="stylesheet" href="style.css?v=7">
 <link rel="stylesheet" href="fancy.css?v=3">
+<style>.sgroup{grid-column:1/-1;margin:10px 0 0;font-size:1.35rem}.sgroup:first-child{margin-top:0}.vcard.soon{opacity:.75}</style>
 </head>
 <body>
 <div id="site-header"></div>
 
 <main class="wrap block">
   <h1 class="sec" data-i18n="h1">متجر الأكواد</h1>
-  <p class="muted mb" data-i18n="hint">مشاريع قوية وقوالب جاهزة. اطّلع على تفاصيل المنتج قبل الشراء.</p>
+  <p class="muted mb" data-i18n="hint">مشاريع كاملة جاهزة: جرّبها مباشرة، وحمّل الكود مجاناً لتتعلّم منه أو تبني عليه.</p>
   <div id="chips" class="chips"></div>
   <div id="sgrid" class="grid"></div>
 </main>
@@ -62,22 +63,35 @@ const PRODUCTS = [
   { free: 'restaurant-site', zip: 'codes/restaurant-site.zip', play: 'play/restaurant/', cat: 'project', price: '', img: 'store/restaurant.webp', demo: '', shots: [], includes: ['HTML', 'CSS', '4 رسومات', 'ملف شرح'], links: {}, L: {
     ar: { title: 'موقع مطعم السدرة', desc: 'موقع مطعم كامل بـ HTML و CSS، يعمل على الجوال والحاسوب.', about: 'المشروع الذي بنيناه في الفيديو من الصفر: واجهة بصورة كبيرة، وقائمة أطباق ببطاقات تتحرك مع الماوس، وتصميم يناسب الجوال. غيّر الاسم والصور والألوان ويصبح موقعك.' },
     en: { title: 'Sidra restaurant website', desc: 'A complete restaurant site in HTML and CSS, for mobile and desktop.', about: 'The project built from scratch in the video: a large hero, a menu of animated cards and a mobile layout. Change the name, images and colors to make it yours.' } } },
-  { cat: 'project', price: '$9', img: '', demo: '', shots: [], includes: ['HTML', 'CSS', 'JavaScript', 'ملف شرح'], links: {}, L: {
+  { free: 'personal-site', zip: 'codes/personal-site.zip', play: 'play/personal-site/', cat: 'template', price: '', img: 'store/personal-site.webp', demo: '', shots: [], includes: ['HTML', 'CSS', 'JavaScript', 'ملف شرح'], links: {}, L: {
+    ar: { title: 'موقع شخصي كامل', desc: 'موقع تعريفي احترافي بوضع ليلي ونهاري، يعمل على الجوال والحاسوب.', about: 'واجهة بعنوان يُكتب حرفاً حرفاً، وقسم «من أنا»، وأشرطة مهارات متحركة، ومعرض أعمال مع تصفية، ومسيرة زمنية، ونموذج تواصل يتحقق من الحقول، وقائمة للجوال. غيّر الاسم والنصوص وانشره.' },
+    en: { title: 'Complete personal website', desc: 'A professional portfolio with dark and light modes, for mobile and desktop.', about: 'Typed headline, about section, animated skill bars, filterable work gallery, timeline, validated contact form and a mobile menu.' } } },
+  { free: 'online-store', zip: 'codes/online-store.zip', play: 'play/online-store/', cat: 'project', price: '', img: 'store/online-store.webp', demo: '', shots: [], includes: ['HTML', 'CSS', 'JavaScript', 'ملف شرح'], links: {}, L: {
+    ar: { title: 'متجر إلكتروني كامل', desc: 'متجر بسلة مشتريات وبحث وأقسام وإتمام طلب.', about: 'أقسام وبحث وترتيب حسب السعر والتقييم، ونافذة لتفاصيل المنتج، وسلة جانبية تُحفظ في المتصفح مع تغيير الكمية، وتوصيل مجاني فوق مبلغ تحدده، ونموذج إتمام الطلب. أضف منتجاتك من ملف واحد.' },
+    en: { title: 'Complete online store', desc: 'A store with cart, search, categories and checkout.', about: 'Categories, search and sorting, product details, a saved side cart with quantities, free shipping threshold and a checkout form. Add your products in one file.' } } },
+  { free: 'login-signup', zip: 'codes/login-signup.zip', play: 'play/login-signup/', cat: 'template', price: '', img: 'store/login-signup.webp', demo: '', shots: [], includes: ['HTML', 'CSS', 'JavaScript', 'ملف شرح'], links: {}, L: {
+    ar: { title: 'شاشة دخول وإنشاء حساب', desc: 'تسجيل دخول وإنشاء حساب واستعادة كلمة المرور بتصميم عصري.', about: 'ثلاثة نماذج في صفحة واحدة، مع مقياس لقوة كلمة المرور، وإظهارها وإخفائها، ورسائل خطأ واضحة، وحركة عند الانتظار، وشاشة نجاح. واجهة أمامية جاهزة للربط بأي خادم.' },
+    en: { title: 'Login and sign-up screen', desc: 'Login, sign-up and password recovery with a modern design.', about: 'Three forms in one page with a password strength meter, show/hide password, clear errors, loading state and a success screen. Front end ready to connect to any backend.' } } },
+  { free: 'tasks-app', zip: 'codes/tasks-app.zip', play: 'play/tasks-app/', cat: 'project', price: '', img: 'store/tasks-app.webp', demo: '', shots: [], includes: ['HTML', 'CSS', 'JavaScript', 'يعمل دون إنترنت', 'ملف شرح'], links: {}, L: {
+    ar: { title: 'تطبيق مهام كامل', desc: 'تطبيق يُثبَّت على الجوال ويعمل دون إنترنت.', about: 'أضف مهامك مع الأولوية والموعد، وأنجزها أو عدّلها بالضغط مرتين، واحذفها مع زر تراجع، مع تصفية وبحث ودائرة تقدّم ووضع ليلي. المهام تُحفظ في الجهاز، ويُثبَّت التطبيق على الشاشة الرئيسية.' },
+    en: { title: 'Complete tasks app', desc: 'An installable app that works offline.', about: 'Tasks with priority and due date, complete or edit by double tap, delete with undo, filters, search, progress ring and dark mode. Saved on the device and installable.' } } },
+  /* soon: true = يظهر «قريباً» دون زر شراء. احذف soon عند تجهيز الملف وطريقة الدفع */
+  { soon: true, cat: 'project', price: '$9', img: '', demo: '', shots: [], includes: ['HTML', 'CSS', 'JavaScript', 'ملف شرح'], links: {}, L: {
     ar: { title: 'مشروع تسجيل دخول احترافي', desc: 'صفحة تسجيل دخول وإنشاء حساب جاهزة.', about: 'مشروع كامل لصفحة تسجيل دخول وإنشاء حساب بتصميم عصري يعمل على الجوال والحاسوب، مع فحص الحقول.' },
     en: { title: 'Pro login page project', desc: 'Ready login and sign-up page.', about: 'A complete login and sign-up page with a modern design that works on mobile and desktop, with field validation.' } } },
-  { cat: 'template', price: '$7', img: '', demo: '', shots: [], includes: ['HTML', 'CSS', 'ملف شرح'], links: {}, L: {
+  { soon: true, cat: 'template', price: '$7', img: '', demo: '', shots: [], includes: ['HTML', 'CSS', 'ملف شرح'], links: {}, L: {
     ar: { title: 'قالب موقع شخصي', desc: 'قالب جاهز لموقع تعريفي.', about: 'قالب موقع شخصي متجاوب؛ غيّر النصوص والصور وانشره مباشرة.' },
     en: { title: 'Personal website template', desc: 'A ready portfolio template.', about: 'A responsive personal website template. Change the text and images and publish.' } } }
 ];
 
 const T = {
 ar: { name: 'العربية', dir: 'rtl', title: 'متجر الأكواد — Abd Code', home: 'الرئيسية', h1: 'متجر الأكواد',
-  hint: 'مشاريع قوية وقوالب جاهزة. اطّلع على تفاصيل المنتج قبل الشراء.', all: 'الكل', project: 'مشاريع', template: 'قوالب', details: 'التفاصيل', free: 'مجاني', get: 'تحميل', try: 'معاينة', inc: 'محتويات المشروع', demo_t: 'عرض سريع للمشروع',
+  hint: 'مشاريع كاملة جاهزة: جرّبها مباشرة، وحمّل الكود مجاناً لتتعلّم منه أو تبني عليه.', all: 'الكل', project: 'مشاريع', template: 'قوالب', free_h: '🎁 مجاني: حمّل وجرّب', paid_h: '⭐ مشاريع مميزة', paid: 'مميزة', soon: 'قريباً', details: 'التفاصيل', free: 'مجاني', get: 'تحميل', try: 'معاينة', inc: 'محتويات المشروع', demo_t: 'عرض سريع للمشروع',
   buy: 'اشترِ الآن', pay_title: 'اختر طريقة الدفع:', pay_soon: 'قريباً', empty: 'لا توجد منتجات في هذا القسم حالياً.',
   pay_note: 'بعد الدفع، أرسل إثبات الدفع عبر نموذج «تواصل معي» في الصفحة الرئيسية، وسيصلك الملف على بريدك الإلكتروني.',
   credit: 'تصميم وتطوير: <b>عبد أبو عرار</b>', rights: '© {y} عبد أبو عرار. جميع الحقوق محفوظة. يُمنع نسخ أو إعادة نشر المحتوى دون إذن خطي.' },
 en: { name: 'English', dir: 'ltr', title: 'Code Store — Abd Abu Arar', home: 'Home', h1: 'Code Store',
-  hint: 'Powerful projects and ready templates. See the details before you buy.', all: 'All', project: 'Projects', template: 'Templates', details: 'Details', free: 'Free', get: 'Download', try: 'Preview', inc: 'What is included', demo_t: 'Quick project demo',
+  hint: 'Powerful projects and ready templates. See the details before you buy.', all: 'All', project: 'Projects', template: 'Templates', free_h: '🎁 Free: download and try', paid_h: '⭐ Featured projects', paid: 'Featured', soon: 'Soon', details: 'Details', free: 'Free', get: 'Download', try: 'Preview', inc: 'What is included', demo_t: 'Quick project demo',
   buy: 'Buy now', pay_title: 'Choose a payment method:', pay_soon: 'soon', empty: 'No products in this category yet.',
   pay_note: 'After paying, send me the payment proof via the Contact form on the home page and I will email you the file.',
   credit: 'Designed & developed by <b>Abd Abu Arar</b>', rights: '© {y} Abd Abu Arar. All rights reserved. Copying or republishing the content without written permission is prohibited.' }
@@ -91,15 +105,23 @@ if (!T[LANG]) LANG = 'ar';
 const t = k => T[LANG][k] || T.ar[k] || k;
 
 
-function render() {
-  $('#chips').innerHTML = ['all', 'project', 'template'].map(k =>
-    `<button class="chip ${k === CAT ? 'on' : ''}" data-c="${k}" type="button">${t(k)}</button>`).join('');
-  const list = PRODUCTS.map((p, i) => ({ p, i })).filter(x => CAT === 'all' || x.p.cat === CAT);
-  $('#sgrid').innerHTML = list.length ? list.map(({ p, i }) => { const L = p.L[LANG] || p.L.ar; return `
-    <article class="vcard st"><button class="thumbbtn" data-d="${i}" type="button" aria-label="${esc(L.title)}"><div class="thumb book">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<span class="ph">${p.cat === 'template' ? '🎨' : '💻'}</span>`}</div></button>
+function card(p, i) {
+  const L = p.L[LANG] || p.L.ar;
+  const price = p.free ? t('free') : p.soon ? t('soon') : esc(p.price);
+  const main = p.soon ? '' : `<button class="btn small" data-b="${i}" type="button">${p.free ? t('get') : t('buy')}</button>`;
+  return `
+    <article class="vcard st${p.soon ? ' soon' : ''}"><button class="thumbbtn" data-d="${i}" type="button" aria-label="${esc(L.title)}"><div class="thumb book">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<span class="ph">${p.cat === 'template' ? '🎨' : '💻'}</span>`}</div></button>
       <div class="vinfo"><h3>${esc(L.title)}</h3><p>${esc(L.desc)}</p>
-        <div class="buy"><b>${p.free ? t('free') : esc(p.price)}</b><span class="actions">${p.play ? `<a class="btn small ghost" href="${esc(p.play)}" target="_blank" rel="noopener">${t('try')}</a>` : `<button class="btn small ghost" data-d="${i}" type="button">${t('details')}</button>`}<button class="btn small" data-b="${i}" type="button">${p.free ? t('get') : t('buy')}</button></span></div>${p.free ? ITEMS.line(p.free) : ''}</div></article>`; }).join('')
-    : `<p class="muted">${t('empty')}</p>`;
+        <div class="buy"><b>${price}</b><span class="actions">${p.play ? `<a class="btn small ghost" href="${esc(p.play)}" target="_blank" rel="noopener">${t('try')}</a>` : `<button class="btn small ghost" data-d="${i}" type="button">${t('details')}</button>`}${main}</span></div>${p.free ? ITEMS.line(p.free) : ''}</div></article>`;
+}
+function render() {
+  $('#chips').innerHTML = ['all', 'free', 'paid'].map(k =>
+    `<button class="chip ${k === CAT ? 'on' : ''}" data-c="${k}" type="button">${t(k)}</button>`).join('');
+  const all = PRODUCTS.map((p, i) => ({ p, i }));
+  const groups = [['free', all.filter(x => x.p.free)], ['paid', all.filter(x => !x.p.free)]].filter(g => CAT === 'all' || g[0] === CAT);
+  $('#sgrid').innerHTML = groups.map(([k, list]) =>
+    `<h2 class="sgroup">${t(k === 'free' ? 'free_h' : 'paid_h')}</h2>` +
+    (list.length ? list.map(({ p, i }) => card(p, i)).join('') : `<p class="muted sgroup">${t('empty')}</p>`)).join('');
   ITEMS.load();
 }
 const openFree = (i, review) => { const p = PRODUCTS[i], L = p.L[LANG] || p.L.ar; ITEMS.open({ id: p.free, title: L.title, img: p.img, zip: p.zip }, review); };
@@ -115,10 +137,10 @@ function openDetails(i) {
   $('#dbody').innerHTML = `
     ${p.demo ? `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.demo)}?rel=0" title="${esc(t('demo_t'))}" allowfullscreen></iframe></div>` : ''}
     ${p.shots && p.shots.length ? `<div class="shots">${p.shots.map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>` : ''}
-    <h3 id="dt">${esc(L.title)}</h3><div class="dprice">${p.free ? t('free') : esc(p.price)}</div>
+    <h3 id="dt">${esc(L.title)}</h3><div class="dprice">${p.free ? t('free') : p.soon ? t('soon') : esc(p.price)}</div>
     <p class="muted">${esc(L.about || L.desc)}</p>
     ${p.includes && p.includes.length ? `<h3 style="margin-top:14px;font-size:1rem">${t('inc')}</h3><div class="tags">${p.includes.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-    <button class="btn" data-buy="${i}" type="button">${p.free ? t('get') : t('buy')}</button>`;
+    ${p.soon ? '' : `<button class="btn" data-buy="${i}" type="button">${p.free ? t('get') : t('buy')}</button>`}`;
   $('#dmodal').hidden = false;
 }
 function closeDetails() { $('#dmodal').hidden = true; $('#dbody').innerHTML = ''; }
@@ -130,6 +152,7 @@ $('#dmodal').addEventListener('click', e => {
 
 function openPay(i) {
   if (PRODUCTS[i].free) return openFree(i);
+  if (PRODUCTS[i].soon) return;
   const p = PRODUCTS[i], L = p.L[LANG] || p.L.ar;
   $('#pt').textContent = L.title + ' — ' + p.price;
   $('#pl').innerHTML = PAYMENTS.map(m => {

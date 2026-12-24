@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | منصّة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <main class="card" id="card">
+    <!-- الجهة الترحيبية -->
+    <section class="side">
+      <div class="brand">◆ منصّة</div>
+      <h1 id="sideTitle">أهلاً بعودتك!</h1>
+      <p id="sideText">سجّل دخولك لتتابع من حيث توقفت.</p>
+      <ul>
+        <li>🔒 حماية لبياناتك</li>
+        <li>⚡ دخول سريع</li>
+        <li>📱 يعمل على كل الأجهزة</li>
+      </ul>
+    </section>
+
+    <!-- النماذج -->
+    <section class="forms">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="login" role="tab">تسجيل الدخول</button>
+        <button class="tab" data-tab="signup" role="tab">إنشاء حساب</button>
+        <span class="slider" id="slider"></span>
+      </div>
+
+      <!-- تسجيل الدخول -->
+      <form class="form on" id="login" novalidate>
+        <div class="field">
+          <input type="email" name="email" id="l-email" placeholder=" " autocomplete="email" required>
+          <label for="l-email">البريد الإلكتروني</label>
+        </div>
+        <div class="field">
+          <input type="password" name="pass" id="l-pass" placeholder=" " autocomplete="current-password" required>
+          <label for="l-pass">كلمة المرور</label>
+          <button type="button" class="eye" aria-label="إظهار كلمة المرور">👁️</button>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" name="remember"> تذكّرني</label>
+          <a href="#" class="link" data-go="forgot">نسيت كلمة المرور؟</a>
+        </div>
+        <p class="msg"></p>
+        <button class="btn" type="submit"><span>دخول</span></button>
+        <div class="or"><span>أو</span></div>
+        <div class="social">
+          <button type="button" class="soc" data-soc="Google">G</button>
+          <button type="button" class="soc" data-soc="Apple">🍎</button>
+          <button type="button" class="soc" data-soc="X">𝕏</button>
+        </div>
+      </form>
+
+      <!-- إنشاء حساب -->
+      <form class="form" id="signup" novalidate>
+        <div class="field">
+          <input type="text" name="fullname" id="s-name" placeholder=" " autocomplete="name" required>
+          <label for="s-name">الاسم الكامل</label>
+        </div>
+        <div class="field">
+          <input type="email" name="email" id="s-email" placeholder=" " autocomplete="email" required>
+          <label for="s-email">البريد الإلكتروني</label>
+        </div>
+        <div class="field">
+          <input type="password" name="pass" id="s-pass" placeholder=" " autocomplete="new-password" required>
+          <label for="s-pass">كلمة المرور</label>
+          <button type="button" class="eye" aria-label="إظهار كلمة المرور">👁️</button>
+        </div>
+        <div class="meter"><i id="meter"></i></div>
+        <p class="hint" id="hint">استخدم 8 أحرف على الأقل، مع رقم وحرف كبير.</p>
+        <div class="field">
+          <input type="password" name="pass2" id="s-pass2" placeholder=" " autocomplete="new-password" required>
+          <label for="s-pass2">تأكيد كلمة المرور</label>
+        </div>
+        <label class="check"><input type="checkbox" name="terms"> أوافق على الشروط والأحكام</label>
+        <p class="msg"></p>
+        <button class="btn" type="submit"><span>إنشاء الحساب</span></button>
+      </form>
+
+      <!-- نسيت كلمة المرور -->
+      <form class="form" id="forgot" novalidate>
+        <h2>استعادة كلمة المرور</h2>
+        <p class="hint">اكتب بريدك وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.</p>
+        <div class="field">
+          <input type="email" name="email" id="f-email" placeholder=" " required>
+          <label for="f-email">البريد الإلكتروني</label>
+        </div>
+        <p class="msg"></p>
+        <button class="btn" type="submit"><span>إرسال الرابط</span></button>
+        <a href="#" class="link back" data-go="login">→ العودة لتسجيل الدخول</a>
+      </form>
+
+      <!-- شاشة النجاح -->
+      <div class="done" id="done">
+        <div class="tick">✓</div>
+        <h2 id="doneTitle">تم بنجاح</h2>
+        <p id="doneText"></p>
+        <button class="btn" data-go="login" type="button"><span>العودة</span></button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

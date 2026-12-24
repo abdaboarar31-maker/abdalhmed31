@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سامر خالد | مطوّر واجهات</title>
+  <meta name="description" content="الموقع الشخصي لسامر خالد، مطوّر واجهات مواقع.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <a href="#home" class="logo">سامر<span>.</span></a>
+    <nav class="nav" id="nav">
+      <a href="#about">من أنا</a>
+      <a href="#skills">المهارات</a>
+      <a href="#work">أعمالي</a>
+      <a href="#journey">مسيرتي</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع">🌙</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+    </div>
+  </header>
+
+  <!-- الواجهة -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="hello">مرحباً، أنا</p>
+      <h1>سامر خالد</h1>
+      <p class="role">مطوّر واجهات <span id="typed"></span><span class="caret">|</span></p>
+      <p class="lead">أصمّم مواقع سريعة وجميلة تعمل على الجوال والحاسوب، وأحوّل الأفكار إلى صفحات واضحة وسهلة الاستخدام.</p>
+      <div class="hero-btns">
+        <a href="#work" class="btn">شاهد أعمالي</a>
+        <a href="#contact" class="btn ghost">تواصل معي</a>
+      </div>
+      <div class="counters">
+        <div><b data-count="24">0</b><span>مشروعاً</span></div>
+        <div><b data-count="18">0</b><span>عميلاً</span></div>
+        <div><b data-count="3">0</b><span>سنوات خبرة</span></div>
+      </div>
+    </div>
+    <div class="hero-pic">
+      <div class="avatar">س</div>
+      <span class="badge b1">HTML</span>
+      <span class="badge b2">CSS</span>
+      <span class="badge b3">JS</span>
+    </div>
+  </section>
+
+  <!-- من أنا -->
+  <section class="section reveal" id="about">
+    <h2 class="title">من أنا</h2>
+    <div class="about">
+      <p>أعمل في تطوير واجهات المواقع منذ ثلاث سنوات. أحب التفاصيل الصغيرة التي تجعل الموقع مريحاً للزائر، وأهتم بالسرعة وسهولة القراءة على كل الشاشات.</p>
+      <ul class="facts">
+        <li>📍 <b>المدينة:</b> عمّان</li>
+        <li>✉️ <b>البريد:</b> samer@example.com</li>
+        <li>🗣️ <b>اللغات:</b> العربية، الإنجليزية</li>
+        <li>✅ <b>متاح للعمل:</b> نعم</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- المهارات -->
+  <section class="section reveal" id="skills">
+    <h2 class="title">المهارات</h2>
+    <div class="skills">
+      <div class="skill"><div class="row"><span>HTML</span><span>95%</span></div><div class="bar"><i style="--v:95%"></i></div></div>
+      <div class="skill"><div class="row"><span>CSS</span><span>90%</span></div><div class="bar"><i style="--v:90%"></i></div></div>
+      <div class="skill"><div class="row"><span>JavaScript</span><span>80%</span></div><div class="bar"><i style="--v:80%"></i></div></div>
+      <div class="skill"><div class="row"><span>التصميم المتجاوب</span><span>92%</span></div><div class="bar"><i style="--v:92%"></i></div></div>
+    </div>
+  </section>
+
+  <!-- الأعمال -->
+  <section class="section reveal" id="work">
+    <h2 class="title">أعمالي</h2>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">الكل</button>
+      <button data-f="web">مواقع</button>
+      <button data-f="app">تطبيقات</button>
+      <button data-f="ui">تصاميم</button>
+    </div>
+    <div class="works" id="works">
+      <article class="work" data-cat="web"><div class="cover c1">🍽️</div><h3>موقع مطعم</h3><p>قائمة طعام وحجز طاولة.</p></article>
+      <article class="work" data-cat="app"><div class="cover c2">✅</div><h3>تطبيق مهام</h3><p>تنظيم المهام اليومية.</p></article>
+      <article class="work" data-cat="web"><div class="cover c3">🛒</div><h3>متجر إلكتروني</h3><p>سلة مشتريات وصفحة منتج.</p></article>
+      <article class="work" data-cat="ui"><div class="cover c4">🎨</div><h3>لوحة تحكم</h3><p>رسوم بيانية وتقارير.</p></article>
+      <article class="work" data-cat="app"><div class="cover c5">🌦️</div><h3>تطبيق طقس</h3><p>حالة الطقس لأيام الأسبوع.</p></article>
+      <article class="work" data-cat="ui"><div class="cover c6">🔐</div><h3>شاشة دخول</h3><p>تصميم عصري ومريح.</p></article>
+    </div>
+  </section>
+
+  <!-- المسيرة -->
+  <section class="section reveal" id="journey">
+    <h2 class="title">مسيرتي</h2>
+    <ol class="timeline">
+      <li><span class="year">2026</span><h3>مطوّر واجهات مستقل</h3><p>أنفّذ مواقع للشركات الصغيرة والمتاجر.</p></li>
+      <li><span class="year">2024</span><h3>مطوّر في شركة ناشئة</h3><p>بناء واجهات تطبيق ويب يستخدمه آلاف الناس.</p></li>
+      <li><span class="year">2023</span><h3>بداية التعلّم</h3><p>تعلّمت HTML وCSS وJavaScript ونفّذت أول موقع.</p></li>
+    </ol>
+  </section>
+
+  <!-- تواصل -->
+  <section class="section reveal" id="contact">
+    <h2 class="title">تواصل معي</h2>
+    <form class="form" id="form" novalidate>
+      <label>الاسم<input name="fullname" required minlength="2" placeholder="اكتب اسمك"></label>
+      <label>البريد الإلكتروني<input name="email" type="email" required placeholder="name@example.com"></label>
+      <label>الرسالة<textarea name="msg" required minlength="10" rows="4" placeholder="اكتب رسالتك"></textarea></label>
+      <p class="err" id="err"></p>
+      <button class="btn" type="submit">إرسال الرسالة</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> سامر خالد. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="إلى الأعلى">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* ===== الألوان: غيّرها لتغيير شكل الموقع كله ===== */
+:root {
+  --bg: #0f1222;
+  --card: #181c33;
+  --text: #eef0ff;
+  --muted: #a3a8c8;
+  --line: #2a2f52;
+  --main: #6c5ce7;
+  --main2: #00d2d3;
+}
+body.light {
+  --bg: #f5f6fb;
+  --card: #ffffff;
+  --text: #1c1f33;
+  --muted: #5d6280;
+  --line: #e3e5f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  transition: background .3s, color .3s;
+}
+a { color: inherit; text-decoration: none; }
+
+/* الشريط العلوي */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 6%;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-size: 1.6rem; font-weight: 800; }
+.logo span { color: var(--main2); }
+.nav { display: flex; gap: 24px; }
+.nav a { color: var(--muted); font-weight: 500; transition: color .2s; }
+.nav a:hover, .nav a.active { color: var(--text); }
+.tools { display: flex; gap: 8px; }
+.icon-btn {
+  width: 42px; height: 42px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--card);
+  color: var(--text); font-size: 1.1rem; cursor: pointer;
+}
+.menu-btn { display: none; }
+
+/* الأزرار */
+.btn {
+  display: inline-block; padding: 12px 28px; border: 0; border-radius: 14px;
+  background: linear-gradient(90deg, var(--main), var(--main2));
+  color: #fff; font: 700 1rem 'Tajawal', sans-serif; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(108, 92, 231, .4); }
+.btn.ghost { background: transparent; border: 2px solid var(--line); color: var(--text); }
+
+/* الواجهة */
+.hero {
+  min-height: 88vh; padding: 60px 6%;
+  display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 40px;
+}
+.hello { color: var(--main2); font-weight: 700; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.2; }
+.role { font-size: 1.4rem; color: var(--muted); margin: 8px 0 14px; }
+#typed { color: var(--text); font-weight: 700; }
+.caret { animation: blink 1s infinite; color: var(--main2); }
+@keyframes blink { 50% { opacity: 0; } }
+.lead { color: var(--muted); max-width: 520px; }
+.hero-btns { display: flex; gap: 12px; margin: 26px 0; flex-wrap: wrap; }
+.counters { display: flex; gap: 34px; }
+.counters b { display: block; font-size: 2rem; color: var(--main2); }
+.counters span { color: var(--muted); font-size: .95rem; }
+
+.hero-pic { position: relative; display: grid; place-items: center; }
+.avatar {
+  width: min(300px, 70vw); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 7rem; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, var(--main), var(--main2));
+  box-shadow: 0 30px 80px rgba(108, 92, 231, .45);
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float { 50% { transform: translateY(-14px); } }
+.badge {
+  position: absolute; padding: 8px 16px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--line);
+  font-weight: 700; direction: ltr;
+}
+.b1 { top: 8%; right: 8%; } .b2 { bottom: 14%; right: 0; } .b3 { top: 40%; left: 4%; }
+
+/* الأقسام */
+.section { padding: 70px 6%; }
+.title { font-size: 2rem; margin-bottom: 28px; position: relative; display: inline-block; }
+.title::after {
+  content: ""; position: absolute; right: 0; bottom: -6px; width: 50%; height: 4px;
+  border-radius: 4px; background: linear-gradient(90deg, var(--main), var(--main2));
+}
+.reveal { opacity: 0; transform: translateY(30px); transition: .7s; }
+.reveal.show { opacity: 1; transform: none; }
+
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; }
+.about p { color: var(--muted); font-size: 1.1rem; }
+.facts { list-style: none; display: grid; gap: 10px; }
+.facts li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 40px; }
+.skill .row { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
+.bar { height: 10px; background: var(--line); border-radius: 10px; overflow: hidden; }
+.bar i {
+  display: block; height: 100%; width: 0; border-radius: 10px;
+  background: linear-gradient(90deg, var(--main), var(--main2));
+  transition: width 1.4s ease;
+}
+.show .bar i { width: var(--v); }
+
+.filters { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.filters button {
+  padding: 8px 20px; border-radius: 30px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); font: 500 1rem 'Tajawal', sans-serif; cursor: pointer;
+}
+.filters button.on { background: var(--main); border-color: var(--main); color: #fff; }
+.works { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.work {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  overflow: hidden; transition: transform .3s;
+}
+.work:hover { transform: translateY(-8px); }
+.work.hide { display: none; }
+.cover { height: 150px; display: grid; place-items: center; font-size: 3.6rem; }
+.c1 { background: linear-gradient(135deg, #ff7675, #fdcb6e); }
+.c2 { background: linear-gradient(135deg, #00b894, #55efc4); }
+.c3 { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.c4 { background: linear-gradient(135deg, #e84393, #fd79a8); }
+.c5 { background: linear-gradient(135deg, #0984e3, #74b9ff); }
+.c6 { background: linear-gradient(135deg, #2d3436, #636e72); }
+.work h3, .work p { padding: 0 18px; }
+.work h3 { margin-top: 14px; }
+.work p { color: var(--muted); padding-bottom: 18px; }
+
+.timeline { list-style: none; border-right: 3px solid var(--line); padding-right: 26px; display: grid; gap: 26px; }
+.timeline li { position: relative; }
+.timeline li::before {
+  content: ""; position: absolute; right: -35px; top: 8px; width: 15px; height: 15px;
+  border-radius: 50%; background: var(--main2); box-shadow: 0 0 0 5px var(--bg);
+}
+.year { color: var(--main2); font-weight: 800; }
+.timeline p { color: var(--muted); }
+
+.form { max-width: 620px; display: grid; gap: 16px; }
+.form label { display: grid; gap: 6px; font-weight: 700; }
+.form input, .form textarea {
+  padding: 13px 16px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); font: 1rem 'Tajawal', sans-serif;
+}
+.form input:focus, .form textarea:focus { outline: 2px solid var(--main); border-color: transparent; }
+.form .bad { border-color: #ff6b6b; }
+.err { color: #ff6b6b; min-height: 1.6em; }
+
+.footer { text-align: center; padding: 30px; color: var(--muted); border-top: 1px solid var(--line); }
+.to-top {
+  position: fixed; left: 20px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%;
+  border: 0; background: var(--main); color: #fff; font-size: 1.3rem; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: .3s;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 120px);
+  background: #00b894; color: #fff; font-weight: 700; padding: 12px 24px; border-radius: 14px;
+  transition: transform .3s; z-index: 20;
+}
+.toast.show { transform: translate(-50%, 0); }
+
+/* الجوال */
+@media (max-width: 800px) {
+  .menu-btn { display: block; }
+  .nav {
+    position: absolute; top: 100%; right: 0; left: 0; flex-direction: column; gap: 0;
+    background: var(--card); border-bottom: 1px solid var(--line);
+    max-height: 0; overflow: hidden; transition: max-height .3s;
+  }
+  .nav.open { max-height: 320px; }
+  .nav a { padding: 14px 6%; border-top: 1px solid var(--line); }
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 30px; }
+  .hero-pic { order: -1; }
+  .avatar { font-size: 5rem; width: 220px; }
+  .lead { margin: 0 auto; }
+  .hero-btns, .counters { justify-content: center; }
+  .about, .skills { grid-template-columns: 1fr; }
+}

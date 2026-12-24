@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر نَسَق | تسوّق بسهولة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="logo">🛍️ نَسَق</a>
+    <div class="search">
+      <input id="search" type="search" placeholder="ابحث عن منتج…" aria-label="البحث">
+    </div>
+    <button class="cart-btn" id="cartBtn" aria-label="السلة">🛒<span class="count" id="count">0</span></button>
+  </header>
+
+  <section class="banner">
+    <div>
+      <p class="tag">عروض الأسبوع</p>
+      <h1>خصم حتى 30% على منتجات مختارة</h1>
+      <p>توصيل سريع لجميع المدن، ودفع عند الاستلام.</p>
+      <a href="#shop" class="btn">تسوّق الآن</a>
+    </div>
+    <div class="banner-art">🎧</div>
+  </section>
+
+  <main class="wrap" id="shop">
+    <div class="bar">
+      <div class="cats" id="cats"></div>
+      <select id="sort" aria-label="الترتيب">
+        <option value="def">الترتيب: الافتراضي</option>
+        <option value="low">السعر: من الأقل</option>
+        <option value="high">السعر: من الأعلى</option>
+        <option value="rate">الأعلى تقييماً</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>لا توجد منتجات مطابقة.</p>
+  </main>
+
+  <!-- نافذة المنتج -->
+  <div class="modal" id="modal" hidden>
+    <div class="box">
+      <button class="x" data-close aria-label="إغلاق">✕</button>
+      <div id="detail"></div>
+    </div>
+  </div>
+
+  <!-- السلة الجانبية -->
+  <div class="shade" id="shade" hidden></div>
+  <aside class="cart" id="cart" aria-label="سلة المشتريات">
+    <div class="cart-head">
+      <h2>سلة المشتريات</h2>
+      <button class="x" id="closeCart" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="items" id="items"></div>
+    <div class="cart-foot">
+      <div class="line"><span>المجموع</span><b id="sub">0 ₪</b></div>
+      <div class="line"><span>التوصيل</span><b id="ship">0 ₪</b></div>
+      <div class="line total"><span>الإجمالي</span><b id="total">0 ₪</b></div>
+      <p class="note" id="freeNote"></p>
+      <button class="btn full" id="checkoutBtn">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- نافذة إتمام الطلب -->
+  <div class="modal" id="checkout" hidden>
+    <div class="box">
+      <button class="x" data-close aria-label="إغلاق">✕</button>
+      <h2>بيانات التوصيل</h2>
+      <form id="orderForm" class="form" novalidate>
+        <label>الاسم الكامل<input name="fullname" required></label>
+        <label>رقم الهاتف<input name="phone" inputmode="tel" required placeholder="05XXXXXXXX"></label>
+        <label>المدينة<input name="city" required></label>
+        <label>العنوان<input name="address" required></label>
+        <label class="radio"><input type="radio" name="pay" value="cod" checked> الدفع عند الاستلام</label>
+        <p class="err" id="err"></p>
+        <button class="btn full" type="submit">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <footer class="footer">© <span id="year"></span> متجر نَسَق. جميع الحقوق محفوظة.</footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

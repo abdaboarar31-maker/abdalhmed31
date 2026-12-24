@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>مهامي</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="head">
+      <div>
+        <p class="date" id="today"></p>
+        <h1 id="hello">مرحباً 👋</h1>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع">🌙</button>
+    </header>
+
+    <!-- التقدّم -->
+    <section class="progress">
+      <svg viewBox="0 0 100 100" class="ring" aria-hidden="true">
+        <circle cx="50" cy="50" r="42" class="track"></circle>
+        <circle cx="50" cy="50" r="42" class="fill" id="ring"></circle>
+      </svg>
+      <div class="ptext">
+        <b id="pct">0%</b>
+        <span id="ptxt">لا توجد مهام بعد</span>
+      </div>
+    </section>
+
+    <!-- إضافة مهمة -->
+    <form class="add" id="addForm">
+      <input id="title" placeholder="ماذا تريد أن تنجز؟" maxlength="80" autocomplete="off" aria-label="عنوان المهمة">
+      <div class="opts">
+        <select id="prio" aria-label="الأولوية">
+          <option value="1">🟢 عادية</option>
+          <option value="2">🟡 مهمة</option>
+          <option value="3">🔴 عاجلة</option>
+        </select>
+        <input type="date" id="due" aria-label="الموعد">
+        <button class="btn" type="submit">+ إضافة</button>
+      </div>
+    </form>
+
+    <!-- التصفية والبحث -->
+    <div class="tools">
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">الكل</button>
+        <button data-f="open">الحالية</button>
+        <button data-f="done">المنجزة</button>
+      </div>
+      <input id="search" type="search" placeholder="بحث…" aria-label="بحث">
+    </div>
+
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="empty">
+      <div>📝</div>
+      <p>لا توجد مهام هنا. أضف أول مهمة!</p>
+    </div>
+
+    <button class="clear" id="clear" hidden>حذف المهام المنجزة</button>
+  </main>
+
+  <div class="toast" id="toast"><span id="toastText"></span><button id="undo">تراجع</button></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
