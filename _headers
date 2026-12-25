@@ -6,3 +6,5 @@
   Cache-Control: public, max-age=86400
 /*.svg
   Cache-Control: public, max-age=604800
+/store/files/*
+  X-Robots-Tag: noindex

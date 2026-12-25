@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إتمام الشراء | Abd Code</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/base.css?v=2">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap c">
+<h1 id="h">جارٍ تأكيد الدفع…</h1>
+<p id="p" role="status">لا تغلق هذه الصفحة.</p><br>
+<div id="a"></div>
+</main>
+<div id="site-footer"></div>
+<script src="/layout.js?v=4"></script>
+<script>
+const $ = i => document.getElementById(i), MAIL = 'abdaboarar31@gmail.com';
+const show = (h, p, a) => { $('h').textContent = h; $('p').textContent = p; $('a').innerHTML = a || ''; };
+const q = new URLSearchParams(location.search), order = q.get('token') || '';
+const back = '<a class="btn" href="/store.html">العودة إلى المتجر</a>', again = '<button class="btn" onclick="location.reload()">تحقق مرة أخرى</button>';
+async function run() {
+  if (q.get('cancelled') || !order) return show('لم يكتمل الشراء', 'لم يُخصم منك أي مبلغ.', back);
+  let j = {}, ok = false;
+  try { const r = await fetch('/api/buy/finish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order }) }); j = await r.json(); ok = r.ok; } catch (e) {}
+  if (ok) { show('شكراً لك، اكتمل الدفع', 'نزّل الملف واحفظ رقم العملية: ' + order, '<a class="btn" id="dl">تنزيل الملف</a><p style="margin-top:18px">افتح ملف «دليل التشغيل» بعد فك الضغط. لأي مساعدة: ' + MAIL + '</p>'); $('dl').href = j.url; return; }
+  if (j.error === 'pending') return show('الدفع قيد المراجعة لدى PayPal', 'احفظ رابط هذه الصفحة وعُد إليها لاحقاً لتنزيل الملف.', again);
+  if (j.error === 'unpaid') return show('لم يكتمل الدفع', 'لم يؤكد PayPal الدفع. إن خُصم المبلغ من حسابك فتحقق مرة أخرى بعد دقائق.', again);
+  show('تعذّر التحقق من الدفع', 'حاول مرة أخرى. إن خُصم المبلغ فراسلنا مع رقم العملية ' + order + ': ' + MAIL, again);
+}
+run();
+</script>
+</body>
+</html>

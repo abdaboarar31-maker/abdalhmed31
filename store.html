@@ -75,8 +75,8 @@ const PRODUCTS = [
   { free: 'tasks-app', zip: 'codes/tasks-app.zip', play: 'play/tasks-app/', cat: 'project', price: '', img: 'store/tasks-app.webp', demo: '', shots: ['store/shots/tasks-app-1.webp', 'store/shots/tasks-app-2.webp'], includes: ['HTML', 'CSS', 'JavaScript', 'يعمل دون إنترنت', 'ملف شرح'], links: {}, L: {
     ar: { title: 'تطبيق مهام كامل', desc: 'تطبيق يُثبَّت على الجوال ويعمل دون إنترنت.', about: 'أضف مهامك مع الأولوية والموعد، وأنجزها أو عدّلها بالضغط مرتين، واحذفها مع زر تراجع، مع تصفية وبحث ودائرة تقدّم ووضع ليلي. المهام تُحفظ في الجهاز، ويُثبَّت التطبيق على الشاشة الرئيسية.' },
     en: { title: 'Complete tasks app', desc: 'An installable app that works offline.', about: 'Tasks with priority and due date, complete or edit by double tap, delete with undo, filters, search, progress ring and dark mode. Saved on the device and installable.' } } },
-  /* المتجر الاحترافي: عند تجهيز رابط البيع احذف soon، وضع الرابط في links */
-  { soon: true, play: 'play/matjar/', cat: 'project', price: '$199', img: 'store/matjar-pro.webp', demo: '', shots: ['store/shots/matjar-pro-1.webp', 'store/shots/matjar-pro-2.webp', 'store/shots/matjar-pro-3.webp'], includes: ['لوحة تحكم', 'سلة ودفع', 'مخزون وطلبات', 'عربي وإنجليزي', 'ملف شرح'], links: {}, L: {
+  /* المتجر الاحترافي: auto = بيع عبر PayPal وتسليم تلقائي (functions/api/buy). يختفي «قريباً» وحده عند تفعيل المفاتيح في Cloudflare */
+  { soon: true, auto: 'matjar-pro', play: 'play/matjar/', cat: 'project', price: '$199', img: 'store/matjar-pro.webp', demo: '', shots: ['store/shots/matjar-pro-1.webp', 'store/shots/matjar-pro-2.webp', 'store/shots/matjar-pro-3.webp'], includes: ['لوحة تحكم', 'سلة ودفع', 'مخزون وطلبات', 'عربي وإنجليزي', 'ملف شرح'], links: {}, L: {
     ar: { title: 'متجر إلكتروني احترافي مع لوحة تحكم', desc: 'متجر عام يعمل فعلاً: طلبات ومخزون ودفع ولوحة تحكم. جرّبه الآن.', about: 'متجر جاهز للنشر لأي نوع من المنتجات: ألوان ومقاسات، ورموز خصم، ومناطق توصيل، وتتبّع للطلب، ودفع عند الاستلام أو عبر Stripe وPayPal بمفاتيحك. ومن لوحة التحكم تضيف المنتجات وتتابع الطلبات والمبيعات وتغيّر الاسم والشعار والألوان.' },
     en: { title: 'Pro online store with admin panel', desc: 'A working general store: orders, stock, payments and an admin panel. Try it now.', about: 'Ready to publish for any kind of product: colors and sizes, discount codes, delivery areas, order tracking, cash on delivery or Stripe and PayPal with your own keys. Manage products, orders, sales, name, logo and colors from the admin panel.' } } },
   /* soon: true = يظهر «قريباً» دون زر شراء. احذف soon عند تجهيز الملف وطريقة الدفع */
@@ -92,11 +92,13 @@ const T = {
 ar: { name: 'العربية', dir: 'rtl', title: 'متجر الأكواد — Abd Code', home: 'الرئيسية', h1: 'متجر الأكواد',
   hint: 'مشاريع كاملة جاهزة: جرّبها مباشرة، وحمّل الكود مجاناً لتتعلّم منه أو تبني عليه.', all: 'الكل', project: 'مشاريع', template: 'قوالب', free_h: '🎁 مجاني: حمّل وجرّب', paid_h: '⭐ مشاريع مميزة', paid: 'مميزة', soon: 'قريباً', details: 'التفاصيل', free: 'مجاني', get: 'تحميل', try: 'معاينة', inc: 'محتويات المشروع', demo_t: 'عرض سريع للمشروع',
   buy: 'اشترِ الآن', pay_title: 'اختر طريقة الدفع:', pay_soon: 'قريباً', empty: 'لا توجد منتجات في هذا القسم حالياً.',
+  auto_note: 'منتج رقمي: يظهر رابط تنزيل الملف مباشرة بعد إتمام الدفع. جرّب النسخة التجريبية قبل الشراء.', pp_err: 'تعذّر فتح صفحة الدفع. لم يُخصم أي مبلغ. حاول مرة أخرى.',
   pay_note: 'بعد الدفع، أرسل إثبات الدفع عبر نموذج «تواصل معي» في الصفحة الرئيسية، وسيصلك الملف على بريدك الإلكتروني.',
   credit: 'تصميم وتطوير: <b>عبد أبو عرار</b>', rights: '© {y} عبد أبو عرار. جميع الحقوق محفوظة. يُمنع نسخ أو إعادة نشر المحتوى دون إذن خطي.' },
 en: { name: 'English', dir: 'ltr', title: 'Code Store — Abd Abu Arar', home: 'Home', h1: 'Code Store',
   hint: 'Powerful projects and ready templates. See the details before you buy.', all: 'All', project: 'Projects', template: 'Templates', free_h: '🎁 Free: download and try', paid_h: '⭐ Featured projects', paid: 'Featured', soon: 'Soon', details: 'Details', free: 'Free', get: 'Download', try: 'Preview', inc: 'What is included', demo_t: 'Quick project demo',
   buy: 'Buy now', pay_title: 'Choose a payment method:', pay_soon: 'soon', empty: 'No products in this category yet.',
+  auto_note: 'Digital product: the download link appears right after payment. Try the demo before you buy.', pp_err: 'Could not open the payment page. You were not charged. Try again.',
   pay_note: 'After paying, send me the payment proof via the Contact form on the home page and I will email you the file.',
   credit: 'Designed & developed by <b>Abd Abu Arar</b>', rights: '© {y} Abd Abu Arar. All rights reserved. Copying or republishing the content without written permission is prohibited.' }
 };
@@ -159,6 +161,11 @@ function openPay(i) {
   if (PRODUCTS[i].soon) return;
   const p = PRODUCTS[i], L = p.L[LANG] || p.L.ar;
   $('#pt').textContent = L.title + ' — ' + p.price;
+  $('.pnote').textContent = t(p.auto ? 'auto_note' : 'pay_note');
+  if (p.auto) {
+    $('#pl').innerHTML = (AUTO ? `<button class="pay" type="button" data-pp="${esc(p.auto)}"><b>PayPal</b><span>↗</span></button>` : '') + Object.entries(p.links).map(([n, u]) => `<a class="pay" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>↗</span></a>`).join('') + '<p id="pperr" role="alert" style="color:#ff8a80"></p>';
+    $('#pmodal').hidden = false; return;
+  }
   $('#pl').innerHTML = PAYMENTS.map(m => {
     const u = (p.links && p.links[m.name]) || m.url;
     if (u) return `<a class="pay" href="${esc(u)}" target="_blank" rel="noopener">${esc(m.name)}<span>↗</span></a>`;
@@ -167,6 +174,20 @@ function openPay(i) {
   }).join('');
   $('#pmodal').hidden = false;
 }
+/* الدفع عبر PayPal: يُنشأ الطلب في الخادم ثم ينتقل الزبون إلى صفحة PayPal */
+let AUTO = false;
+$('#pl').addEventListener('click', async e => {
+  const b = e.target.closest('[data-pp]'); if (!b) return;
+  b.disabled = true; $('#pperr').textContent = '';
+  try {
+    const r = await fetch('/api/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: b.dataset.pp }) }), j = await r.json();
+    if (!r.ok) throw 0; location.href = j.url;
+  } catch (x) { b.disabled = false; $('#pperr').textContent = t('pp_err'); }
+});
+fetch('/api/buy').then(r => r.json()).then(j => {
+  if (!j.ready || (j.test && !location.search.includes('test'))) return;
+  AUTO = true; PRODUCTS.forEach(p => { if (p.auto) p.soon = false; }); applyLang(LANG);
+}).catch(() => {});
 const closePay = () => $('#pmodal').hidden = true;
 $('#pclose').addEventListener('click', closePay);
 $('#pmodal').addEventListener('click', e => { if (e.target.id === 'pmodal') closePay(); });
