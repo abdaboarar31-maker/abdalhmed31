@@ -75,8 +75,8 @@ const PRODUCTS = [
   { free: 'tasks-app', zip: 'codes/tasks-app.zip', play: 'play/tasks-app/', cat: 'project', price: '', img: 'store/tasks-app.webp', demo: '', shots: ['store/shots/tasks-app-1.webp', 'store/shots/tasks-app-2.webp'], includes: ['HTML', 'CSS', 'JavaScript', 'يعمل دون إنترنت', 'ملف شرح'], links: {}, L: {
     ar: { title: 'تطبيق مهام كامل', desc: 'تطبيق يُثبَّت على الجوال ويعمل دون إنترنت.', about: 'أضف مهامك مع الأولوية والموعد، وأنجزها أو عدّلها بالضغط مرتين، واحذفها مع زر تراجع، مع تصفية وبحث ودائرة تقدّم ووضع ليلي. المهام تُحفظ في الجهاز، ويُثبَّت التطبيق على الشاشة الرئيسية.' },
     en: { title: 'Complete tasks app', desc: 'An installable app that works offline.', about: 'Tasks with priority and due date, complete or edit by double tap, delete with undo, filters, search, progress ring and dark mode. Saved on the device and installable.' } } },
-  /* المتجر الاحترافي: auto = بيع عبر PayPal وتسليم تلقائي (functions/api/buy). يختفي «قريباً» وحده عند تفعيل المفاتيح في Cloudflare */
-  { soon: true, auto: 'matjar-pro', play: 'play/matjar/', cat: 'project', price: '$199', img: 'store/matjar-pro.webp', demo: '', shots: ['store/shots/matjar-pro-1.webp', 'store/shots/matjar-pro-2.webp', 'store/shots/matjar-pro-3.webp'], includes: ['لوحة تحكم', 'سلة ودفع', 'مخزون وطلبات', 'عربي وإنجليزي', 'ملف شرح'], links: {}, L: {
+  /* المتجر الاحترافي: auto = بيع عبر PayPal وتسليم تلقائي (functions/api/buy). يظهر زر PayPal وحده عند تفعيل المفاتيح في Cloudflare. links = البيع عبر Gumroad */
+  { auto: 'matjar-pro', play: 'play/matjar/', cat: 'project', price: '$199', img: 'store/matjar-pro.webp', demo: '', shots: ['store/shots/matjar-pro-1.webp', 'store/shots/matjar-pro-2.webp', 'store/shots/matjar-pro-3.webp'], includes: ['لوحة تحكم', 'سلة ودفع', 'مخزون وطلبات', 'عربي وإنجليزي', 'ملف شرح'], links: { 'Visa / Mastercard': 'https://abdaroo.gumroad.com/l/matjar-pro' }, L: {
     ar: { title: 'متجر إلكتروني احترافي مع لوحة تحكم', desc: 'متجر عام يعمل فعلاً: طلبات ومخزون ودفع ولوحة تحكم. جرّبه الآن.', about: 'متجر جاهز للنشر لأي نوع من المنتجات: ألوان ومقاسات، ورموز خصم، ومناطق توصيل، وتتبّع للطلب، ودفع عند الاستلام أو عبر Stripe وPayPal بمفاتيحك. ومن لوحة التحكم تضيف المنتجات وتتابع الطلبات والمبيعات وتغيّر الاسم والشعار والألوان.' },
     en: { title: 'Pro online store with admin panel', desc: 'A working general store: orders, stock, payments and an admin panel. Try it now.', about: 'Ready to publish for any kind of product: colors and sizes, discount codes, delivery areas, order tracking, cash on delivery or Stripe and PayPal with your own keys. Manage products, orders, sales, name, logo and colors from the admin panel.' } } },
   /* soon: true = يظهر «قريباً» دون زر شراء. احذف soon عند تجهيز الملف وطريقة الدفع */
@@ -163,6 +163,8 @@ function openPay(i) {
   $('#pt').textContent = L.title + ' — ' + p.price;
   $('.pnote').textContent = t(p.auto ? 'auto_note' : 'pay_note');
   if (p.auto) {
+    /* طريقة واحدة متاحة: افتحها مباشرة دون نافذة */
+    const ls = Object.values(p.links); if (!AUTO && ls.length === 1) { window.open(ls[0], '_blank', 'noopener'); return; }
     $('#pl').innerHTML = (AUTO ? `<button class="pay" type="button" data-pp="${esc(p.auto)}"><b>PayPal</b><span>↗</span></button>` : '') + Object.entries(p.links).map(([n, u]) => `<a class="pay" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>↗</span></a>`).join('') + '<p id="pperr" role="alert" style="color:#ff8a80"></p>';
     $('#pmodal').hidden = false; return;
   }
