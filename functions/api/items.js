@@ -3,7 +3,7 @@
    GET  /api/items?id=a         أرقام برنامج واحد مع تعليقاته
    POST /api/items  {id, act:'dl'}                         يزيد عدّاد التحميل
    POST /api/items  {id, act:'review', name, stars, text}  يضيف تقييماً */
-const IDS = new Set(['restaurant-site', 'lamha', 'adhkari', 'mawaqit', 'nabd-live', 'thakkirni', 'notebook', 'ayadi-amina',
+const IDS = new Set(['restaurant-site', 'lamha', 'azm', 'adhkari', 'mawaqit', 'nabd-live', 'thakkirni', 'notebook', 'ayadi-amina',
   'dream-tower', 'space-game', 'moon-guard', 'forest-echo', 'bain-alamayn', 'masareefi', 'project-manager',
   'personal-site', 'online-store', 'login-signup', 'tasks-app']);
 const json = (o, status = 200) => Response.json(o, { status, headers: { 'Cache-Control': 'no-store' } });
