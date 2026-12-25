@@ -600,7 +600,8 @@ function fmtShort(n){
   var isNew = true, D = new Date().toISOString().slice(0, 10), isDay = true;
   try { isNew = !localStorage.getItem(K); isDay = localStorage.getItem('abd_day') !== D; } catch (e) {}
   try {
-    var r = await fetch('/api/stats?page=' + page, { method: 'POST', body: JSON.stringify({ new: isNew, day: isDay }) });
+    var me = false; try { me = localStorage.getItem('abd_owner') === '1'; } catch (e) {}
+    var r = me ? await fetch('/api/stats') : await fetch('/api/stats?page=' + page, { method: 'POST', body: JSON.stringify({ new: isNew, day: isDay }) });
     var d = await r.json();
     ['students', 'visitors', 'academy'].forEach(function (k) {
       document.getElementById('st-' + k).textContent = fmtShort(d[k] || 0);

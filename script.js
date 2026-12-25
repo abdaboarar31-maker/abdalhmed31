@@ -317,10 +317,15 @@ function renderGoal() {
 async function counter() {
   /* كل زيارة تُحتسب تلقائياً في قاعدة الموقع: الزائر مرة واحدة، وزائر اليوم مرة في اليوم */
   const D = new Date().toISOString().slice(0, 10);
-  let isNew = true, isDay = true;
-  try { isNew = !localStorage.getItem('abd_seen'); isDay = localStorage.getItem('abd_day') !== D; } catch (e) {}
+  let isNew = true, isDay = true, me = false;
   try {
-    const r = await fetch('/api/stats?page=home', { method: 'POST', body: JSON.stringify({ new: isNew, day: isDay }) });
+    /* صاحب الموقع يفتح abdcd.com/?me=abd مرة واحدة على كل جهاز فلا تُحتسب زياراته */
+    if (new URLSearchParams(location.search).get('me') === 'abd') localStorage.setItem('abd_owner', '1');
+    me = localStorage.getItem('abd_owner') === '1';
+    isNew = !localStorage.getItem('abd_seen'); isDay = localStorage.getItem('abd_day') !== D;
+  } catch (e) {}
+  try {
+    const r = me ? await fetch('/api/stats') : await fetch('/api/stats?page=home', { method: 'POST', body: JSON.stringify({ new: isNew, day: isDay }) });
     if (r.ok) {
       const d = await r.json(); visitors = d.visitors; today = d.today;
       try { localStorage.setItem('abd_seen', '1'); localStorage.setItem('abd_day', D); } catch (e) {}
