@@ -23,7 +23,12 @@
   btn.id = "abd-chat-btn";
   btn.type = "button";
   btn.setAttribute("aria-label", "افتح المساعد");
-  btn.textContent = "💬 اسأل المساعد";
+  function label() {
+    var en = document.documentElement.lang === "en", open = btn.classList.contains("open");
+    btn.textContent = open ? (en ? "✕ Close" : "✕ إغلاق") : (en ? "💬 Ask the assistant" : "💬 اسأل المساعد");
+  }
+  label();
+  if (window.MutationObserver) new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   var panel = document.createElement("div");
   panel.id = "abd-chat-panel";
@@ -32,7 +37,7 @@
   btn.addEventListener("click", function () {
     var open = panel.classList.toggle("open");
     btn.classList.toggle("open", open);
-    btn.textContent = open ? "✕ إغلاق" : "💬 اسأل المساعد";
+    label();
     btn.setAttribute("aria-label", open ? "أغلق المساعد" : "افتح المساعد");
     if (open && !loaded) {
       var f = document.createElement("iframe");

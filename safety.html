@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمان التحميلات | Abd Code</title>
+<meta name="description" content="كيف تتأكد من سلامة ملفات Abd Code، وكيف تفتح برنامج التثبيت على ويندوز.">
+<link rel="canonical" href="https://abdcd.com/safety.html">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+.win{direction:ltr;text-align:left;max-width:430px;margin:16px auto 6px;background:#0a63b8;color:#fff;border-radius:6px;padding:20px 22px;font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}
+.win b{font-size:1.15rem;display:block;margin-bottom:8px}.win p{color:#fff;font-size:.95rem;margin-bottom:8px}
+.win u{outline:3px solid #ffc23c;outline-offset:4px;border-radius:3px}.win .r{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+.win .r span{border:2px solid #fff;padding:6px 16px;font-size:.92rem}.win .r .y{background:#fff;color:#0a3f76;outline:3px solid #ffc23c;outline-offset:3px}
+.cap{text-align:center;color:var(--mut);font-size:.92rem}
+.hash{direction:ltr;text-align:left;overflow-wrap:anywhere;display:block;padding:10px 12px;font-size:.86rem}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+<h1>أمان التحميلات</h1>
+<p class="lead">كيف تتأكد من أن الملف سليم قبل أن تفتحه، ولماذا يظهر تحذير ويندوز.</p>
+
+<h2>لماذا يحذّر ويندوز من اللعبة؟</h2>
+<p>يحذّر ويندوز من كل برنامج جديد لا يحمل توقيعاً رقمياً ولم ينزّله عدد كافٍ من الناس بعد، ولعبتنا كذلك. نعمل على نشرها في متجر مايكروسوفت.</p>
+
+<h2 id="open">كيف تفتح برنامج التثبيت؟</h2>
+<p>افعل هذا فقط إذا نزّلت الملف من <b dir="ltr">abdcd.com</b>:</p>
+<div class="win" aria-hidden="true"><b>Windows protected your PC</b><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p><u>More info</u><div class="r"><span class="y">Run anyway</span><span>Don't run</span></div></div>
+<p class="cap">رسم توضيحي. يظهر زر Run anyway بعد الضغط على More info.</p>
+<ol style="padding-inline-start:1.3em;margin-top:14px">
+<li>اضغط <b dir="ltr">More info</b> (مزيد من المعلومات).</li>
+<li>اضغط <b dir="ltr">Run anyway</b> (التشغيل على أي حال).</li>
+<li>اضغط «ثبّت اللعبة».</li>
+</ol>
+
+<h2>افحص الملف بنفسك</h2>
+<p>يفحص موقع VirusTotal الملفات بعشرات برامج الحماية. افتح التقرير واقرأ النتيجة بنفسك:</p>
+<p style="margin-top:12px"><a class="btn" id="vt" href="https://www.virustotal.com/" target="_blank" rel="noopener">تقرير برنامج التثبيت</a></p>
+<p style="margin-top:14px">بصمة الملف (SHA-256). إذا اختلفت بصمة الملف الذي عندك، فلا تفتحه ونزّله من موقعنا من جديد:</p>
+<code class="hash" id="hash">…</code>
+
+<h2>ماذا يفعل برنامج التثبيت؟</h2>
+<ul>
+<li>ينزّل ملفات اللعبة من موقعنا فقط، ويتأكد من بصمة كل ملف.</li>
+<li>يضعها في مجلد خاص بحسابك، ولا يحتاج إلى صلاحيات المدير.</li>
+<li>يمكنك حذف اللعبة في أي وقت من إعدادات ويندوز.</li>
+</ul>
+
+<h2>وجدت مشكلة؟</h2>
+<p>أخبرنا من <a href="index.html#contact">نموذج التواصل</a>.</p>
+</main>
+
+<div id="site-footer"></div>
+<script src="layout.js?v=6"></script>
+<script>
+/* البصمة من قائمة ملفات اللعبة، فتبقى صحيحة بعد كل تحديث */
+fetch('game/files.txt', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+  var m = t.match(/^s\t([0-9a-f]{64})/m); if (!m) throw 0;
+  document.getElementById('hash').textContent = m[1];
+  document.getElementById('vt').href = 'https://www.virustotal.com/gui/file/' + m[1];
+}).catch(function () { document.getElementById('hash').textContent = 'تعذّر تحميل البصمة، حدّث الصفحة.'; });
+</script>
+</body>
+</html>

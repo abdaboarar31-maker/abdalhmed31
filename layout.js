@@ -41,7 +41,7 @@
   function linkHTML(l) {
     var active = l.href.replace('.html', '') === seg;
     return '<a href="' + l.href + '"' + (active ? ' class="on" aria-current="page"' : '') + ' data-en="' + l.en + '" data-ar="' + l.label + '">' +
-      '<span class="abd-lbl">' + (en ? l.en : l.label) + '</span>' + (l.badge ? '<span class="abd-new">' + l.badge + '</span>' : '') + '</a>';
+      '<span class="abd-lbl">' + (en ? l.en : l.label) + '</span>' + (l.badge ? '<span class="abd-new" data-ft-ar="' + l.badge + '" data-ft-en="New">' + (en ? 'New' : l.badge) + '</span>' : '') + '</a>';
   }
 
   var header =
@@ -56,16 +56,23 @@
     '</header>';
 
   var year = new Date().getFullYear();
-  var footLinks =
-    '<a href="lessons">كل الدروس</a> · <a href="about.html">من أنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="codes.html">أكواد جاهزة</a> · ' +
-    '<a href="' + (isIndex ? '' : 'index.html') + '#contact">تواصل معي</a> · <a href="' + YT_URL + '" target="_blank" rel="noopener">قناة اليوتيوب</a>';
+  /* روابط التذييل: [الرابط، بالعربية، بالإنجليزية] */
+  var FOOT = [
+    ['lessons', 'كل الدروس', 'All lessons'], ['about.html', 'من نحن', 'About'], ['codes.html', 'أكواد جاهزة', 'Ready code'],
+    ['safety.html', 'أمان التحميلات', 'Download safety'], ['terms.html', 'الشروط والاسترجاع', 'Terms and refunds'], ['privacy.html', 'سياسة الخصوصية', 'Privacy policy'],
+    [(isIndex ? '' : 'index.html') + '#contact', 'تواصل معي', 'Contact me'], [YT_URL, 'قناة اليوتيوب', 'YouTube channel']
+  ];
+  function tr(ar, e) { return ' data-ft-ar="' + ar + '" data-ft-en="' + e + '">' + (en ? e : ar); }
+  var footLinks = FOOT.map(function (f) {
+    return '<a href="' + f[0] + '"' + (f[0] === YT_URL ? ' target="_blank" rel="noopener"' : '') + tr(f[1], f[2]) + '</a>';
+  }).join(' · ');
   var footer = cfg.foot === 'compact'
     ? '<footer id="abd-foot" class="abd-foot abd-compact">© ' + year + ' Abd Code · ' + footLinks + '</footer>'
     : '<footer id="abd-foot" class="abd-foot">' +
         '<div class="abd-fbrand"><img src="logo.svg" alt="" width="32" height="32"><b>Abd Code</b></div>' +
-        '<p>تعلّم تصميم المواقع بالعربية، خطوة بخطوة.</p>' +
+        '<p' + tr('تعلّم تصميم المواقع بالعربية، خطوة بخطوة.', 'Learn web design in Arabic, step by step.') + '</p>' +
         '<p class="abd-flinks">' + footLinks + '</p>' +
-        '<p class="abd-rights">© ' + year + ' Abd Code — جميع الحقوق محفوظة · <a href="' + SITE_URL + '">abdcd.com</a></p>' +
+        '<p class="abd-rights">© ' + year + ' Abd Code — <span' + tr('جميع الحقوق محفوظة', 'All rights reserved') + '</span> · <a href="' + SITE_URL + '">abdcd.com</a></p>' +
       '</footer>';
 
   /* ===== التنسيق (مستقل عن تنسيق كل صفحة) ===== */
@@ -163,6 +170,7 @@
       [].forEach.call(document.querySelectorAll('.abd-nav a'), function (a) {
         a.querySelector('.abd-lbl').textContent = isEn ? a.dataset.en : a.dataset.ar;
       });
+      [].forEach.call(document.querySelectorAll('[data-ft-en]'), function (a) { a.textContent = isEn ? a.dataset.ftEn : a.dataset.ftAr; });
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 

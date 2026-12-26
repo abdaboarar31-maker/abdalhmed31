@@ -520,7 +520,7 @@ async function drawCert(){
  let ds;try{ds=localStorage.getItem('abd-cert-d'+cT)}catch(e){}const d=ds?new Date(ds):new Date();
  const dt=d.toLocaleDateString('en-GB');
  x.font=F(500,34);x.fillStyle='#cfd8ff';x.textAlign='center';x.fillText('التاريخ: '+dt,370,1010);
- x.fillText('عبد أبو عرار · مؤسس الأكاديمية',1220,1010);
+ x.fillText('أكاديمية Abd Code',1220,1010);
  x.font='500 26px monospace';x.fillStyle='rgba(255,255,255,.35)';x.direction='ltr';x.fillText('ABD-'+TC[cT].slice(0,2).toUpperCase()+'-'+d.getFullYear()+(d.getMonth()+1)+d.getDate(),W/2,1040)}
 let ct;$('#cn').addEventListener('input',()=>{try{localStorage.setItem('abd-cert-name',$('#cn').value.trim())}catch(e){}clearTimeout(ct);ct=setTimeout(drawCert,200)});
 $('#ccl').onclick=()=>{$('#cert').hidden=true};

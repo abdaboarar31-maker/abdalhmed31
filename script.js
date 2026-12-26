@@ -53,13 +53,13 @@ const T = {
     st_subs: 'مشترك', st_views: 'مشاهدة', st_vids: 'فيديو', sec_videos: 'الفيديوهات', sec_play: 'جرّب بنفسك',
     play_hint: 'عدّل الكود وشاهد النتيجة فوراً. لا يُحفظ أي شيء، فجرّب بحرية.', code: 'الكود', result: 'النتيجة', copy: 'نسخ', reset: 'إعادة',
     sec_path: 'مسار التعلّم', sec_quiz: 'اختبر نفسك', sec_about: 'عنّي',
-    about: 'أنا <b>عبد أبو عرار</b>، أشرح تصميم المواقع بلغة HTML باللغة العربية وبأسلوب مبسّط، ليتمكّن أي شخص من البدء من الصفر وبناء موقعه الأول.',
+    about: 'أنا صاحب <b>Abd Code</b>، أشرح تصميم المواقع بلغة HTML باللغة العربية وبأسلوب مبسّط، ليتمكّن أي شخص من البدء من الصفر وبناء موقعه الأول.',
     sec_contact: 'تواصل معي', lbl_name: 'اسمك', lbl_msg: 'رسالتك', send: 'إرسال', ytbtn: '▶ قناتي على اليوتيوب', foot_tag: 'تعلّم HTML بالعربي',
     how_t: 'كيف تبدأ؟', how_s: 'ثلاث خطوات فقط وتصبح جاهزاً.', how1_t: 'شاهد الدرس', how1_d: 'فيديو منظّم يشرح الفكرة من الصفر ودون تعقيد.', how2_t: 'حمّل الكود وجرّب', how2_d: 'أسفل كل فيديو زر تحميل؛ عدّل الكود وشاهد النتيجة فوراً.', how3_t: 'ابنِ موقعك', how3_d: 'اختر تصميماً جاهزاً أو مشروعاً من المتجر وطوّره كما تحب.',
     why_t: 'لماذا Abd Code؟', why1_t: 'مجاني', why1_d: 'الشروحات والتجارب الحيّة مجانية للجميع.', why2_t: 'بالعربية وبأسلوب بسيط', why2_d: 'شرح خطوة بخطوة بلغة واضحة وقريبة منك.', why3_t: 'أكواد جاهزة', why3_d: 'حمّل ملفات الكود وجرّبها بنفسك.', why4_t: 'جرّب مباشرة', why4_d: 'محرر حيّ داخل الموقع دون الحاجة إلى تثبيت أي برنامج.',
     faq_t: 'أسئلة شائعة', fq1_q: 'هل الشروحات مجانية؟', fq1_a: 'نعم، الشروحات والتجارب الحيّة مجانية، ويضم المتجر مشاريع وقوالب مدفوعة اختيارية.', fq2_q: 'ماذا أحتاج لأبدأ؟', fq2_a: 'جهاز واتصال بالإنترنت فقط. يمكنك تجربة الكود مباشرة من قسم «جرّب بنفسك» دون تثبيت أي برنامج.', fq3_q: 'أين أجد ملفات الكود؟', fq3_a: 'يوجد زر تحميل أسفل كل فيديو، وكذلك في صفحة «أكواد جاهزة».', fq4_q: 'كيف أتواصل معك؟', fq4_a: 'عبر نموذج التواصل أسفل الصفحة، وستصلني رسالتك مباشرة على بريدي الإلكتروني.',
     ct_h: 'لنتحدّث 👋', ct_p: 'هل لديك سؤال أو فكرة؟ اكتب رسالتك وستصلني مباشرة.', ct_1: 'اقتراح فيديو جديد', ct_2: 'سؤال عن منتج في المتجر', ct_3: 'مشكلة في الكود',
-    credit: 'تصميم وتطوير: <b>عبد أبو عرار</b>',
+    credit: 'تصميم وتطوير: <b>Abd Code</b>',
     rights: '© {y} Abd Code — جميع الحقوق محفوظة. يُمنع نسخ المحتوى أو إعادة نشره دون إذن خطي.',
     c_title: 'أهلاً وسهلاً 👋', c_text: 'نسجّل بيانات الزيارة لتحسين الموقع: المدينة ونوع الجهاز والصفحات ومصدر الوصول. بضغطك «موافق» نتعرّف على جهازك عند عودتك. التفاصيل في سياسة الخصوصية.',
     c_ok: 'موافق', c_no: 'لا، شكراً', thanks: 'شكراً لك! أهلاً بك 🙌',
@@ -75,14 +75,14 @@ const T = {
     st_subs: 'subscribers', st_views: 'views', st_vids: 'videos', sec_videos: 'Videos', sec_play: 'Try it yourself',
     play_hint: 'Edit the code and see the result instantly. Nothing is saved, so experiment freely.', code: 'Code', result: 'Result', copy: 'Copy', reset: 'Reset',
     sec_path: 'Learning roadmap', sec_quiz: 'Test yourself', sec_about: 'About',
-    about: "I'm <b>Abd Abu Arar</b>. I teach web design with HTML in a simple way, so anyone can start from zero and build their first site.",
+    about: "I run <b>Abd Code</b>. I teach web design with HTML in a simple way, so anyone can start from zero and build their first site.",
     sec_contact: 'Contact me', lbl_name: 'Your name', lbl_msg: 'Your message', send: 'Send', ytbtn: '▶ My YouTube channel', foot_tag: 'Learn HTML',
     how_t: 'How to start?', how_s: 'Just three steps and you are ready.', how1_t: 'Watch the lesson', how1_d: 'A well-organized video that explains the idea from zero.', how2_t: 'Download the code and try', how2_d: 'Every video has a download button. Edit the code and see the result instantly.', how3_t: 'Build your site', how3_d: 'Take a ready design or a project from the store and make it yours.',
     why_t: 'Why Abd Code?', why1_t: 'Free', why1_d: 'The lessons and live experiments are free for everyone.', why2_t: 'Simple Arabic', why2_d: 'Step-by-step lessons in a language close to you.', why3_t: 'Ready code', why3_d: 'Download the code files and try them yourself.', why4_t: 'Try it live', why4_d: 'A live editor on the site, no software to install.',
     faq_t: 'FAQ', fq1_q: 'Are the lessons free?', fq1_a: 'Yes, the lessons and live experiments are free. The store has optional paid projects and templates.', fq2_q: 'What do I need to start?', fq2_a: 'Just a device and internet. You can try code right away in the Playground, no software needed.', fq3_q: 'Where do I find the code files?', fq3_a: 'Under every video there is a download button, and also on the Ready Codes page.', fq4_q: 'How can I contact you?', fq4_a: 'Use the contact form at the bottom of the page. Your message reaches me directly by email.',
     ct_h: "Let's talk 👋", ct_p: 'Have a question or an idea? Write your message and it reaches me directly.', ct_1: 'Suggest a new video', ct_2: 'Question about a store product', ct_3: 'A problem with code',
-    credit: 'Designed & developed by <b>Abd Abu Arar</b>',
-    rights: '© {y} Abd Abu Arar. All rights reserved. Copying or republishing the content (tutorials, books, designs) without written permission is prohibited.',
+    credit: 'Designed & developed by <b>Abd Code</b>',
+    rights: '© {y} Abd Code. All rights reserved. Copying or republishing the content (tutorials, books, designs) without written permission is prohibited.',
     c_title: 'Welcome 👋', c_text: 'We log visit details to improve the site: city, device type, pages and referrer. If you agree, we recognise your device when you return. See the privacy policy.',
     c_ok: 'I agree', c_no: 'No, thanks', thanks: 'Thank you! Welcome 🙌',
     sent: 'Message sent, thank you!', fill: 'Please enter your name and message', fail: "Couldn't send, please try again soon",
@@ -406,6 +406,7 @@ function applyLang(l) {
   const d = document.documentElement; d.lang = l; d.dir = T[l].dir; document.title = T[l].title;
   $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml).replace('{y}', new Date().getFullYear()); });
+  $$('main [data-en]').forEach(el => { if (el.dataset.ar0 == null) el.dataset.ar0 = el.innerHTML; el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.ar0; });
   VIDEOS.forEach(v => { if (v.L) Object.assign(v, v.L[l] || v.L.ar || {}); });
   PATH.forEach(p => Object.assign(p, p.L[l] || p.L.ar));
   QUIZ.forEach(q => Object.assign(q, q.L[l] || q.L.ar));

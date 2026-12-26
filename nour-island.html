@@ -43,10 +43,13 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#
 .how ol{padding-inline-start:1.3em;margin:0}.how li{margin:0 0 10px;color:#d9eeec}
 .how table{width:100%;border-collapse:collapse;color:#d9eeec}.how td{padding:8px 0;border-top:1px solid rgba(127,224,210,.22)}.how td:first-child{color:var(--foam);width:8.5em}
 .say{margin-top:10px}.say .it-line{max-width:520px;font-size:1rem}
-dialog{border:0;padding:0;background:none;max-width:min(1500px,96vw)}dialog::backdrop{background:rgba(3,12,15,.9)}dialog img{display:block;width:100%;border-radius:12px}
+dialog{margin:auto;border:0;padding:0;background:none;max-width:min(1500px,96vw)}dialog::backdrop{background:rgba(3,12,15,.9)}dialog img{display:block;width:100%;border-radius:12px}
 dialog button{position:absolute;top:10px;left:10px;width:46px;height:46px;border:0;border-radius:50%;background:#091c21d9;color:#fff;font-size:1.1rem;cursor:pointer}
 @media (max-width:760px){.pics button,.pics button:nth-child(-n+2){grid-column:span 6}.what,.how{grid-template-columns:1fr}.dl{width:100%}.top{min-height:78vh}.top>img{object-position:60% 50%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hlp{width:min(520px,94vw);background:#0c2b31;color:#e6f5f3;border-radius:18px;padding:26px 24px}.hlp h3{color:var(--sand);font-size:1.4rem;margin:0 0 6px;padding-inline-end:50px}.hlp ol{padding-inline-start:1.3em;margin:12px 0}.hlp li{margin:0 0 8px}
+.win{direction:ltr;text-align:left;background:#0a63b8;color:#fff;border-radius:6px;padding:16px 18px;line-height:1.45;font-family:"Segoe UI",Arial,sans-serif}.win b{display:block;font-size:1.05rem;margin-bottom:10px}.win u{outline:3px solid var(--fire);outline-offset:4px;border-radius:3px}.win div{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.win span{border:2px solid #fff;padding:4px 12px;font-size:.9rem}.win .y{background:#fff;color:#0a3f76;outline:3px solid var(--fire);outline-offset:3px}
+.safe{margin:12px 0 0}.safe a,.hlp a{color:var(--foam)}
 </style>
 </head>
 <body>
@@ -59,6 +62,7 @@ dialog button{position:absolute;top:10px;left:10px;width:46px;height:46px;border
       <h1 data-t="name"></h1>
       <p class="lead" data-t="lead"></p>
       <div class="go"><a class="dl" id="dl" href="game/NourIsland-Setup.exe" download data-t="dl"></a><p class="cnt"><b id="cnt">…</b> <span data-t="times"></span><br><span data-t="size"></span></p></div>
+      <p class="safe"><a href="safety.html" data-t="safe"></a></p>
       <p class="phone" id="phone" data-t="phone"></p>
     </div>
   </div>
@@ -71,17 +75,24 @@ dialog button{position:absolute;top:10px;left:10px;width:46px;height:46px;border
   </div>
 </main>
 <dialog id="big"><button type="button" aria-label="إغلاق / Close">✕</button><img alt=""></dialog>
+<dialog id="help" class="hlp" aria-labelledby="hlpT"><button type="button" aria-label="إغلاق / Close">✕</button><h3 id="hlpT" data-t="g1"></h3><p data-t="g2"></p>
+<div class="win" style="margin-top:12px" aria-hidden="true"><b>Windows protected your PC</b><u>More info</u><div><span class="y">Run anyway</span><span>Don't run</span></div></div>
+<ol id="g"></ol><a href="safety.html" data-t="g3"></a></dialog>
 <div id="site-footer"></div>
-<script src="layout.js?v=5"></script>
+<script src="layout.js?v=6"></script>
 <script src="items.js?v=2"></script>
 <script>
 const T = {
   ar: { name: 'جزيرة نور', lead: 'سقطت الطائرة على جزيرة مجهولة، ونجا اثنان لا يعرف أحدهما بالآخر. ابنِ بيتك، واصمد في الليل، واعثر على نور.', dl: 'حمّل اللعبة مجاناً', times: 'تحميل', size: 'ويندوز 10 و11، 64 بت. تنزّل نحو 170 ميغابايت.',
+    safe: 'هل الملف آمن؟ افحصه بنفسك', g1: 'بدأ التحميل', g2: 'افتح الملف بعد أن ينزل. إذا ظهرت لك هذه النافذة الزرقاء:', g3: 'لماذا يظهر هذا التحذير؟',
+    g: ['اضغط More info (مزيد من المعلومات).', 'اضغط Run anyway (التشغيل على أي حال).', 'اضغط «ثبّت اللعبة».'],
     phone: 'اللعبة لأجهزة الكمبيوتر. افتح هذه الصفحة من جهازك لتحميلها.', v: 'شاهد اللعبة', p: 'من داخل اللعبة', w: 'ماذا تفعل في الجزيرة', h: 'التثبيت والمتطلبات', r: 'رأيك في اللعبة',
     what: [['ابنِ بيتك أينما تريد', 'أساسات وجدران ونوافذ وأبواب وأسقف ودرج، من الخشب أو من الصخر. وأي قطعة وضعتها خطأ تزيلها وتعود موادها.'], ['اجمع واصنع', 'اقطع الشجر واكسر الصخور، واصنع الفأس والمعول والرمح والقوس، وملابس من جلد الحيوانات.'], ['اتبع أوراق نور', 'ناجية أخرى تركت أوراقاً في طريقها. اتبعها من الطائرة إلى المخيم والكوخ والبرج.'], ['احذر الليل', 'الذئاب تخاف النار. وفي الجبل زعيمها ينتظرك.'], ['جزيرة مفتوحة', 'جبال وبحيرة ونهر ووادي زهور وشواطئ، وتمشي حيث تشاء.'], ['روّض حصاناً واركبه', 'اصنع حبلاً وروّض حصاناً برياً، ثم نادِه متى احتجت إليه.'], ['أبحر إلى الجزيرة الثانية', 'اصنع قارباً واحذر القرش في الطريق. هناك معبد قديم ولغز وكنز.'], ['احفر برك الماء وقنواته', 'احفر قناة من البحيرة فيصل الماء إلى بيتك.'], ['تفتح الأشياء على مراحل', 'تبدأ بأدوات بسيطة، ثم يأتي الحصان، ثم القارب، ثم الجزيرة الثانية.'], ['رسوم حسب جهازك', 'تختار اللعبة الجودة المناسبة لجهازك وحدها، وعلى الكروت القوية تعمل بأعلى جودة.'], ['العب مع أصدقائك', 'اكتب اسماً وشغّل «العب مع الناس» في شاشة البداية، فتلتقون على الجزيرة وتتبادلون المواد. ولغرفة خاصة بكم اكتبوا الرمز نفسه.'], ['دون محادثة مكتوبة', 'يتواصل اللاعبون بإشارات جاهزة فقط، ولا نحفظ أسماءهم ولا أماكنهم.']],
     steps: ['اضغط «حمّل اللعبة» وافتح الملف الذي نزل.', 'إذا أظهر ويندوز نافذة «حمى Windows جهاز الكمبيوتر الشخصي»، فهذا لأن البرنامج جديد وغير موقّع بعد. اضغط «مزيد من المعلومات» ثم «التشغيل على أي حال».', 'اضغط «ثبّت اللعبة». تجد اختصارها على سطح المكتب.', 'عندما يصدر تحديث تنزّله اللعبة وحدها عند فتحها، ويبقى تقدمك محفوظاً.'],
     spec: [['النظام', 'ويندوز 10 أو 11 (64 بت)'], ['المعالج', 'أربع أنوية أو أكثر'], ['الذاكرة', '8 غيغابايت'], ['كرت الشاشة', 'Intel UHD 630 أو أقوى'], ['المساحة', '600 ميغابايت'], ['اللغة', 'العربية والإنجليزية']] },
   en: { name: 'Nour Island', lead: 'The plane crashed on an unknown island. Two survived, and neither knows about the other. Build a home, survive the night, and find Nour.', dl: 'Download free', times: 'downloads', size: 'Windows 10 and 11, 64-bit. Downloads about 170 MB.',
+    safe: 'Is the file safe? Check it yourself', g1: 'Your download has started', g2: 'Open the file when it finishes. If you see this blue window:', g3: 'Why does this warning appear? (in Arabic)',
+    g: ['Press “More info”.', 'Press “Run anyway”.', 'Press “Install”.'],
     phone: 'This game is for PC. Open this page on your computer to download it.', v: 'Watch the game', p: 'Inside the game', w: 'What you do on the island', h: 'Install and requirements', r: 'What do you think of the game?',
     what: [['Build anywhere', 'Foundations, walls, windows, doors, roofs and stairs, in wood or stone. Remove any piece you placed wrong and get its materials back.'], ['Gather and craft', 'Cut trees, break rocks, and make an axe, a pickaxe, a spear, a bow, and clothes from animal hides.'], ['Follow Nour\'s notes', 'Another survivor left notes on her way. Follow them from the plane to the camp, the hut and the tower.'], ['Fear the night', 'Wolves are afraid of fire. Their leader is waiting on the mountain.'], ['An open island', 'Mountains, a lake, a river, a flower valley and beaches. Walk wherever you like.'], ['Tame a horse and ride it', 'Make a rope, tame a wild horse, and call it whenever you need it.'], ['Sail to the second island', 'Build a boat and watch for the shark on the way. An old temple, a puzzle and a treasure are waiting.'], ['Dig ponds and canals', 'Dig a canal from the lake to bring water to your house.'], ['New things open in stages', 'You start with simple tools. Then comes the horse, then the boat, then the second island.'], ['Graphics that fit your PC', 'The game picks the right quality for your PC, up to the highest on strong graphics cards.'], ['Play with friends', 'Type a name and switch on “Play with others” on the start screen to meet on the island and trade materials. For a private room, use the same code.'], ['No text chat', 'Players use ready-made signals only. We do not store their names or positions.']],
     steps: ['Press “Download free” and open the file.', 'If Windows shows “Windows protected your PC”, that is because the program is new and not signed yet. Press “More info”, then “Run anyway”.', 'Press “Install”. You will find a shortcut on your desktop.', 'When there is an update, the game installs it by itself when you open it, and your progress stays.'],
@@ -93,7 +104,7 @@ $('#pics').innerHTML = [3, 4, 5, 6, 7].map(i => `<button type="button" data-i="$
 function lang(l) {
   const t = T[l]; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
-  $('#what').innerHTML = t.what.map(a => `<li><b>${a[0]}</b>${a[1]}</li>`).join(''); $('#steps').innerHTML = t.steps.map(a => `<li>${a}</li>`).join(''); $('#spec').innerHTML = t.spec.map(a => `<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('');
+  $('#what').innerHTML = t.what.map(a => `<li><b>${a[0]}</b>${a[1]}</li>`).join(''); $('#steps').innerHTML = t.steps.map(a => `<li>${a}</li>`).join(''); $('#g').innerHTML = t.g.map(a => `<li>${a}</li>`).join(''); $('#spec').innerHTML = t.spec.map(a => `<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('');
   document.querySelectorAll('#langMenu button').forEach(b => b.classList.toggle('on', b.dataset.l === l)); try { localStorage.setItem('abd-lang', l); } catch (e) {}
 }
 const M = $('#langMenu'); M.innerHTML = '<button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button>';
@@ -102,7 +113,8 @@ M.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b
 let l0 = new URLSearchParams(location.search).get('lang'); try { l0 = l0 || localStorage.getItem('abd-lang'); } catch (e) {} lang(l0 === 'en' ? 'en' : 'ar');
 if (!/Windows/.test(navigator.userAgent)) $('#phone').style.display = 'block';
 const count = () => fetch('/api/items?ids=' + ID).then(r => r.json()).then(j => { $('#cnt').textContent = Number((j[ID] || {}).dl || 0).toLocaleString('en'); }).catch(() => { $('#cnt').textContent = ''; });
-$('#dl').addEventListener('click', () => { ITEMS.hit(ID); setTimeout(count, 1500); });
+const HP = $('#help'); HP.addEventListener('click', e => { if (e.target === HP || e.target.closest('button')) HP.close(); });
+$('#dl').addEventListener('click', () => { ITEMS.hit(ID); setTimeout(count, 1500); if (/Windows/.test(navigator.userAgent)) HP.showModal(); });
 $('#line').innerHTML = ITEMS.line(ID); $('#line').addEventListener('click', () => ITEMS.open({ id: ID, title: T[document.documentElement.lang].name, img: 'game/media/4.webp' }, true)); ITEMS.load(); count();
 const D = $('#big'); $('#pics').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; D.querySelector('img').src = b.querySelector('img').src; D.showModal(); }); D.addEventListener('click', e => { if (e.target.tagName !== 'IMG') D.close(); });
 </script>
