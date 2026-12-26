@@ -117,5 +117,6 @@ function draw(){
 function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(st==='play')update(dt);tickParts(dt);if(st!=='play')dist+=40*dt;draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 </script>
+<script src="/visit.js" defer></script>
 </body>
 </html>

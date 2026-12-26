@@ -51,6 +51,7 @@ export async function onRequestPost({ request, env }) {
     const c = await env.DB.prepare('SELECT COUNT(*) total FROM reviews WHERE who = ? AND item = ? AND at > ?').bind(who, ITEM, now - 864e5).first();
     if (c.total >= 2) return json({ error: 'أضفت رأيك مسبقاً، جرّب غداً.' }, 429);
     await env.DB.prepare('INSERT INTO reviews (item, name, stars, text, who, at) VALUES (?,?,?,?,?,?)').bind(ITEM, name, stars, text, who, now).run();
+    if (/^[0-9a-f]{32}$/.test(b.vid || '')) { try { await env.DB.prepare('UPDATE people SET name = ? WHERE id = ?').bind(name, b.vid).run(); } catch (e) {} }
     return json({ ok: true });
   } catch (e) { return json({ error: 'تعذّر الحفظ، حاول مرة أخرى.' }, 500); }
 }

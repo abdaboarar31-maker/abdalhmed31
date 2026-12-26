@@ -61,7 +61,7 @@ const T = {
     ct_h: 'لنتحدّث 👋', ct_p: 'هل لديك سؤال أو فكرة؟ اكتب رسالتك وستصلني مباشرة.', ct_1: 'اقتراح فيديو جديد', ct_2: 'سؤال عن منتج في المتجر', ct_3: 'مشكلة في الكود',
     credit: 'تصميم وتطوير: <b>عبد أبو عرار</b>',
     rights: '© {y} Abd Code — جميع الحقوق محفوظة. يُمنع نسخ المحتوى أو إعادة نشره دون إذن خطي.',
-    c_title: 'أهلاً وسهلاً 👋', c_text: 'باستخدامك الموقع فإنك توافق على شروطه. ونحتسب الزيارات بعدد مجهول الهوية، ولا نجمع أي بيانات شخصية.',
+    c_title: 'أهلاً وسهلاً 👋', c_text: 'نسجّل بيانات الزيارة لتحسين الموقع: المدينة ونوع الجهاز والصفحات ومصدر الوصول. بضغطك «موافق» نتعرّف على جهازك عند عودتك. التفاصيل في سياسة الخصوصية.',
     c_ok: 'موافق', c_no: 'لا، شكراً', thanks: 'شكراً لك! أهلاً بك 🙌',
     sent: 'وصلت رسالتك، شكراً لك!', fill: 'اكتب اسمك ورسالتك أولاً', fail: 'تعذّر إرسال الرسالة، حاول مرة أخرى بعد قليل',
     yt_open: 'افتح على يوتيوب', dl: '⬇️ حمّل ملف الكود', all_videos: 'شاهد جميع الفيديوهات', soon: 'قريباً', premieres: 'ينزل',
@@ -83,7 +83,7 @@ const T = {
     ct_h: "Let's talk 👋", ct_p: 'Have a question or an idea? Write your message and it reaches me directly.', ct_1: 'Suggest a new video', ct_2: 'Question about a store product', ct_3: 'A problem with code',
     credit: 'Designed & developed by <b>Abd Abu Arar</b>',
     rights: '© {y} Abd Abu Arar. All rights reserved. Copying or republishing the content (tutorials, books, designs) without written permission is prohibited.',
-    c_title: 'Welcome 👋', c_text: 'By using this site you agree to its terms. Visits are counted anonymously, and we collect no personal data.',
+    c_title: 'Welcome 👋', c_text: 'We log visit details to improve the site: city, device type, pages and referrer. If you agree, we recognise your device when you return. See the privacy policy.',
     c_ok: 'I agree', c_no: 'No, thanks', thanks: 'Thank you! Welcome 🙌',
     sent: 'Message sent, thank you!', fill: 'Please enter your name and message', fail: "Couldn't send, please try again soon",
     yt_open: 'Open on YouTube', dl: '⬇️ Download the code', all_videos: 'Watch all videos', soon: 'Coming soon', premieres: 'Premieres',
@@ -335,6 +335,7 @@ async function counter() {
 }
 function accept() {
   try { localStorage.setItem('abd-consent', '1'); } catch (e) {}
+  if (window.abdVisit) abdVisit.consent();
   $('#cmodal').hidden = true; toast(t('thanks'));
 }
 function decline() {
@@ -342,6 +343,7 @@ function decline() {
   $('#cmodal').hidden = true;
 }
 $('#cok').addEventListener('click', accept);
+$('#cno').addEventListener('click', decline);
 {
   let c = null, s = null;
   try { c = localStorage.getItem('abd-consent'); s = sessionStorage.getItem('abd-skip'); } catch (e) {}

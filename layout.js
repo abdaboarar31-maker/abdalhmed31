@@ -15,6 +15,9 @@
 (function () {
   'use strict';
 
+  /* سجل الزيارات للوحة التحكم الخاصة */
+  var vs = document.createElement('script'); vs.src = '/visit.js'; document.head.appendChild(vs);
+
   var cfg = window.LAYOUT || {};
   var SITE_URL = 'https://abdcd.com';
   var YT_URL = 'https://www.youtube.com/channel/UC6V8FpZwiLoSbL07uwB2TAg';

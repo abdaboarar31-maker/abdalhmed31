@@ -74,6 +74,7 @@ export async function onRequestPost({ request, env }) {
       const c = await env.DB.prepare('SELECT SUM(item = ?1 AND at > ?3) same, COUNT(*) total FROM reviews WHERE who = ?2 AND at > ?4').bind(b.id, who, now - 864e5, now - 864e5).first();
       if (c.same >= 2 || c.total >= 10) return json({ error: 'أضفت تقييمك مسبقاً، جرّب غداً.' }, 429);
       await env.DB.prepare('INSERT INTO reviews (item, name, stars, text, who, at) VALUES (?,?,?,?,?,?)').bind(b.id, name, stars, text, who, now).run();
+      if (/^[0-9a-f]{32}$/.test(b.vid || '')) { try { await env.DB.prepare('UPDATE people SET name = ? WHERE id = ?').bind(name, b.vid).run(); } catch (e) {} }
       return json({ ok: true });
     }
     return json({ error: 'act' }, 400);

@@ -96,7 +96,7 @@
     e.preventDefault(); if (!cur) return;
     var id = cur.id, msg = q('#it-msg'), b = q('.sn');
     b.disabled = true; msg.textContent = 'جارٍ النشر…';
-    post({ id: id, act: 'review', name: q('#it-name').value, stars: stars, text: q('#it-text').value }).then(function () {
+    post({ id: id, act: 'review', name: q('#it-name').value, stars: stars, text: q('#it-text').value, vid: window.abdVisit ? abdVisit.id() : '' }).then(function () {
       msg.textContent = 'شكراً لك، نُشر تقييمك.'; q('#it-text').value = ''; pick(0); list(id);
     }).catch(function (x) { msg.textContent = x && x.message && /[\u0600-\u06ff]/.test(x.message) ? x.message : 'تعذّر النشر، حاول مرة أخرى.'; })
       .then(function () { b.disabled = false; });

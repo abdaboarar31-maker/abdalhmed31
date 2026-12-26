@@ -630,7 +630,7 @@ function fmtShort(n){
   $('rv-form').onsubmit=function(e){
     e.preventDefault();var m=$('rv-msg');
     if(!rating){m.textContent='اختر عدد النجوم أولاً';return}
-    fetch('/api/reviews',{method:'POST',body:JSON.stringify({name:$('rv-name').value,rating:rating,text:$('rv-text').value,website:$('rv-hp').value})})
+    fetch('/api/reviews',{method:'POST',body:JSON.stringify({name:$('rv-name').value,rating:rating,text:$('rv-text').value,website:$('rv-hp').value,vid:window.abdVisit?abdVisit.id():''})})
     .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
     .then(function(x){
       if(x.ok){m.textContent='شكراً لك! أُضيف رأيك.';$('rv-text').value='';rating=0;paint(0);load()}
@@ -659,5 +659,6 @@ function fmtShort(n){
   };
 })();
 </script>
+<script src="/visit.js" defer></script>
 </body>
 </html>
