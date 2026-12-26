@@ -38,8 +38,8 @@
 </ol>
 
 <h2>افحص الملف بنفسك</h2>
-<p>يفحص موقع VirusTotal الملفات بعشرات برامج الحماية. افتح التقرير واقرأ النتيجة بنفسك:</p>
-<p style="margin-top:12px"><a class="btn" id="vt" href="https://www.virustotal.com/" target="_blank" rel="noopener">تقرير برنامج التثبيت</a></p>
+<p>يفحص موقع VirusTotal الملفات بعشرات برامج الحماية مجاناً. ارفع إليه الملف الذي نزّلته قبل أن تفتحه، واقرأ النتيجة بنفسك:</p>
+<p style="margin-top:12px"><a class="btn" href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener">افتح VirusTotal</a></p>
 <p style="margin-top:14px">بصمة الملف (SHA-256). إذا اختلفت بصمة الملف الذي عندك، فلا تفتحه ونزّله من موقعنا من جديد:</p>
 <code class="hash" id="hash">…</code>
 
@@ -61,7 +61,6 @@
 fetch('game/files.txt', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
   var m = t.match(/^s\t([0-9a-f]{64})/m); if (!m) throw 0;
   document.getElementById('hash').textContent = m[1];
-  document.getElementById('vt').href = 'https://www.virustotal.com/gui/file/' + m[1];
 }).catch(function () { document.getElementById('hash').textContent = 'تعذّر تحميل البصمة، حدّث الصفحة.'; });
 </script>
 </body>
