@@ -6,8 +6,6 @@
   Cache-Control: public, max-age=86400
 /*.svg
   Cache-Control: public, max-age=604800
-/store/files/hindam-tmp.bin
-  Access-Control-Allow-Origin: https://gumroad.com
 /store/files/*
   X-Robots-Tag: noindex
 /game/version.json
