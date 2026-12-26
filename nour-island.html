@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جزيرة نور — لعبة بقاء عالم مفتوح مجانية للكمبيوتر</title>
+<meta name="description" content="سقطت الطائرة على جزيرة مجهولة ونجا اثنان. اقطع الشجر، ابنِ بيتك من الخشب أو الصخر، اصمد أمام الذئاب، واعثر على نور. لعبة مجانية لويندوز بالعربية والإنجليزية.">
+<link rel="canonical" href="https://abdcd.com/nour-island">
+<link rel="icon" href="game/media/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="جزيرة نور — لعبة بقاء عالم مفتوح">
+<meta property="og:description" content="لعبة مجانية لويندوز بالعربية والإنجليزية من Abd Code.">
+<meta property="og:image" content="https://abdcd.com/game/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=2">
+<style>
+:root{--sea:#0c2b31;--foam:#7fe0d2;--fire:#ffb02e;--sand:#ffd890}
+body{background:#091c21}
+main{flex:1;width:100%}
+.top{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;margin-top:-66px;overflow:hidden}
+.top>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(9,28,33,.25),transparent 20% 45%,rgba(9,28,33,.8) 78%,#091c21)}
+.in{position:relative;z-index:1;width:min(1100px,100%);margin:0 auto;padding:120px 20px 34px}
+.in h1{font-size:clamp(3rem,10vw,6.2rem);line-height:1.1;margin:0;color:var(--sand);text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.in .lead{color:#fff;font-size:clamp(1.05rem,2.6vw,1.35rem);max-width:34em;margin:10px 0 22px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.go{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.dl{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:10px 38px;border-radius:16px;background:var(--fire);color:#221704;font-weight:800;font-size:1.3rem;text-decoration:none;box-shadow:0 12px 34px rgba(255,150,30,.32);transition:transform .2s}
+.dl:hover{transform:translateY(-2px)}.dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cnt{color:#d9eeec;font-size:1rem;line-height:1.5}.cnt b{color:#fff;font-size:1.35rem}
+.phone{display:none;margin:14px 0 0;color:var(--sand)}
+.w{width:min(1100px,100%);margin:0 auto;padding:0 20px}
+section{padding:44px 0 0}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);color:var(--sand);margin:0 0 14px}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#000}
+.pics{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.pics button{grid-column:span 2;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden}
+.pics button:nth-child(-n+2){grid-column:span 3}
+.pics img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}.pics button:hover img{transform:scale(1.05)}.pics button:focus-visible{outline:3px solid var(--foam)}
+.what{display:grid;grid-template-columns:1fr 1fr;gap:6px 44px;padding:0;list-style:none}
+.what li{padding:14px 0;border-top:1px solid rgba(127,224,210,.22);color:#d9eeec}.what b{display:block;color:#fff;font-size:1.12rem}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:18px 44px}
+.how ol{padding-inline-start:1.3em;margin:0}.how li{margin:0 0 10px;color:#d9eeec}
+.how table{width:100%;border-collapse:collapse;color:#d9eeec}.how td{padding:8px 0;border-top:1px solid rgba(127,224,210,.22)}.how td:first-child{color:var(--foam);width:8.5em}
+.say{margin-top:10px}.say .it-line{max-width:520px;font-size:1rem}
+dialog{border:0;padding:0;background:none;max-width:min(1500px,96vw)}dialog::backdrop{background:rgba(3,12,15,.9)}dialog img{display:block;width:100%;border-radius:12px}
+dialog button{position:absolute;top:10px;left:10px;width:46px;height:46px;border:0;border-radius:50%;background:#091c21d9;color:#fff;font-size:1.1rem;cursor:pointer}
+@media (max-width:760px){.pics button,.pics button:nth-child(-n+2){grid-column:span 6}.what,.how{grid-template-columns:1fr}.dl{width:100%}.top{min-height:78vh}.top>img{object-position:60% 50%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script>window.LAYOUT = { lang: true };</script>
+<div id="site-header"></div>
+<main>
+  <div class="top">
+    <img src="game/media/4.webp" alt="" fetchpriority="high">
+    <div class="in">
+      <h1 data-t="name"></h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="go"><a class="dl" id="dl" href="game/NourIsland-Setup.exe" download data-t="dl"></a><p class="cnt"><b id="cnt">…</b> <span data-t="times"></span><br><span data-t="size"></span></p></div>
+      <p class="phone" id="phone" data-t="phone"></p>
+    </div>
+  </div>
+  <div class="w">
+    <section><h2 data-t="v"></h2><video controls preload="none" poster="game/media/1.webp" src="game/media/trailer.mp4" playsinline></video></section>
+    <section><h2 data-t="p"></h2><div class="pics" id="pics"></div></section>
+    <section><h2 data-t="w"></h2><ul class="what" id="what"></ul></section>
+    <section><h2 data-t="h"></h2><div class="how"><ol id="steps"></ol><table><tbody id="spec"></tbody></table></div></section>
+    <section class="say"><h2 data-t="r"></h2><div id="line"></div></section>
+  </div>
+</main>
+<dialog id="big"><button type="button" aria-label="إغلاق / Close">✕</button><img alt=""></dialog>
+<div id="site-footer"></div>
+<script src="layout.js?v=5"></script>
+<script src="items.js?v=2"></script>
+<script>
+const T = {
+  ar: { name: 'جزيرة نور', lead: 'سقطت الطائرة على جزيرة مجهولة، ونجا اثنان لا يعرف أحدهما بالآخر. ابنِ بيتك، واصمد في الليل، واعثر على نور.', dl: 'حمّل اللعبة مجاناً', times: 'تحميل', size: 'ويندوز 10 و11، 64 بت. تنزّل نحو 130 ميغابايت.',
+    phone: 'اللعبة لأجهزة الكمبيوتر. افتح هذه الصفحة من جهازك لتحميلها.', v: 'شاهد اللعبة', p: 'من داخل اللعبة', w: 'ماذا تفعل في الجزيرة', h: 'التثبيت والمتطلبات', r: 'رأيك في اللعبة',
+    what: [['ابنِ بيتك أينما تريد', 'أساسات وجدران ونوافذ وأبواب وأسقف ودرج، من الخشب أو من الصخر. وأي قطعة وضعتها خطأ تزيلها وتعود موادها.'], ['اجمع واصنع', 'اقطع الشجر واكسر الصخور، واصنع الفأس والمعول والرمح والقوس، وملابس من جلد الحيوانات.'], ['اتبع أوراق نور', 'ناجية أخرى تركت أوراقاً في طريقها. اتبعها من الطائرة إلى المخيم والكوخ والبرج.'], ['احذر الليل', 'الذئاب تخاف النار. وفي الجبل زعيمها ينتظرك.'], ['جزيرة مفتوحة', 'جبال وبحيرة ونهر ووادي زهور وشواطئ، وتمشي حيث تشاء.'], ['رسوم حسب جهازك', 'تختار اللعبة الجودة المناسبة لجهازك وحدها، وعلى الكروت القوية تعمل بأعلى جودة.']],
+    steps: ['اضغط «حمّل اللعبة» وافتح الملف الذي نزل.', 'إذا أظهر ويندوز نافذة «حمى Windows جهاز الكمبيوتر الشخصي»، فهذا لأن البرنامج جديد وغير موقّع بعد. اضغط «مزيد من المعلومات» ثم «التشغيل على أي حال».', 'اضغط «ثبّت اللعبة». تجد اختصارها على سطح المكتب.', 'عندما يصدر تحديث يظهر في شاشة البداية زر «حدّث الآن».'],
+    spec: [['النظام', 'ويندوز 10 أو 11 (64 بت)'], ['المعالج', 'أربع أنوية أو أكثر'], ['الذاكرة', '8 غيغابايت'], ['كرت الشاشة', 'Intel UHD 630 أو أقوى'], ['المساحة', '600 ميغابايت'], ['اللغة', 'العربية والإنجليزية']] },
+  en: { name: 'Nour Island', lead: 'The plane crashed on an unknown island. Two survived, and neither knows about the other. Build a home, survive the night, and find Nour.', dl: 'Download free', times: 'downloads', size: 'Windows 10 and 11, 64-bit. Downloads about 130 MB.',
+    phone: 'This game is for PC. Open this page on your computer to download it.', v: 'Watch the game', p: 'Inside the game', w: 'What you do on the island', h: 'Install and requirements', r: 'What do you think of the game?',
+    what: [['Build anywhere', 'Foundations, walls, windows, doors, roofs and stairs, in wood or stone. Remove any piece you placed wrong and get its materials back.'], ['Gather and craft', 'Cut trees, break rocks, and make an axe, a pickaxe, a spear, a bow, and clothes from animal hides.'], ['Follow Nour\'s notes', 'Another survivor left notes on her way. Follow them from the plane to the camp, the hut and the tower.'], ['Fear the night', 'Wolves are afraid of fire. Their leader is waiting on the mountain.'], ['An open island', 'Mountains, a lake, a river, a flower valley and beaches. Walk wherever you like.'], ['Graphics that fit your PC', 'The game picks the right quality for your PC, up to the highest on strong graphics cards.']],
+    steps: ['Press “Download free” and open the file.', 'If Windows shows “Windows protected your PC”, that is because the program is new and not signed yet. Press “More info”, then “Run anyway”.', 'Press “Install”. You will find a shortcut on your desktop.', 'When there is an update, the start screen shows an “Update now” button.'],
+    spec: [['System', 'Windows 10 or 11 (64-bit)'], ['Processor', 'Four cores or more'], ['Memory', '8 GB'], ['Graphics', 'Intel UHD 630 or better'], ['Space', '600 MB'], ['Languages', 'Arabic and English']] }
+};
+const ALT = ['الطائرة ومحركها يحترق', 'الطائرة تسقط نحو الجزيرة', 'حطام الطائرة على الشاطئ', 'بيت خشبي في وادي الزهور', 'ليلة قرب النار والذئاب حول البيت', 'بيت من الصخر', 'وادي الزهور', 'السباحة في البحيرة'];
+const $ = s => document.querySelector(s), ID = 'nour-island';
+$('#pics').innerHTML = [3, 4, 5, 6, 7].map(i => `<button type="button" data-i="${i}"><img src="game/media/${i}.webp" alt="${ALT[i - 1]}" loading="lazy" width="1600" height="900"></button>`).join('');
+function lang(l) {
+  const t = T[l]; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+  $('#what').innerHTML = t.what.map(a => `<li><b>${a[0]}</b>${a[1]}</li>`).join(''); $('#steps').innerHTML = t.steps.map(a => `<li>${a}</li>`).join(''); $('#spec').innerHTML = t.spec.map(a => `<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join('');
+  document.querySelectorAll('#langMenu button').forEach(b => b.classList.toggle('on', b.dataset.l === l)); try { localStorage.setItem('abd-lang', l); } catch (e) {}
+}
+const M = $('#langMenu'); M.innerHTML = '<button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button>';
+$('#langBtn').addEventListener('click', e => { e.stopPropagation(); M.hidden = !M.hidden; });
+M.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) { M.hidden = true; lang(b.dataset.l); } }); document.addEventListener('click', () => { M.hidden = true; });
+let l0 = new URLSearchParams(location.search).get('lang'); try { l0 = l0 || localStorage.getItem('abd-lang'); } catch (e) {} lang(l0 === 'en' ? 'en' : 'ar');
+if (!/Windows/.test(navigator.userAgent)) $('#phone').style.display = 'block';
+const count = () => fetch('/api/items?ids=' + ID).then(r => r.json()).then(j => { $('#cnt').textContent = Number((j[ID] || {}).dl || 0).toLocaleString('en'); }).catch(() => { $('#cnt').textContent = ''; });
+$('#dl').addEventListener('click', () => { ITEMS.hit(ID); setTimeout(count, 1500); });
+$('#line').innerHTML = ITEMS.line(ID); $('#line').addEventListener('click', () => ITEMS.open({ id: ID, title: T[document.documentElement.lang].name, img: 'game/media/4.webp' }, true)); ITEMS.load(); count();
+const D = $('#big'); $('#pics').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; D.querySelector('img').src = b.querySelector('img').src; D.showModal(); }); D.addEventListener('click', e => { if (e.target.tagName !== 'IMG') D.close(); });
+</script>
+</body>
+</html>
