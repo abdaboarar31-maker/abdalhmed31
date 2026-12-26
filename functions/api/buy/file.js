@@ -13,7 +13,7 @@ export async function onRequestGet({ request, env }) {
     const f = await env.ASSETS.fetch(new URL(ITEMS[r.item].file, u.origin)); if (!f.ok) throw new Error('file ' + f.status);
     const d = await decrypt(env, await f.arrayBuffer());
     const c = await env.DB.prepare('UPDATE sales SET downloads = downloads + 1 WHERE order_id = ? AND downloads < 10').bind(o).run();
-    if (!c.meta.changes) return no('انتهى عدد مرات التنزيل. راسلنا: abdaboarar31@gmail.com', 403);
+    if (!c.meta.changes) return no('انتهى عدد مرات التنزيل. راسلنا: info@abdcd.com', 403);
     return new Response(d, { headers: h(ITEMS[r.item].out) });
-  } catch (e) { console.error(e.message); return no('تعذّر تجهيز الملف. راسلنا: abdaboarar31@gmail.com', 500); }
+  } catch (e) { console.error(e.message); return no('تعذّر تجهيز الملف. راسلنا: info@abdcd.com', 500); }
 }
