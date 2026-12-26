@@ -79,8 +79,8 @@ const PRODUCTS = [
   { auto: 'matjar-pro', play: 'play/matjar/', cat: 'project', price: '$199', img: 'store/matjar-pro.webp', demo: 'egwf2PpARJE', shots: ['store/shots/matjar-pro-1.webp', 'store/shots/matjar-pro-2.webp', 'store/shots/matjar-pro-3.webp'], includes: ['لوحة تحكم', 'سلة ودفع', 'مخزون وطلبات', 'عربي وإنجليزي', 'ملف شرح'], links: { 'Visa / Mastercard': 'https://abdaroo.gumroad.com/l/matjar-pro' }, L: {
     ar: { title: 'متجر إلكتروني احترافي مع لوحة تحكم', desc: 'متجر عام يعمل فعلاً: طلبات ومخزون ودفع ولوحة تحكم. جرّبه الآن.', about: 'متجر جاهز للنشر لأي نوع من المنتجات: ألوان ومقاسات، ورموز خصم، ومناطق توصيل، وتتبّع للطلب، ودفع عند الاستلام أو عبر Stripe وPayPal بمفاتيحك. ومن لوحة التحكم تضيف المنتجات وتتابع الطلبات والمبيعات وتغيّر الاسم والشعار والألوان.' },
     en: { title: 'Pro online store with admin panel', desc: 'A working general store: orders, stock, payments and an admin panel. Try it now.', about: 'Ready to publish for any kind of product: colors and sizes, discount codes, delivery areas, order tracking, cash on delivery or Stripe and PayPal with your own keys. Manage products, orders, sales, name, logo and colors from the admin panel.' } } },
-  /* متجر الملابس ثلاثي الأبعاد: النسخة التجريبية تعمل. عند تحديد السعر ورابط Gumroad: احذف soon واكتب price و links */
-  { soon: true, play: 'play/hindam/', cat: 'project', price: '', img: 'store/hindam.webp', demo: '', shots: ['store/shots/hindam-1.webp', 'store/shots/hindam-2.webp', 'store/shots/hindam-3.webp'], includes: ['عرض ثلاثي الأبعاد', 'لوحة تحكم', 'سلة ودفع', 'مخزون لكل لون ومقاس', 'عربي وإنجليزي', 'ملف شرح'], links: {}, L: {
+  /* متجر الملابس ثلاثي الأبعاد: البيع عبر Gumroad فقط (links) */
+  { play: 'play/hindam/', cat: 'project', price: '$249', img: 'store/hindam.webp', demo: '', shots: ['store/shots/hindam-1.webp', 'store/shots/hindam-2.webp', 'store/shots/hindam-3.webp'], includes: ['عرض ثلاثي الأبعاد', 'لوحة تحكم', 'سلة ودفع', 'مخزون لكل لون ومقاس', 'عربي وإنجليزي', 'ملف شرح'], links: { 'Visa / Mastercard': 'https://abdaroo.gumroad.com/l/hindam' }, L: {
     ar: { title: 'متجر ملابس ثلاثي الأبعاد', desc: 'يجرّب الزبون القطعة على المانيكان وينسّق طقمه قبل الشراء. جرّبه الآن.', about: 'ستاند ملابس يتحرك بالسحب أو بإمالة الهاتف، ومانيكان يدور، وزر ينسّق الطقم حسب الألوان، ثم تنزل القطع كلها في الكيس. ومن لوحة التحكم تصمّم القطع بنفسك: 27 شكلاً للنساء والرجال، من الفستان والعباية والحجاب إلى الجاكيت والثوب، و10 أقمشة وأي لون وطبعة، مع مخزون لكل مقاس وطلبات وخصومات ومناطق توصيل. يعمل على الهاتف والحاسوب.' },
     en: { title: '3D clothing store', desc: 'Shoppers try pieces on a mannequin and build an outfit before buying. Try it now.', about: 'A clothing rail you drag or tilt, a mannequin you can spin, a button that matches the outfit by color, and a bag everything drops into. In the admin panel you design the pieces yourself: 27 shapes for women and men, from dresses, abayas and hijabs to jackets and thobes, in 10 fabrics, any color and print, with stock per size, orders, discounts and delivery areas. For phone and desktop.' } } },
   /* soon: true = يظهر «قريباً» دون زر شراء. احذف soon عند تجهيز الملف وطريقة الدفع */
@@ -165,11 +165,11 @@ function openPay(i) {
   if (PRODUCTS[i].soon) return;
   const p = PRODUCTS[i], L = p.L[LANG] || p.L.ar;
   $('#pt').textContent = L.title + ' — ' + p.price;
-  $('.pnote').textContent = t(p.auto ? 'auto_note' : 'pay_note');
-  if (p.auto) {
+  $('.pnote').textContent = t(p.auto || Object.keys(p.links).length ? 'auto_note' : 'pay_note');
+  if (p.auto || Object.keys(p.links).length) {
     /* طريقة واحدة متاحة: افتحها مباشرة دون نافذة */
-    const ls = Object.values(p.links); if (!AUTO && ls.length === 1) { window.open(ls[0], '_blank', 'noopener'); return; }
-    $('#pl').innerHTML = (AUTO ? `<button class="pay" type="button" data-pp="${esc(p.auto)}"><b>PayPal</b><span>↗</span></button>` : '') + Object.entries(p.links).map(([n, u]) => `<a class="pay" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>↗</span></a>`).join('') + '<p id="pperr" role="alert" style="color:#ff8a80"></p>';
+    const ls = Object.values(p.links); const pp = AUTO && p.auto; if (!pp && ls.length === 1) { window.open(ls[0], '_blank', 'noopener'); return; }
+    $('#pl').innerHTML = (pp ? `<button class="pay" type="button" data-pp="${esc(p.auto)}"><b>PayPal</b><span>↗</span></button>` : '') + Object.entries(p.links).map(([n, u]) => `<a class="pay" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>↗</span></a>`).join('') + '<p id="pperr" role="alert" style="color:#ff8a80"></p>';
     $('#pmodal').hidden = false; return;
   }
   $('#pl').innerHTML = PAYMENTS.map(m => {
